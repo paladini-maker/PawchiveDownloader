@@ -1,0 +1,107 @@
+﻿name: Build Windows installers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Windows x64 (NSIS, MSI and portable)
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.30.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build desktop app and Windows installers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          pnpm install --frozen-lockfile
+          if ($LASTEXITCODE -ne 0) { throw "pnpm install failed: $LASTEXITCODE" }
+
+          pnpm tauri build
+          if ($LASTEXITCODE -ne 0) { throw "Tauri build failed: $LASTEXITCODE" }
+
+      - name: Assemble portable package and checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $artifactRoot = Join-Path $PWD 'artifacts'
+          $portableName = "PawchiveDownloader-$version-Windows-Portable"
+          $portableDir = Join-Path $env:RUNNER_TEMP $portableName
+          New-Item -ItemType Directory -Force -Path $artifactRoot, $portableDir, (Join-Path $portableDir 'data') | Out-Null
+
+          $exe = Join-Path $PWD 'src-tauri/target/release/pawchive-downloader.exe'
+          if (-not (Test-Path $exe)) {
+            $candidate = Get-ChildItem 'src-tauri/target/release' -Filter '*.exe' -File |
+              Where-Object { $_.Name -notlike '*-setup.exe' } |
+              Select-Object -First 1
+            if ($null -eq $candidate) { throw 'The compiled application executable was not found.' }
+            $exe = $candidate.FullName
+          }
+
+          Copy-Item $exe (Join-Path $portableDir 'Pawchive Downloader.exe')
+          New-Item -ItemType File -Force -Path (Join-Path $portableDir 'portable') | Out-Null
+          @'
+          Pawchive Downloader — portable build
+
+          Keep "Pawchive Downloader.exe", the "data" folder and the "portable"
+          marker together. The app stores its database, settings and other
+          portable data in the "data" folder beside the executable.
+
+          Windows 10/11 requires the Microsoft Edge WebView2 Runtime.
+          '@ | Set-Content -Encoding UTF8 (Join-Path $portableDir 'README-PORTABLE.txt')
+
+          $portableZip = Join-Path $artifactRoot "$portableName.zip"
+          Compress-Archive -Path (Join-Path $portableDir '*') -DestinationPath $portableZip -CompressionLevel Optimal
+
+          $bundleDir = Join-Path $PWD 'src-tauri/target/release/bundle'
+          $installers = Get-ChildItem $bundleDir -Recurse -File |
+            Where-Object { $_.Extension -in '.exe', '.msi' }
+          if (-not $installers) { throw "No Windows installer was generated under $bundleDir" }
+          foreach ($installer in $installers) {
+            Copy-Item $installer.FullName $artifactRoot
+          }
+
+          $files = Get-ChildItem $artifactRoot -File
+          $hashes = foreach ($file in $files) {
+            $hash = Get-FileHash $file.FullName -Algorithm SHA256
+            "$($hash.Hash)  $($file.Name)"
+          }
+          $hashes | Set-Content -Encoding ASCII (Join-Path $artifactRoot 'SHA256SUMS.txt')
+
+          Write-Host 'Generated artifacts:'
+          Get-ChildItem $artifactRoot -File | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v7
+        with:
+          name: PawchiveDownloader-Windows-x64
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 30
+
