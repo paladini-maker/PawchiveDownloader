@@ -444,6 +444,7 @@
   "batch.posts_other": "{count} publications",
   "batch.patreon_one": "{count} lien Patreon",
   "batch.patreon_other": "{count} liens Patreon",
+  "batch.patreon_many": "{count} liens Patreon",
   "batch.none": "Aucun lien Pawchive pour l'instant",
   "batch.importFile": "Importer un fichier texte",
   "batch.importTitle": "Importer des liens",

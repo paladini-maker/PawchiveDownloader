@@ -444,6 +444,7 @@
   "batch.posts_other": "{count} publicaciones",
   "batch.patreon_one": "{count} enlace de Patreon",
   "batch.patreon_other": "{count} enlaces de Patreon",
+  "batch.patreon_many": "{count} enlaces de Patreon",
   "batch.none": "Aún no hay enlaces compatibles",
   "batch.importFile": "Importar un archivo de texto",
   "batch.importTitle": "Importar enlaces",
