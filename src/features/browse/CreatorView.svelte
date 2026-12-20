@@ -106,11 +106,10 @@
       ontitle?.(view.creator.name);
       await loadMore();
       // Other accounts of the same creator; quietly absent when unavailable.
-      const forId = creatorId;
       void api
         .linkedAccounts(service, creatorId)
         .then((list) => {
-          if (forId === creatorId) linked = list;
+          if (current === generation) linked = list;
         })
         .catch(() => {});
     } catch (e) {

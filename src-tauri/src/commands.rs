@@ -644,7 +644,14 @@ pub fn import_backup(app: AppHandle, core: State<'_, Core_>, path: String) -> R<
         history: 0,
     };
     core.watcher.update(|entries| {
-        for w in backup.watch {
+        for mut w in backup.watch {
+            if w.options
+                .download_dir
+                .as_deref()
+                .is_some_and(|d| !settings::usable_download_dir(d))
+            {
+                w.options.download_dir = None;
+            }
             if !entries.iter().any(|e| e.key == w.key) {
                 entries.push(w);
                 report.watch += 1;

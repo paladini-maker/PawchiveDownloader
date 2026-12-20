@@ -2,6 +2,10 @@ import type { Backend } from './api';
 import pkg from '../../package.json';
 import {
   DEFAULT_SETTINGS,
+  LOCALES,
+  LOOKS,
+  type Locale,
+  type Look,
   type Creator,
   type Favorite,
   type Gallery,
@@ -288,6 +292,18 @@ function demoGallery(): Gallery {
   };
 }
 
+/** Language and look to start the demo with, from ?lang= and ?look=. */
+function demoStart(): Partial<Settings> {
+  if (typeof location === 'undefined') return {};
+  const params = new URLSearchParams(location.search);
+  const start: Partial<Settings> = {};
+  const lang = params.get('lang');
+  if (lang && (LOCALES as readonly string[]).includes(lang)) start.language = lang as Locale;
+  const look = params.get('look');
+  if (look && (LOOKS as readonly string[]).includes(look)) start.look = look as Look;
+  return start;
+}
+
 export function createMockBackend(): Backend {
   // On "Android" the demo starts without access, to show the setup screen.
   let storageAllowed = PLATFORM !== 'android';
@@ -302,6 +318,9 @@ export function createMockBackend(): Backend {
         ? '/storage/emulated/0/Download/Pawchive'
         : 'C:\\Users\\you\\Downloads\\Pawchive',
     onboarded: true,
+    // The website's live demo opens in the visitor's language and the
+    // site's look: ?lang=ja&look=sticker.
+    ...demoStart(),
   };
   const listeners = new Map<string, Set<(payload: unknown) => void>>();
   const emit = (event: string, payload: unknown) =>

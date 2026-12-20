@@ -125,6 +125,11 @@ const SEGMENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'.')
     .remove(b'~');
 
+pub fn valid_service_and_id(service: &str, creator_id: &str) -> bool {
+    let (_, bare) = split_service(service);
+    SERVICE_RE.is_match(bare) && ID_RE.is_match(creator_id)
+}
+
 pub fn enc(value: &str) -> String {
     utf8_percent_encode(value, SEGMENT).to_string()
 }
@@ -272,7 +277,9 @@ pub fn extract_links(text: &str) -> Vec<(String, PageRef)> {
     let mut seen = std::collections::HashSet::new();
     let mut out = Vec::new();
     for m in LINK_RE.find_iter(text) {
-        let link = m.as_str().trim_end_matches(&[')', ']', ',', '.', ';'][..]);
+        let link = m
+            .as_str()
+            .trim_end_matches(&['.', ',', ';', ':', '!', '?', ')', ']', '>'][..]);
         let parsed = parse_page_url(link);
         if parsed == PageRef::Other {
             continue;

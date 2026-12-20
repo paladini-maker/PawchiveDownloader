@@ -90,6 +90,20 @@ describe('sanitizePath', () => {
     const path = sanitizePath(`${'d'.repeat(8)}/${'e'.repeat(8)}/${'f'.repeat(119)}.png`);
     expect(path.length).toBeLessThanOrEqual(MAX_PATH_LENGTH);
   });
+
+  it('strips trailing dots when shortening folder segments', () => {
+    // The first folder is cut to 110 characters, right after its dot.
+    const path = sanitizePath(`${'a'.repeat(109)}.${'b'.repeat(10)}/${'c'.repeat(120)}/file.png`);
+    expect(path.length).toBeLessThanOrEqual(MAX_PATH_LENGTH);
+    expect(path.split('/')[0]).toBe('a'.repeat(109));
+  });
+
+  it('caps deeply nested short folders within MAX_PATH_LENGTH', () => {
+    const path = sanitizePath(`${Array(35).fill('abcdefgh').join('/')}/file.png`);
+    expect(path.length).toBeLessThanOrEqual(MAX_PATH_LENGTH);
+    expect(path.startsWith('abcdefgh/')).toBe(true);
+    expect(path.endsWith('/abcdefgh/file.png')).toBe(true);
+  });
 });
 
 describe('templates', () => {
@@ -164,6 +178,9 @@ describe('path builders', () => {
       'Pawchive/Histy/175580645.zip',
     );
     expect(buildArchivePath('Pawchive/{creator}', '{post_id}', ctx)).toBe(
+      'Pawchive/Histy/175580645.zip',
+    );
+    expect(buildArchivePath('Pawchive\\{creator}\\{title}/', '{post_id}', ctx)).toBe(
       'Pawchive/Histy/175580645.zip',
     );
   });

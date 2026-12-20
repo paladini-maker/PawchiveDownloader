@@ -1,0 +1,1282 @@
+{
+  "meta": {
+    "title": "Pawchive Downloader: publicaciones, creadores y enlaces de Mega en cualquier sistema",
+    "description": "Descargador gratuito y de código abierto para Pawchive, Kemono y Coomer: descargas reanudables y verificadas con SHA-256 de publicaciones, creadores completos y sus enlaces de Mega, Google Drive y Dropbox. Windows, macOS, Linux y Android.",
+    "guideTitle": "Guía: Pawchive Downloader",
+    "guideDescription": "Cómo funciona Pawchive Downloader: tu primera descarga, creadores, lotes, formatos, la cola, la lista de seguimiento, nombres de archivo, servicios externos y más.",
+    "demoTitle": "Demo en vivo: Pawchive Downloader",
+    "notFoundTitle": "Página no encontrada",
+    "compareTitle": "Cómo se compara Pawchive Downloader",
+    "compareDescription": "Pawchive Downloader junto a KToolBox, gallery-dl, kumono y los demás descargadores de Pawchive, función por función, con las fuentes con las que se comprobó.",
+    "developTitle": "Compilar y desarrollar Pawchive Downloader",
+    "developDescription": "Prepara Pawchive Downloader desde el código: lo que necesitas en Windows, macOS y Linux, cómo ejecutarlo, las pruebas, cómo compilar los instaladores y el APK de Android, y cómo traducir y contribuir."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "home": "Inicio de Pawchive Downloader",
+    "features": "Funciones",
+    "film": "Vídeo",
+    "demo": "Demo en vivo",
+    "looks": "Estilos",
+    "android": "Android",
+    "extension": "Extensión",
+    "guide": "Guía",
+    "download": "Descargar",
+    "language": "Idioma",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "github": "Código en GitHub",
+    "compare": "Comparar",
+    "develop": "Desarrollar",
+    "search": "Buscar",
+    "look": "Estilo",
+    "lookTitle": "Cambiar el estilo"
+  },
+  "langBanner": {
+    "text": "Esta página también está en {lang}.",
+    "switch": "Cambiar",
+    "dismiss": "No, gracias"
+  },
+  "hero": {
+    "badge": "Versión {version}, gratis y de código abierto",
+    "title": "El descargador para Pawchive, Kemono y Coomer.",
+    "lead": "Publicaciones, adjuntos, creadores completos y los enlaces de Mega, Google Drive y Dropbox que comparten. En Windows, macOS, Linux y Android.",
+    "download": "Descargar la aplicación",
+    "demo": "Pruébala en el navegador",
+    "source": "Ver el código",
+    "note": "Los instaladores listos para usar están en Ko-fi. El código tiene licencia MIT, así que cualquiera puede compilarlo gratis.",
+    "shotAlt": "Pawchive Downloader mostrando las publicaciones de un creador, con el estilo Pegatinas"
+  },
+  "pitch": {
+    "title": "Pega un enlace o escribe un nombre.",
+    "body": "Elige exactamente lo que quieres y un motor de descargas respetuoso, reanudable y que verifica cada archivo se encarga del resto, en segundo plano, desde la bandeja. Los enlaces a Mega, Google Drive, Dropbox, Pixeldrain, GoFile y MediaFire de una publicación también se descargan, descifrados y descomprimidos en tu equipo con las contraseñas que menciona la publicación."
+  },
+  "glance": {
+    "title": "De un vistazo",
+    "items": [
+      {
+        "big": "3",
+        "small": "sitios: Pawchive, Kemono y Coomer, incluidos los enlaces antiguos de kemono.su y coomer.su"
+      },
+      {
+        "big": "7",
+        "small": "servicios externos, con Mega descifrado en tu equipo"
+      },
+      {
+        "big": "5,9 MB",
+        "small": "lo que pesa el instalador de Windows"
+      },
+      {
+        "big": "Android",
+        "small": "8.0 o posterior, móviles y tabletas"
+      },
+      {
+        "big": "SHA-256",
+        "small": "cada archivo se compara con el hash del propio sitio"
+      },
+      {
+        "big": "6",
+        "small": "estilos dibujados a mano que redibujan toda la aplicación"
+      },
+      {
+        "big": "9",
+        "small": "idiomas, que se cambian al instante"
+      },
+      {
+        "big": "300+",
+        "small": "pruebas en Windows, macOS y Linux con cada cambio"
+      }
+    ]
+  },
+  "film": {
+    "title": "Mírala en acción",
+    "lead": "Un minuto y medio, más o menos, con la aplicación real, funcionando con sus datos de demostración. Los subtítulos siguen el idioma de esta página.",
+    "chapters": "Ir a",
+    "poster": "Ver el vídeo",
+    "noVideo": "Tu navegador no puede reproducir este vídeo. Puedes descargarlo.",
+    "downloadVideo": "Descargar el vídeo",
+    "captions": "Subtítulos",
+    "items": [
+      {
+        "t": 0,
+        "label": "Abrir un creador"
+      },
+      {
+        "t": 0,
+        "label": "Elegir las publicaciones"
+      },
+      {
+        "t": 0,
+        "label": "Descargas en segundo plano"
+      },
+      {
+        "t": 0,
+        "label": "Enlaces de Mega y Drive"
+      },
+      {
+        "t": 0,
+        "label": "La Biblioteca"
+      },
+      {
+        "t": 0,
+        "label": "Seguimiento y Herramientas"
+      },
+      {
+        "t": 0,
+        "label": "Seis estilos"
+      }
+    ],
+    "soon": "El vídeo está en camino. Mientras tanto, la demo en vivo de abajo es la aplicación de verdad.",
+    "cues": {
+      "paste": "Pega un enlace a un creador, una publicación o una búsqueda, o escribe un nombre.",
+      "pick": "Marca las publicaciones que quieras: archivos separados, un ZIP por cada una o miniaturas.",
+      "download": "Las descargas siguen en segundo plano y tras reiniciar, y cada archivo se comprueba.",
+      "links": "Los enlaces a Mega, Google Drive y demás también se descargan, con sus contraseñas.",
+      "library": "La Biblioteca es una galería sin conexión de todo lo que has descargado.",
+      "watch": "Seguimiento vigila a los creadores por ti. Herramientas ordena los archivos que ya tienes.",
+      "looks": "Seis estilos dibujados a mano y nueve idiomas, que se cambian con la aplicación abierta.",
+      "outro": "Consíguelo en Ko-fi o compílalo tú mismo desde el código."
+    }
+  },
+  "steps": {
+    "title": "Del enlace a la carpeta en cuatro pasos",
+    "items": [
+      {
+        "title": "Pega o busca",
+        "body": "Copia un enlace de pawchive.pw, kemono.cr o coomer.st y pégalo en la barra superior de Explorar (o pulsa Ctrl+L, o arrástralo a la ventana). O escribe el nombre de un creador y búscalo."
+      },
+      {
+        "title": "Elige",
+        "body": "Una publicación se abre con sus archivos; un creador, con sus publicaciones. Elige lo que quieras y filtra por tipo, título o fecha."
+      },
+      {
+        "title": "Decide cómo se guarda",
+        "body": "Archivos separados, un archivo ZIP o miniaturas; si quieres guardar el texto de la publicación, omitir los archivos que ya tienes y seguir los enlaces externos, y dónde va todo. Luego pulsa Descargar."
+      },
+      {
+        "title": "Cierra la ventana",
+        "body": "Síguelo en Descargas, o no: la aplicación sigue trabajando desde la bandeja y te avisa cuando termina. En Android continúa en segundo plano, con el progreso en una notificación."
+      }
+    ]
+  },
+  "features": {
+    "title": "Todo lo que hace",
+    "lead": "Agrupado como lo agrupa la aplicación. Nada de esto necesita una cuenta.",
+    "groups": [
+      {
+        "id": "finding",
+        "title": "Encontrar cosas",
+        "items": [
+          {
+            "icon": "earth",
+            "title": "Tres sitios",
+            "body": "Los enlaces de pawchive.pw, kemono.cr y coomer.st, y los de sus dominios antiguos, funcionan igual: publicaciones, creadores, búsquedas y publicaciones recientes."
+          },
+          {
+            "icon": "search",
+            "title": "Búsqueda de creadores",
+            "body": "Escribe un nombre en lugar de un enlace para buscar entre todos los creadores de un sitio, unos 100.000 solo en Pawchive, por servicio, popularidad, fecha de actualización o nombre. Las listas se descargan como mucho una vez al día."
+          },
+          {
+            "icon": "thumbnails",
+            "title": "Explorar",
+            "body": "Las publicaciones muestran cada archivo con su miniatura. Los creadores muestran sus publicaciones con su banner, su avatar y sus otras cuentas. Atrás y Adelante te devuelven a lo que abriste, tal como estaba."
+          },
+          {
+            "icon": "image",
+            "title": "Visor de imágenes",
+            "body": "Mira las imágenes de una publicación a tamaño completo con las flechas del teclado y elígelas mientras las ves. Zoom, pantalla completa y reproducción de sus vídeos desde el sitio."
+          },
+          {
+            "icon": "eye",
+            "title": "Marcas de lectura",
+            "body": "Las publicaciones que ya abriste quedan marcadas, para que veas dónde te quedaste."
+          },
+          {
+            "icon": "clipboard",
+            "title": "Portapapeles",
+            "body": "Si quieres, la aplicación detecta los enlaces que copias en cualquier sitio y te ofrece abrirlos."
+          },
+          {
+            "icon": "web",
+            "title": "Puente con el navegador",
+            "body": "La extensión del navegador pasa las descargas a la aplicación con un clic, después de vincularla con un código de seis cifras."
+          }
+        ]
+      },
+      {
+        "id": "downloading",
+        "title": "Descargar",
+        "items": [
+          {
+            "icon": "checkAll",
+            "title": "Elegir archivos",
+            "body": "Selecciona archivos o publicaciones con clic y Mayús+clic, filtra por tipo (imágenes, vídeos, audio, archivos comprimidos, documentos, texto), invierte la selección y oculta lo que ya tienes."
+          },
+          {
+            "icon": "account",
+            "title": "Creadores completos",
+            "body": "Todo, un rango de fechas, una búsqueda en el sitio o solo las publicaciones que marques. Los creadores grandes se analizan página a página mientras las descargas ya están en marcha."
+          },
+          {
+            "icon": "filter",
+            "title": "Filtros",
+            "body": "Solo publicaciones con ciertas palabras, omitir publicaciones o archivos con otras (texto normal o `/regex/`), las N publicaciones más recientes, tipos de archivo que conservar u omitir."
+          },
+          {
+            "icon": "external",
+            "title": "Servicios externos",
+            "body": "Los archivos que una publicación comparte en Mega, Google Drive, Dropbox, Pixeldrain, GoFile y MediaFire se descargan junto con la publicación."
+          },
+          {
+            "icon": "folderZip",
+            "title": "Descomprimir",
+            "body": "Los archivos ZIP descargados se pueden descomprimir junto a ellos, probando las contraseñas que menciona la publicación. No se puede escribir nada fuera de la carpeta."
+          },
+          {
+            "icon": "playlistPlus",
+            "title": "Cola por lotes",
+            "body": "Pega todos los enlaces que quieras, importa un archivo `.txt` o arrastra enlaces a la ventana. Cada creador se convierte en una descarga; las publicaciones del mismo creador se agrupan."
+          },
+          {
+            "icon": "folder",
+            "title": "Tres formatos",
+            "body": "Archivos separados en una carpeta por publicación, un ZIP por publicación (ZIP64, sin límite de tamaño, en partes si quieres) o solo miniaturas."
+          },
+          {
+            "icon": "retry",
+            "title": "Descargas reanudables",
+            "body": "Los archivos se escriben como archivos `.part` y continúan con solicitudes HTTP Range después de una pausa, un corte de conexión o un reinicio."
+          },
+          {
+            "icon": "fileCheck",
+            "title": "Sumas de verificación",
+            "body": "Cada archivo terminado se compara con el SHA-256 de su dirección y se vuelve a descargar si no coincide."
+          },
+          {
+            "icon": "eyeOff",
+            "title": "Archivos solo con vista previa",
+            "body": "Cuando Pawchive solo conserva una vista previa, el archivo completo se obtiene mediante el enlace temporal que ofrece la página de la publicación."
+          },
+          {
+            "icon": "warning",
+            "title": "Servidores de medios caídos",
+            "body": "Antes de una descarga de Kemono o Coomer, la aplicación comprueba el servidor de medios. Si está caído, tú eliges: cancelar, descargar las miniaturas o poner en cola los archivos completos para más tarde."
+          },
+          {
+            "icon": "copy",
+            "title": "Sin duplicados",
+            "body": "Los archivos se reconocen por el hash de su contenido entre publicaciones, creadores y sitios, y se omiten mientras los sigas teniendo. Los que borres o muevas se vuelven a descargar."
+          },
+          {
+            "icon": "text",
+            "title": "Texto y metadatos",
+            "body": "Guarda la descripción como `content.txt` o `content.html`, un `post.json`, `links.txt` con los enlaces externos y las contraseñas, los comentarios y los anuncios."
+          },
+          {
+            "icon": "rename",
+            "title": "Nombres limpios",
+            "body": "Quita palabras como `[HD]` de los títulos y los nombres de archivo."
+          },
+          {
+            "icon": "lightning",
+            "title": "Modo rápido",
+            "body": "Un solo interruptor: todos los tipos de archivo, tus opciones guardadas y nada que elegir en cada descarga."
+          }
+        ]
+      },
+      {
+        "id": "managing",
+        "title": "Gestionar",
+        "items": [
+          {
+            "icon": "queue",
+            "title": "Cola de descargas",
+            "body": "Pausa, reanuda, cancela, reintenta y reordena. Sigue la velocidad y el progreso de cada elemento, reintenta archivos sueltos y abre sus carpetas."
+          },
+          {
+            "icon": "retry",
+            "title": "Reintentos automáticos",
+            "body": "Los archivos fallidos vuelven solos a la cola tras el tiempo que elijas, hasta tres veces. Reintenta todo de golpe o exporta la lista de fallidos."
+          },
+          {
+            "icon": "clock",
+            "title": "Horario de descarga",
+            "body": "Empieza las descargas solo a las horas que elijas, por ejemplo de noche. El equipo se mantiene despierto mientras descargan."
+          },
+          {
+            "icon": "harddisk",
+            "title": "Control del espacio en disco",
+            "body": "Las descargas nuevas esperan en vez de fallar cuando la unidad está casi llena, y siguen solas en cuanto hay sitio."
+          },
+          {
+            "icon": "power",
+            "title": "Al terminar",
+            "body": "Cierra la aplicación, suspende o apaga el equipo cuando termina la cola, con una cuenta atrás que puedes cancelar."
+          },
+          {
+            "icon": "database",
+            "title": "A prueba de fallos",
+            "body": "La cola se guarda continuamente en una base de datos SQLite local y sigue donde se quedó."
+          },
+          {
+            "icon": "grid",
+            "title": "Biblioteca",
+            "body": "Una galería sin conexión de todo lo que hay en tus carpetas de descarga, por creador y publicación: búsqueda, presentación, zoom, pantalla completa y vídeos que puedes adelantar. Nada en línea."
+          },
+          {
+            "icon": "history",
+            "title": "Historial",
+            "body": "Cada descarga terminada con sus archivos, tamaño, duración y errores. Muéstrala en la carpeta, vuelve a descargarla o exporta el historial en CSV o JSON."
+          },
+          {
+            "icon": "bell",
+            "title": "Seguimiento",
+            "body": "Sigue a creadores de cualquier sitio. Se comprueban periódicamente; las publicaciones nuevas muestran una insignia y una notificación, y pueden descargarse solas."
+          },
+          {
+            "icon": "starOutline",
+            "title": "Favoritos",
+            "body": "Guarda publicaciones y creadores con notas, vuelve a descargarlos con un clic e importa o exporta la lista."
+          },
+          {
+            "icon": "speed",
+            "title": "Estadísticas",
+            "body": "Totales de siempre, los últimos doce meses, los creadores más descargados, los archivos por tipo y una comprobación que encuentra archivos borrados o movidos."
+          },
+          {
+            "icon": "tools",
+            "title": "Ordenar archivos",
+            "body": "Renombra y mueve los archivos que ya tienes según tus ajustes de carpetas y nombres, también los de versiones anteriores u otros descargadores. Cada movimiento se muestra antes, nada se sobrescribe y se puede deshacer."
+          },
+          {
+            "icon": "harddisk",
+            "title": "Modo portátil",
+            "body": "Con una carpeta `data` junto al programa, todo se queda ahí, así que funciona desde un USB."
+          },
+          {
+            "icon": "restore",
+            "title": "Copia de seguridad",
+            "body": "Ajustes, lista de seguimiento, favoritos e historial en un solo archivo, que puedes restaurar en otro equipo."
+          },
+          {
+            "icon": "tray",
+            "title": "Bandeja y segundo plano",
+            "body": "Al cerrar la ventana, la aplicación sigue en la bandeja, con el progreso al pasar el puntero por el icono y en el botón de la barra de tareas. Si quieres, se inicia al iniciar sesión."
+          },
+          {
+            "icon": "logs",
+            "title": "Registros y ayuda",
+            "body": "Un registro de actividad en directo y con búsqueda, que también se escribe en un archivo rotativo, y una guía con búsqueda dentro de la aplicación."
+          }
+        ]
+      },
+      {
+        "id": "interface",
+        "title": "La interfaz",
+        "items": [
+          {
+            "icon": "language",
+            "title": "Nueve idiomas",
+            "body": "Inglés, japonés, coreano, chino simplificado, español, portugués de Brasil, ruso, alemán y francés, y se cambian al instante."
+          },
+          {
+            "icon": "palette",
+            "title": "Seis temas",
+            "body": "Medianoche, Grafito, Ciruela, Bosque, Brasa y Claro, o según el sistema, con seis colores de acento o uno propio."
+          },
+          {
+            "icon": "pencil",
+            "title": "Estilos dibujados a mano",
+            "body": "Tinta nocturna, Cuaderno de bocetos, Risografía, Plano, Neón y Pegatinas. Cada uno redibuja todos los iconos y trae su propio papel, paneles y botones."
+          },
+          {
+            "icon": "dock",
+            "title": "Modo compacto",
+            "body": "La barra lateral se contrae a iconos con Ctrl+B."
+          },
+          {
+            "icon": "search",
+            "title": "Buscar ajustes",
+            "body": "Encuentra cualquier ajuste escribiendo, con Ctrl+F."
+          },
+          {
+            "icon": "eyeOff",
+            "title": "Difuminar vistas previas",
+            "body": "Las miniaturas, los avatares, los banners y la Biblioteca se ven difuminados hasta que pasas el puntero por encima, para compartir pantalla o trabajar en público."
+          }
+        ]
+      }
+    ]
+  },
+  "hosts": {
+    "title": "Los enlaces dentro de las publicaciones también se descargan",
+    "lead": "Muchas publicaciones guardan los archivos de verdad en otro sitio. La aplicación sigue esos enlaces y descarga los archivos junto con la publicación.",
+    "items": [
+      {
+        "name": "Mega",
+        "body": "Archivos y carpetas, descifrados en tu equipo y comprobados con el propio MAC de Mega. También encuentra la clave cuando está escrita después del enlace."
+      },
+      {
+        "name": "Google Drive",
+        "body": "Archivos y carpetas."
+      },
+      {
+        "name": "Dropbox",
+        "body": "Archivos y carpetas compartidos."
+      },
+      {
+        "name": "Pixeldrain",
+        "body": "Archivos y listas."
+      },
+      {
+        "name": "GoFile",
+        "body": "Carpetas compartidas."
+      },
+      {
+        "name": "MediaFire",
+        "body": "Archivos compartidos."
+      },
+      {
+        "name": "Enlaces directos",
+        "body": "Cualquier dirección de archivo normal que aparezca en una publicación."
+      }
+    ],
+    "passwords": "Las contraseñas que menciona una publicación se guardan en `links.txt` y se prueban al descomprimir un ZIP."
+  },
+  "demo": {
+    "title": "Pruébala aquí mismo",
+    "lead": "Esta es la interfaz real, funcionando en tu navegador con los datos de demostración de la aplicación: creadores inventados y miniaturas dibujadas. Haz clic donde quieras. No se descarga nada y nada sale de esta página.",
+    "start": "Iniciar la demo",
+    "open": "Abrir en pantalla completa",
+    "frameTitle": "Demo en vivo de Pawchive Downloader",
+    "phone": "En un móvil, la demo muestra el diseño de Android.",
+    "pages": "Vale la pena mirar: la página de un creador, Descargas, la Biblioteca y Ajustes > Apariencia.",
+    "loading": "Cargando la demo…"
+  },
+  "looks": {
+    "title": "Seis estilos dibujados a mano",
+    "lead": "Cada estilo redibuja todos los iconos a su manera y trae sus propios colores, papel, paneles y botones, con un gato que saluda en las páginas vacías. Este sitio lleva el estilo Pegatinas. Prueba los demás aquí mismo.",
+    "tryIt": "Probar",
+    "wearing": "En uso",
+    "reset": "Volver a Pegatinas",
+    "items": [
+      {
+        "id": "ink",
+        "name": "Tinta nocturna",
+        "body": "Líneas de tinta temblorosas sobre una página oscura."
+      },
+      {
+        "id": "sketchbook",
+        "name": "Cuaderno de bocetos",
+        "body": "Lápiz con sombreado sobre papel."
+      },
+      {
+        "id": "riso",
+        "name": "Risografía",
+        "body": "Dos tintas de impresión, algo desalineadas."
+      },
+      {
+        "id": "blueprint",
+        "name": "Plano",
+        "body": "Líneas blancas de dibujo técnico sobre azul."
+      },
+      {
+        "id": "neon",
+        "name": "Neón",
+        "body": "Tubos luminosos sobre una pared oscura."
+      },
+      {
+        "id": "sticker",
+        "name": "Pegatinas",
+        "body": "Pegatinas troqueladas."
+      }
+    ],
+    "standard": "Estándar mantiene tu tema y tu color de acento, si prefieres prescindir de todo esto.",
+    "tryStandard": "Probar Estándar",
+    "standardName": "Estándar"
+  },
+  "android": {
+    "title": "La misma aplicación en Android",
+    "lead": "Android 8.0 o posterior, móviles y tabletas. En los móviles hay una barra abajo (Explorar, Descargas, Biblioteca, Seguimiento y Más para el resto); las tabletas conservan la barra lateral.",
+    "points": [
+      {
+        "title": "Las descargas siguen en segundo plano",
+        "body": "Con su progreso en una notificación. Si quitas la aplicación de las recientes, se cierra; sus descargas se reanudan cuando la vuelves a abrir."
+      },
+      {
+        "title": "Comparte un enlace con la aplicación",
+        "body": "Desde el navegador o cualquier otra app, aunque esté dentro de un texto más largo. O abre con ella los enlaces de Pawchive, Kemono y Coomer."
+      },
+      {
+        "title": "Archivos donde los ve tu galería",
+        "body": "Las descargas van a `Download/Pawchive` en el dispositivo, donde las encuentran la galería y los gestores de archivos. Puedes cambiar la carpeta en Ajustes."
+      }
+    ],
+    "setupTitle": "La primera vez que se abre, pide",
+    "setup": [
+      {
+        "title": "Acceso a todos los archivos",
+        "tag": "obligatorio",
+        "body": "Para que las descargas puedan ir a la carpeta compartida Download."
+      },
+      {
+        "title": "Notificaciones",
+        "tag": "recomendado",
+        "body": "El progreso de las descargas y las descargas terminadas."
+      },
+      {
+        "title": "Abrir los enlaces de los sitios",
+        "tag": "opcional",
+        "body": "Desde Android 12, en Abrir de forma predeterminada, dentro de los ajustes del sistema de la aplicación."
+      }
+    ],
+    "notOn": "No disponible en Android: la bandeja, el inicio al iniciar sesión, la extensión del navegador, la detección de enlaces copiados, suspender o apagar al terminar, una carpeta por descarga, la pantalla completa y los atajos de teclado.",
+    "shots": [
+      "La página de inicio",
+      "Las publicaciones de un creador",
+      "Descargas",
+      "La Biblioteca"
+    ]
+  },
+  "extension": {
+    "title": "Y una extensión para el navegador",
+    "lead": "Pawchive Downloader para el navegador añade un panel de descarga a cada página de publicación y de creador en Pawchive, Kemono y Coomer, en Chrome, Edge y Firefox. También funciona por su cuenta. Vinculada con la aplicación, le pasa los trabajos más grandes.",
+    "steps": [
+      "En la aplicación, abre **Ajustes > Extensión del navegador**, actívala y pulsa **Vincular un navegador**.",
+      "Escribe el código de seis cifras en **Ajustes > Aplicación de escritorio** de la extensión y activa **Enviar las descargas a la aplicación**.",
+      "A partir de ahí, las descargas del panel y los creadores que sigues van a la aplicación, que continúa aunque cierres el navegador y también descarga los enlaces de Mega, Google Drive y Dropbox."
+    ],
+    "local": "La conexión nunca sale de tu equipo: la aplicación escucha en `127.0.0.1`, y solo para una extensión vinculada.",
+    "get": "Conseguir la extensión",
+    "repo": "Código de la extensión"
+  },
+  "kemono": {
+    "title": "Si vienes de KemonoDownloader",
+    "lead": "Pawchive Downloader es el sucesor de KemonoDownloader. KemonoDownloader 5.16.0, publicado el 20 de noviembre de 2026, es su última versión. Sigue disponible y es de código abierto, pero las funciones nuevas y las adaptaciones a los sitios llegan aquí.",
+    "whyTitle": "Por qué una aplicación nueva",
+    "why": "KemonoDownloader es una aplicación de Python y PyQt6 que fue creciendo pestaña a pestaña. Tener que incluir Python y Qt hacía que ocupara entre 54 y 82 MB en Windows, y cosas como descargas que sobreviven a un reinicio, una sola cola para todo, los servicios externos o una lista de seguimiento no encajaban en su diseño. Así que esta se escribió desde cero, con un motor de descargas en Rust y una interfaz en Svelte sobre Tauri, y ocupa unos 6 MB.",
+    "carriesTitle": "Lo que se mantiene",
+    "carries": [
+      "Los mismos tres sitios, y los enlaces antiguos de kemono.su y coomer.su se siguen abriendo.",
+      "Los límites respetuosos: como máximo cinco descargas y una solicitud nueva por segundo en cada sitio, un user agent honesto y una espera compartida cuando un sitio responde 429.",
+      "El historial y los favoritos, las miniaturas cuando un servidor de medios está caído, Tor y los proxies personalizados, y los temas Medianoche, Grafito, Ciruela, Bosque y Brasa (ahora junto a Claro)."
+    ],
+    "switchTitle": "El cambio",
+    "switch": [
+      "Se instala junto a KemonoDownloader. No comparten ajustes, historial ni favoritos, así que no se mueve ni se cambia nada.",
+      "Puedes elegir la misma carpeta de descargas en **Ajustes > Descargas**, y la página Herramientas puede ordenar los archivos que ya tienes según la nueva estructura de carpetas.",
+      "Quienes apoyan el proyecto cada mes en Ko-fi reciben las versiones de Pawchive Downloader como parte de su apoyo."
+    ]
+  },
+  "compare": {
+    "title": "Cómo se compara",
+    "lead": "Comprobado el {date} con las páginas de cada proyecto. Un guion significa que la documentación de ese proyecto no lo menciona; puede que exista igualmente.",
+    "full": "La comparación completa, con fuentes",
+    "thisApp": "Esta aplicación",
+    "yes": "Sí",
+    "partly": "En parte",
+    "notMentioned": "No se menciona",
+    "sizesNote": "* Los tamaños de descarga de KToolBox y kumono se comprobaron por última vez el 19 de noviembre de 2026.",
+    "kinds": {
+      "app": "Aplicación de escritorio y Android",
+      "desktop": "Aplicación de escritorio",
+      "cli": "Línea de comandos"
+    },
+    "off": "Desactivado por ahora",
+    "rows": {
+      "kind": "Qué es",
+      "download": "Descarga para Windows",
+      "release": "Última versión",
+      "kemonoCoomer": "Kemono y Coomer",
+      "resume": "Reanuda tras una pausa o un reinicio",
+      "sha": "Comprobación SHA-256 de cada archivo",
+      "outside": "Descargas de Mega, Drive y otros servicios",
+      "creatorSearch": "Buscar creadores por nombre",
+      "watch": "Seguir creadores y traer publicaciones nuevas",
+      "zip": "Un ZIP por publicación",
+      "polite": "Límites respetuosos y esperas ante un 429",
+      "retries": "Reintenta por sí sola los archivos fallidos",
+      "gallery": "Galería sin conexión de tus descargas",
+      "organize": "Ordena los archivos que ya tienes",
+      "backup": "Modo portátil y copia de seguridad completa",
+      "extension": "Extensión del navegador que pasa las descargas a la aplicación",
+      "languages": "Idiomas de la interfaz"
+    },
+    "fullPage": "Ver todas las funciones lado a lado"
+  },
+  "privacy": {
+    "title": "Privada y respetuosa con los sitios",
+    "body": [
+      "Sin cuentas, sin analíticas, sin rastreo. Los ajustes, el historial, la lista de seguimiento, los favoritos y los registros se quedan en la carpeta de la aplicación en tu dispositivo.",
+      "La aplicación solo se conecta a los sitios que usas, a los servicios de archivos de los enlaces que decides descargar y, si dejas activada la búsqueda de actualizaciones, a GitHub. Las claves de Mega se usan en tu dispositivo y nunca se envían a ningún sitio."
+    ],
+    "politeTitle": "Respetuoso por diseño",
+    "polite": "Cada sitio pide a los clientes como máximo cinco descargas a la vez y una solicitud nueva por segundo. La aplicación cumple las dos cosas en cada sitio, dice quién es en su user agent y, cuando un sitio responde 429, todas las solicitudes a ese sitio esperan el tiempo que indique.",
+    "policy": "La política de privacidad"
+  },
+  "get": {
+    "title": "Consíguela",
+    "kofiTitle": "La versión oficial",
+    "kofiBody": "Instaladores listos y probados; además, comprar uno mantiene vivo el proyecto.",
+    "kofiButton": "Consíguelo en Ko-fi",
+    "platforms": [
+      {
+        "os": "Windows",
+        "files": "Instalador, MSI y portátil"
+      },
+      {
+        "os": "macOS",
+        "files": "DMG universal, Apple Silicon e Intel"
+      },
+      {
+        "os": "Linux",
+        "files": "AppImage, deb y rpm"
+      },
+      {
+        "os": "Android",
+        "files": "APK para ARM de 64 y 32 bits"
+      }
+    ],
+    "buildTitle": "Compílalo tú mismo",
+    "buildBody": "Gratis. Necesitas Node.js 20 o posterior, pnpm 10, Rust y los requisitos previos de Tauri para tu sistema.",
+    "buildAfter": "Los instaladores quedan en `src-tauri/target/release/bundle/`. Las versiones compiladas por tu cuenta aparecen como **Compilado desde el código** en la página Acerca de.",
+    "buildGuide": "Notas de compilación completas, Android incluido",
+    "firstRunTitle": "La primera vez",
+    "firstRun": [
+      {
+        "os": "Windows",
+        "body": "Los instaladores aún no tienen firma de código, así que SmartScreen pregunta la primera vez: elige **Más información > Ejecutar de todas formas**. La aplicación usa el runtime de WebView2 que ya traen Windows 10 y 11."
+      },
+      {
+        "os": "macOS",
+        "body": "Gatekeeper pregunta la primera vez: haz clic derecho en la aplicación y elige **Abrir**."
+      },
+      {
+        "os": "Linux",
+        "body": "Necesita WebKitGTK 4.1, que los paquetes instalan como dependencia."
+      },
+      {
+        "os": "Android",
+        "body": "Abre el APK en el dispositivo y permite instalar desde la aplicación con la que lo abriste. Un APK oficial más nuevo se instala encima del anterior y lo conserva todo."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Preguntas",
+    "items": [
+      {
+        "q": "¿Es gratis?",
+        "a": "El código es libre, con licencia MIT, y cualquiera puede compilarlo. Los instaladores listos se venden en Ko-fi; comprar uno es la forma fácil de tener la aplicación y financia el trabajo."
+      },
+      {
+        "q": "¿Necesito una cuenta en los sitios?",
+        "a": "No. Todo funciona sin iniciar sesión, y nunca tienes que darle a la aplicación una contraseña ni una cookie."
+      },
+      {
+        "q": "¿Va a saturar los sitios?",
+        "a": "No. Respeta los límites de cada sitio (cinco descargas a la vez, una solicitud nueva por segundo), dice quién es y espera cuando un sitio se lo pide."
+      },
+      {
+        "q": "¿Qué pasa si se corta la conexión?",
+        "a": "El archivo continúa donde se quedó, tras una pausa, un corte de conexión o un reinicio de la aplicación, y al terminar se comprueba con su SHA-256."
+      },
+      {
+        "q": "¿Puede descomprimir archivos RAR o 7z?",
+        "a": "No, solo ZIP. RAR y 7z, convertir imágenes y etiquetar audio se dejan fuera a propósito: cambian tus archivos o necesitan componentes grandes, y las herramientas dedicadas lo hacen mejor."
+      },
+      {
+        "q": "¿Y los servicios que piden una cuenta o un captcha?",
+        "a": "No se descargan. Sus enlaces se siguen listando y se guardan en `links.txt`."
+      },
+      {
+        "q": "¿Se actualiza sola?",
+        "a": "No. Puede buscar una versión más nueva y llevarte a Ko-fi o al código, pero nunca instala nada por su cuenta."
+      },
+      {
+        "q": "¿Dónde se guardan mis ajustes?",
+        "a": "En la carpeta propia de la aplicación en tu dispositivo, en una base de datos SQLite. Con una carpeta `data` junto al programa, todo se queda ahí."
+      }
+    ]
+  },
+  "footer": {
+    "disclaimer": "Este proyecto no está afiliado a Pawchive, Kemono ni Coomer. Los creadores dependen de sus seguidores: descarga solo aquello a lo que tienes derecho, para uso personal, y apoya a los creadores que te gustan en sus propias páginas. Eres responsable de cómo usas la aplicación y de cumplir las leyes del lugar donde vives.",
+    "made": "Hecho por VoxDroid. Licencia MIT.",
+    "credits": "Hecho con Tauri, Rust y Svelte. JetBrains Mono y Nerd Fonts bajo la SIL Open Font License. El icono está renderizado en Blender. La música del vídeo se compuso para él.",
+    "links": {
+      "kofi": "Ko-fi",
+      "github": "GitHub",
+      "changelog": "Registro de cambios",
+      "privacy": "Privacidad",
+      "issues": "Informar de un problema",
+      "license": "Licencia"
+    },
+    "languages": "Este sitio en",
+    "voice": "La voz del vídeo es de Kokoro, un modelo de voz abierto con licencia Apache 2.0, ejecutado en nuestro propio equipo.",
+    "pages": "En este sitio",
+    "top": "Volver arriba"
+  },
+  "guide": {
+    "title": "Guía",
+    "lead": "Cómo funciona todo, en breve. Es la misma guía que tiene la aplicación en Ayuda, más los nombres de archivo y los atajos de teclado.",
+    "search": "Buscar en la guía",
+    "empty": "Nada en la guía coincide con eso.",
+    "onThisPage": "En esta página",
+    "back": "Volver a la página de inicio",
+    "namingTitle": "Nombres de archivos y carpetas",
+    "namingLead": "Los archivos van a tu carpeta de descargas, organizados según plantillas que puedes cambiar en Ajustes > Nombres de archivo, con una vista previa en vivo.",
+    "namingDefaults": "Predeterminados",
+    "namingKinds": {
+      "folder": "Carpeta",
+      "file": "Archivo",
+      "zip": "Archivo ZIP"
+    },
+    "tokensTitle": "Variables",
+    "tokensNote": "Las fechas aceptan un formato (`{published:YYYY/MM}`), `{index}` un ancho (`{index:3}` da `007`) y `{hash}` una longitud (`{hash:8}`). Cada valor se limpia para que los nombres sean válidos en Windows, macOS y Linux, no puedan ocultar su extensión real y nunca apunten fuera de la carpeta de descargas.",
+    "shortcutsTitle": "Atajos de teclado",
+    "shortcutsNote": "En macOS, Cmd sustituye a Ctrl.",
+    "android": "En Android",
+    "siteToken": "Sitio: pawchive, kemono o coomer",
+    "tokenCol": "Variable",
+    "meaningCol": "Qué inserta",
+    "keysCol": "Teclas",
+    "actionCol": "Qué hacen"
+  },
+  "notFound": {
+    "title": "Aquí no hay nada.",
+    "body": "Esa página no existe o se ha movido.",
+    "home": "Ir a la página de inicio"
+  },
+  "search": {
+    "title": "Buscar en el sitio",
+    "placeholder": "Busca funciones, la guía, cómo compilar…",
+    "empty": "No hay nada que coincida. Prueba con una palabra más corta.",
+    "hint": "↑ ↓ para moverte, Intro para abrir, Esc para cerrar",
+    "close": "Cerrar",
+    "loading": "Cargando…",
+    "pages": {
+      "home": "Inicio",
+      "guide": "Guía",
+      "compare": "Comparar",
+      "develop": "Desarrollar"
+    }
+  },
+  "release": {
+    "latest": "Última versión",
+    "on": "{version}, publicada el {date}",
+    "notes": "Qué ha cambiado"
+  },
+  "comparePage": {
+    "title": "Cómo se compara",
+    "lead": "Todos los descargadores de Pawchive que pudimos encontrar, junto a este. Cada proyecto se revisó en sus propias páginas y versiones, la última vez el {date}. Un guion significa que la documentación de ese proyecto no lo menciona, no que no pueda hacerlo.",
+    "jump": "Ir a",
+    "legendTitle": "Cómo leer las tablas",
+    "legend": {
+      "yes": "Sí, lo hace",
+      "partly": "En parte, o con límites",
+      "none": "No aparece en su documentación",
+      "stand": "Donde esta aplicación destaca"
+    },
+    "toolsTitle": "Las herramientas",
+    "visit": "Página del proyecto",
+    "leftOutTitle": "Lo que se queda fuera a propósito",
+    "leftOutLead": "Lo que Pawchive Downloader no hace, y por qué.",
+    "sourcesTitle": "Fuentes",
+    "sourcesLead": "Cada fila se comprobó con estas páginas. Los tamaños son los de la descarga para Windows de la última versión de cada proyecto. Las estrellas no se incluyen porque cambian cada día.",
+    "readme": "README y documentación",
+    "releases": "Versiones",
+    "docs": "Sitio de documentación",
+    "thisRepo": "El código y el registro de cambios de esta aplicación",
+    "inEnglish": "La misma comparación en el repositorio (en inglés)",
+    "wrong": "¿Ves algo desactualizado? {link} y se corrige.",
+    "wrongLink": "Abre un issue",
+    "t": {
+      "9": "9",
+      "14": "14",
+      "A look at the other tools people use to download from Pawchive (and from Kemono, the site Pawchive is based on), made in November 2026 from each project's own documentation and releases, and checked again on 11 December 2026. It shows where Pawchive Downloader stands and what it deliberately leaves out.": "Un repaso a las otras herramientas que se usan para descargar de Pawchive (y de Kemono, el sitio en el que se basa Pawchive), hecho en noviembre de 2026 a partir de la documentación y las versiones de cada proyecto, y revisado de nuevo el 11 de diciembre de 2026. Muestra en qué punto está Pawchive Downloader y qué deja fuera a propósito.",
+      "The tools:": "Las herramientas:",
+      "Legend: **Yes**, **Partly**, a short note, or **-** when the project's documentation does not mention it (it may still exist).": "Leyenda: **Sí**, **En parte**, una nota breve, o **-** cuando la documentación del proyecto no lo menciona (puede que exista igualmente).",
+      "desktop app for Windows, macOS and Linux, and an Android app built from the same code.": "aplicación de escritorio para Windows, macOS y Linux, y una aplicación de Android hecha con el mismo código.",
+      "by whyamihere773: Python desktop app for Pawchive, Cum.st, Telegram and other hosts. Its README says Kemono and Coomer support is \"turned off for now\".": "de whyamihere773: aplicación de escritorio en Python para Pawchive, Cum.st, Telegram y otros servicios. Su README dice que el soporte de Kemono y Coomer está \"desactivado por ahora\".",
+      "command line tool with a web interface, a Python API and an MCP service.": "herramienta de línea de comandos con interfaz web, una API de Python y un servicio MCP.",
+      "by Yuvi9587: Python desktop app for Kemono, Coomer, Pawchive and more, which now also downloads from Mega, Google Drive, Dropbox and GoFile. (Yuvi9587 started a separate, newer app called Pawchive-Downloader in November 2026; it is not in the tables.)": "de Yuvi9587: aplicación de escritorio en Python para Kemono, Coomer, Pawchive y más, que ahora también descarga de Mega, Google Drive, Dropbox y GoFile. (En noviembre de 2026, Yuvi9587 empezó otra aplicación, más nueva, llamada Pawchive-Downloader; no está en las tablas.)",
+      "general command line downloader with a Pawchive extractor. Its development moved from GitHub to Codeberg.": "descargador general de línea de comandos con un extractor para Pawchive. Su desarrollo se mudó de GitHub a Codeberg.",
+      "Rust command line tool.": "herramienta de línea de comandos en Rust.",
+      "a userscript that zips one post in the browser.": "un userscript que mete una publicación en un ZIP desde el navegador.",
+      "this app's little sibling, an extension that works on the page you view and hands downloads to this app.": "la hermana pequeña de esta aplicación: una extensión que funciona en la página que estás viendo y le pasa las descargas a esta aplicación.",
+      "At a glance": "De un vistazo",
+      "Sizes are the Windows download of each project's latest release, checked on 2026-12-11 where the release page could be read (KToolBox's and kumono's sizes are from 2026-11-19). Star counts are left out: they change every day and could not all be checked on the same day.": "Los tamaños son los de la descarga para Windows de la última versión de cada proyecto, comprobados el 11 de diciembre de 2026 cuando se pudo leer la página de la versión (los de KToolBox y kumono son del 19 de noviembre de 2026). Las estrellas no se incluyen: cambian cada día y no se pudieron comprobar todas el mismo día.",
+      "Kind": "Qué es",
+      "Desktop and Android app": "Aplicación de escritorio y Android",
+      "Desktop app": "Aplicación de escritorio",
+      "CLI and web UI": "CLI e interfaz web",
+      "CLI": "CLI",
+      "Windows download": "Descarga para Windows",
+      "5.9 MB zip (19 MB exe)": "zip de 5,9 MB (exe de 19 MB)",
+      "388 MB zip": "zip de 388 MB",
+      "43 MB zip": "zip de 43 MB",
+      "15 MB exe + 120 MB `_internal.rar`": "exe de 15 MB + `_internal.rar` de 120 MB",
+      "22 MB exe, or pip": "exe de 22 MB, o pip",
+      "8 MB exe": "exe de 8 MB",
+      "Installers": "Instaladores",
+      "Setup, MSI, portable, DMG, AppImage, deb, rpm, APK": "Instalador, MSI, portátil, DMG, AppImage, deb, rpm, APK",
+      "Zip, tar.gz, Flatpak, Arch package": "Zip, tar.gz, Flatpak, paquete de Arch",
+      "Zip per system, pip": "Un zip por sistema, pip",
+      "Exe and `_internal.rar`": "Exe y `_internal.rar`",
+      "pip, exe, Linux": "pip, exe, Linux",
+      "Binary, AUR, cargo": "Binario, AUR, cargo",
+      "Systems": "Sistemas",
+      "Windows, macOS (universal), Linux, Android": "Windows, macOS (universal), Linux, Android",
+      "Windows, Linux": "Windows, Linux",
+      "Windows, macOS, Linux": "Windows, macOS, Linux",
+      "Windows": "Windows",
+      "Any with Python": "Cualquiera con Python",
+      "Built with": "Hecho con",
+      "Rust and Svelte (Tauri)": "Rust y Svelte (Tauri)",
+      "Python, PySide6 and QML": "Python, PySide6 y QML",
+      "Python and TypeScript": "Python y TypeScript",
+      "Python (Qt)": "Python (Qt)",
+      "Python": "Python",
+      "Rust": "Rust",
+      "Sites": "Sitios",
+      "Pawchive, Kemono, Coomer": "Pawchive, Kemono, Coomer",
+      "Pawchive, Cum.st, Telegram, others": "Pawchive, Cum.st, Telegram, otros",
+      "Pawchive": "Pawchive",
+      "Kemono, Coomer, Pawchive, Bunkr, others": "Kemono, Coomer, Pawchive, Bunkr, otros",
+      "Hundreds": "Cientos",
+      "Kemono, Coomer": "Kemono, Coomer",
+      "Latest release": "Última versión",
+      "2.3.0, 2026-12-06": "2.3.0, 2026-12-06",
+      "1.5.3, 2026-12-11": "1.5.3, 2026-12-11",
+      "1.1.0, 2026-11-30": "1.1.0, 2026-11-30",
+      "10.01, 2026-10-12": "10.01, 2026-10-12",
+      "1.32.22, 2026-12-04": "1.32.22, 2026-12-04",
+      "0.77.1, 2026-09-12": "0.77.1, 2026-09-12",
+      "License": "Licencia",
+      "MIT (builds on Ko-fi)": "MIT (versiones listas en Ko-fi)",
+      "own license file": "licencia propia",
+      "BSD-3-Clause": "BSD-3-Clause",
+      "MIT": "MIT",
+      "GPL-2.0": "GPL-2.0",
+      "MIT-0": "MIT-0",
+      "Automated tests": "Pruebas automáticas",
+      "About 300 (Rust, unit, UI) on 3 systems": "Unas 300 (Rust, unitarias, interfaz) en 3 sistemas",
+      "Getting posts": "Obtener publicaciones",
+      "Single posts, creators, site search": "Publicaciones sueltas, creadores, búsqueda en el sitio",
+      "Paste, drop or import many links": "Pegar, soltar o importar muchos enlaces",
+      "Search creators by name": "Buscar creadores por nombre",
+      "Browse a post's files with thumbnails before downloading": "Ver los archivos de una publicación con miniaturas antes de descargar",
+      "Partly (web UI)": "En parte (interfaz web)",
+      "Image viewer while picking files": "Visor de imágenes al elegir archivos",
+      "Linked accounts of a creator": "Cuentas vinculadas de un creador",
+      "Shown": "Se muestran",
+      "Preview-only files (signed relay links)": "Archivos solo con vista previa (enlaces temporales firmados)",
+      "Comments": "Comentarios",
+      "Announcements": "Anuncios",
+      "Outside links (Mega, Drive...) and passwords": "Enlaces externos (Mega, Drive...) y contraseñas",
+      "Saved, listed, downloaded": "Se guardan, se listan y se descargan",
+      "Downloads them": "Los descarga",
+      "Metadata": "Metadatos",
+      "Downloads from outside hosts": "Descargas de servicios externos",
+      "Yes: Mega (decrypted), Drive, Dropbox, Pixeldrain, GoFile, MediaFire": "Sí: Mega (descifrado), Drive, Dropbox, Pixeldrain, GoFile, MediaFire",
+      "Some": "Algunos",
+      "Choosing what to download": "Elegir qué descargar",
+      "File types by category": "Tipos de archivo por categoría",
+      "Exact extensions to keep or skip": "Extensiones concretas que conservar u omitir",
+      "Keywords a post must have": "Palabras que debe tener una publicación",
+      "Yes (title)": "Sí (título)",
+      "Yes (expressions)": "Sí (expresiones)",
+      "Words that skip a post or a file": "Palabras que hacen omitir una publicación o un archivo",
+      "Regular expressions in filters": "Expresiones regulares en los filtros",
+      "Date range": "Rango de fechas",
+      "Newest N posts": "Las N publicaciones más recientes",
+      "Offset and length": "Desplazamiento y cantidad",
+      "Ranges": "Rangos",
+      "Skip files already downloaded (by content hash)": "Omitir archivos ya descargados (por hash del contenido)",
+      "Archive file": "Archivo de registro",
+      "Remove words from names": "Quitar palabras de los nombres",
+      "Name templates": "Plantillas de nombres",
+      "Yes, with live preview": "Sí, con vista previa en vivo",
+      "Downloading": "La descarga",
+      "Resume after pause, network loss or restart": "Reanudar tras una pausa, un corte de red o un reinicio",
+      "SHA-256 check of every file": "Comprobación SHA-256 de cada archivo",
+      "One ZIP per post (ZIP64, split parts)": "Un ZIP por publicación (ZIP64, en partes)",
+      "Post-processor": "Posprocesador",
+      "Polite limits and 429 cooldowns": "Límites respetuosos y esperas ante un 429",
+      "Proxy and Tor": "Proxy y Tor",
+      "Partly (proxy)": "En parte (proxy)",
+      "Speed limit": "Límite de velocidad",
+      "Waits for the network instead of failing": "Espera a que vuelva la red en vez de fallar",
+      "Waits instead of failing when the disk is full": "Espera en vez de fallar si el disco está lleno",
+      "Download window (for example at night)": "Horario de descarga (por ejemplo, de noche)",
+      "Cron plans": "Planes con cron",
+      "Keeps the computer awake": "Mantiene el equipo despierto",
+      "Quit, sleep or shut down when done": "Cerrar, suspender o apagar al terminar",
+      "Queue with pause, reorder and retry per file": "Cola con pausa, reordenación y reintento por archivo",
+      "Retry all failed, export failed list": "Reintentar todos los fallidos, exportar la lista de fallidos",
+      "Rerun": "Volver a ejecutar",
+      "Notices dead media servers, falls back to thumbnails": "Detecta servidores de medios caídos y recurre a las miniaturas",
+      "Unpacks ZIP archives with the post's passwords": "Descomprime los ZIP con las contraseñas de la publicación",
+      "Yes (zip, rar, 7z)": "Sí (zip, rar, 7z)",
+      "Retries failed files later by itself": "Reintenta más tarde y por sí sola los archivos fallidos",
+      "Keeping up and looking back": "Estar al día y mirar atrás",
+      "Watchlist with new-post badges and notifications": "Lista de seguimiento con insignias y avisos de publicaciones nuevas",
+      "Sync plans": "Planes de sincronización",
+      "Download new posts automatically": "Descargar publicaciones nuevas automáticamente",
+      "Per-creator folder, mode and filters": "Carpeta, modo y filtros por creador",
+      "Per plan": "Por plan",
+      "Favorites with notes": "Favoritos con notas",
+      "Account favorites": "Favoritos de la cuenta",
+      "History with download again and CSV": "Historial con volver a descargar y CSV",
+      "Statistics": "Estadísticas",
+      "Overview": "Resumen",
+      "Offline gallery of everything downloaded": "Galería sin conexión de todo lo descargado",
+      "Find deleted or moved files and get them back": "Encontrar archivos borrados o movidos y recuperarlos",
+      "Yes, by themselves": "Sí, automáticamente",
+      "Sort files you already have, also from other downloaders": "Ordenar los archivos que ya tienes, también los de otros descargadores",
+      "Crash-safe queue": "Cola a prueba de fallos",
+      "Read markers on posts": "Marcas de lectura en las publicaciones",
+      "Portable mode, full backup and restore": "Modo portátil, copia de seguridad completa y restauración",
+      "Partly (portable)": "En parte (portátil)",
+      "Browser extension hands downloads to the app": "Extensión del navegador que pasa las descargas a la aplicación",
+      "The app itself": "La aplicación en sí",
+      "Native app for Windows, macOS and Linux": "Aplicación nativa para Windows, macOS y Linux",
+      "Rust CLI": "CLI en Rust",
+      "Tray, start at sign-in, taskbar progress": "Bandeja, inicio al iniciar sesión, progreso en la barra de tareas",
+      "Languages": "Idiomas",
+      "Docs in 7": "Documentación en 7",
+      "English": "Inglés",
+      "Themes": "Temas",
+      "6, accents and 6 hand-drawn looks": "6, colores de acento y 6 estilos dibujados a mano",
+      "n/a": "n/a",
+      "Searchable help inside the app": "Ayuda con búsqueda dentro de la aplicación",
+      "Docs site": "Sitio de documentación",
+      "**RAR and 7z archives, converting images, tagging audio, AI character recognition.** These change your files or need large extra components; dedicated tools do them better. ZIP archives are unpacked.": "**Archivos RAR y 7z, conversión de imágenes, etiquetado de audio, reconocimiento de personajes con IA.** Cambian tus archivos o necesitan componentes extra grandes, y las herramientas dedicadas lo hacen mejor. Los ZIP sí se descomprimen.",
+      "**Hosts that need an account or a captcha** (Bunkr and similar). Their links are still listed and saved to `links.txt`.": "**Servicios que piden una cuenta o un captcha** (Bunkr y similares). Sus enlaces se siguen listando y se guardan en `links.txt`.",
+      "**Signing in.** Everything the app does works without an account, and no password or cookie ever has to be handed to it.": "**Iniciar sesión.** Todo lo que hace la aplicación funciona sin cuenta, y nunca hay que darle una contraseña ni una cookie.",
+      "**Discord servers on Kemono.** They are a chat archive rather than posts; they may come later.": "**Servidores de Discord en Kemono.** Son un archivo de chats más que publicaciones; puede que lleguen más adelante."
+    }
+  },
+  "develop": {
+    "title": "Compilar y desarrollar",
+    "lead": "Todo lo que necesitas para ejecutar Pawchive Downloader desde el código, cambiarlo, probarlo y compilar tus propios instaladores. El código es gratis, y compilarlo también.",
+    "onThisPage": "En esta página",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "docs": "Más en el repositorio",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Cómo encaja todo",
+        "body": [
+          "Pawchive Downloader es una aplicación de Tauri 2. Un núcleo en Rust se encarga de todo lo que toca la red o el disco, y una interfaz en Svelte 5 se ejecuta en el webview del propio sistema: WebView2 en Windows, WKWebView en macOS, WebKitGTK en Linux y Android System WebView en los móviles.",
+          "Las dos partes se comunican con comandos y eventos tipados. En la interfaz, `src/lib/api.ts` es el único archivo que llama a Rust. En un navegador normal carga en su lugar un backend de demostración (`src/lib/mock.ts`) con datos de ejemplo. La demo en vivo de este sitio funciona con él, igual que las pruebas de la interfaz."
+        ],
+        "links": [
+          ["docs/ARCHITECTURE.md", "Arquitectura"],
+          ["docs/BRIDGE.md", "Puente con la extensión del navegador"]
+        ]
+      },
+      {
+        "id": "needs",
+        "title": "Lo que necesitas",
+        "body": [
+          "Node.js 20 o posterior (la CI usa la 22), pnpm 10 y Rust estable, además de los requisitos previos de Tauri para tu sistema. Elige el tuyo:"
+        ],
+        "tabs": [
+          {
+            "os": "windows",
+            "label": "Windows",
+            "body": [
+              "Microsoft C++ Build Tools con la carga de trabajo **Desktop development with C++**. WebView2 ya viene con Windows 10 (versión 1803 y posteriores) y Windows 11.",
+              "Al instalar Rust, elige la toolchain de MSVC. Si ya tienes Rust, cámbiate a ella:"
+            ],
+            "code": [["rustup default stable-msvc", ""]],
+            "after": [
+              "Si la compilación del MSI falla con `failed to run light.exe`, activa la característica opcional de Windows **VBSCRIPT**."
+            ]
+          },
+          {
+            "os": "mac",
+            "label": "macOS",
+            "body": [
+              "Xcode, o solo sus Command Line Tools si únicamente compilas la aplicación de escritorio. Después, Rust:"
+            ],
+            "code": [
+              ["xcode-select --install", ""],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": []
+          },
+          {
+            "os": "linux",
+            "label": "Linux",
+            "body": ["WebKitGTK 4.1 y algunas bibliotecas. En Debian y Ubuntu:"],
+            "code": [
+              ["sudo apt update", ""],
+              [
+                "sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev",
+                ""
+              ],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": ["Fedora, Arch y otros sistemas tienen los mismos paquetes con otros nombres."]
+          }
+        ],
+        "after": [
+          "pnpm tiene su propia guía de instalación. El repositorio fija la versión exacta en `package.json`, así que cualquier pnpm 10 la usa."
+        ],
+        "links": [
+          ["https://v2.tauri.app/start/prerequisites/", "Requisitos previos de Tauri"],
+          ["https://pnpm.io/installation", "Instalar pnpm"],
+          ["https://rustup.rs", "rustup"]
+        ]
+      },
+      {
+        "id": "clone",
+        "title": "Conseguir el código",
+        "code": [
+          ["git clone https://github.com/VoxDroid/PawchiveDownloader.git", ""],
+          ["cd PawchiveDownloader", ""],
+          ["pnpm install", ""]
+        ]
+      },
+      {
+        "id": "run",
+        "title": "Ejecutarlo",
+        "code": [
+          ["pnpm app:dev", "la aplicación, con recarga en caliente"],
+          ["pnpm dev", "solo la interfaz, en un navegador, con datos de demostración"]
+        ],
+        "body": [
+          "El primer `pnpm app:dev` compila toda la parte de Rust, así que dale unos minutos. Después solo se recompila lo que haya cambiado.",
+          "`pnpm dev` arranca en segundos y es la forma más rápida de trabajar en cualquier cosa que se vea. Añade esto a la dirección para abrirlo de una forma concreta: `?lang=ja` para un idioma, `?look=riso` para un estilo, `?platform=android` para el diseño de móvil y `?setup=1` para la pantalla del primer inicio."
+        ]
+      },
+      {
+        "id": "tests",
+        "title": "Pruebas y comprobaciones",
+        "body": [
+          "Hay unas 300 pruebas automáticas. Las pruebas unitarias de Rust están junto al código. Las pruebas del motor ponen el motor de descargas real contra un Pawchive simulado: creadores completos, reanudaciones, límites de solicitudes, sumas de verificación que fallan, enlaces solo con vista previa, salida en ZIP, pausar, reanudar y cancelar, y la lista de seguimiento. Vitest cubre la lógica y los componentes de la interfaz, y Playwright va haciendo clic por la interfaz sobre el backend de demostración."
+        ],
+        "code": [
+          ["pnpm check", "lint, formato, tipos, traducciones, Vitest"],
+          ["pnpm test:rust", "pruebas unitarias y del motor en Rust"],
+          [
+            "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+            "lints de Rust, los avisos cuentan como errores"
+          ],
+          ["cargo fmt --manifest-path src-tauri/Cargo.toml --check", "formato de Rust"],
+          ["pnpm test:e2e", "Playwright; PW_CHANNEL=msedge usa Edge"],
+          ["pnpm test:coverage", "Vitest con informe de cobertura"]
+        ],
+        "table": {
+          "head": ["Qué", "Herramienta", "Dónde"],
+          "rows": [
+            ["Pruebas unitarias de Rust", "`cargo test`", "Módulos `#[cfg(test)]` junto al código"],
+            [
+              "El motor, de principio a fin",
+              "`cargo test` y wiremock",
+              "`src-tauri/tests/engine.rs`"
+            ],
+            ["Lógica y componentes de la interfaz", "Vitest y Testing Library", "`tests/unit/`"],
+            ["Flujos de la interfaz", "Playwright sobre el backend de demostración", "`tests/e2e/`"]
+          ]
+        },
+        "after": [
+          "La CI las ejecuta todas en Windows, macOS y Linux con cada push y pull request, y compila el APK de Android.",
+          "También hay unas cuantas comprobaciones contra el sitio real. Se omiten por defecto para que la CI nunca toque Pawchive. Ejecútalas de vez en cuando, desde `src-tauri`:"
+        ],
+        "code2": [["cargo test --test live -- --ignored --test-threads=1", ""]]
+      },
+      {
+        "id": "build",
+        "title": "Compilar los instaladores",
+        "code": [["pnpm tauri build", ""]],
+        "body": [
+          "Los instaladores quedan en `src-tauri/target/release/bundle/` y el programa en sí en `src-tauri/target/release/`. Cada sistema compila los suyos:"
+        ],
+        "list": [
+          "**Windows:** un instalador NSIS (`.exe`) y un MSI.",
+          "**macOS:** la `.app` y un `.dmg`.",
+          "**Linux:** `.deb`, `.rpm` y un AppImage."
+        ],
+        "after": [
+          "Para tener una sola aplicación de Mac que funcione en Apple Silicon y en Intel, añade los dos targets de Rust y compila el target universal:"
+        ],
+        "code2": [
+          ["rustup target add aarch64-apple-darwin x86_64-apple-darwin", ""],
+          ["pnpm tauri build --target universal-apple-darwin", ""]
+        ],
+        "after2": [
+          "Una versión compilada por tu cuenta dice **Compilado desde el código** en la página Acerca de, y las versiones listas de Ko-fi dicen **Versión oficial**. Las dos salen del mismo código."
+        ]
+      },
+      {
+        "id": "android",
+        "title": "Compilar para Android",
+        "body": [
+          "También necesitas Android Studio (o sus herramientas de línea de comandos) con la plataforma del SDK para el nivel de API 37, el NDK y Java 17 o posterior (la CI usa el 21). Sirve el Java que trae Android Studio. Define `ANDROID_HOME`, `NDK_HOME` y `JAVA_HOME`, añade los targets de Rust y compila:"
+        ],
+        "code": [
+          [
+            "rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android",
+            ""
+          ],
+          ["pnpm tauri android build --apk", "todos los tipos de procesador"],
+          [
+            "pnpm tauri android build --apk --target aarch64",
+            "solo ARM de 64 bits, el que tiene casi cualquier móvil"
+          ],
+          ["pnpm tauri android dev", "ejecutar en un móvil o un emulador, con recarga en caliente"]
+        ],
+        "after": [
+          "Los APK quedan en `src-tauri/gen/android/app/build/outputs/apk/`. Un APK de release queda sin firmar a menos que `src-tauri/gen/android/keystore.properties` indique tu clave de firma. Ese archivo nunca se sube al repositorio.",
+          "En Windows, la compilación enlaza la biblioteca de la aplicación con el proyecto de Android mediante un enlace simbólico, y Windows solo lo permite con el **Modo de desarrollador** activado (Configuración > Sistema > Para programadores) o desde una terminal de administrador."
+        ]
+      },
+      {
+        "id": "layout",
+        "title": "Dónde está cada cosa",
+        "body": [
+          "Todo lo que toca la red o el disco está en `src-tauri/src`. Todo lo que ves está en `src`."
+        ],
+        "paths": [
+          [
+            "src-tauri/src/pawchive/",
+            "Los sitios (Pawchive, Kemono, Coomer), el cliente de la API, las listas de creadores, los enlaces y los archivos solo con vista previa"
+          ],
+          [
+            "src-tauri/src/hosts/",
+            "Mega (con descifrado), Google Drive, Dropbox, Pixeldrain, GoFile y MediaFire"
+          ],
+          [
+            "src-tauri/src/net/",
+            "El cliente HTTP, el limitador de solicitudes y el límite de velocidad"
+          ],
+          ["src-tauri/src/naming/", "Plantillas de nombres y nombres de archivo seguros"],
+          [
+            "src-tauri/src/jobs/",
+            "Trabajos, filtros, planificación, el motor, transferencias, ZIP y descompresión"
+          ],
+          [
+            "src-tauri/src/store/",
+            "La base de datos SQLite: cola, historial, hashes, lista de seguimiento, favoritos, marcas de lectura"
+          ],
+          [
+            "src-tauri/src/organize.rs",
+            "Herramientas: ordenar los archivos que ya tienes, y deshacerlo"
+          ],
+          ["src-tauri/src/gallery.rs", "La Biblioteca: análisis de carpetas y miniaturas"],
+          ["src-tauri/src/bridge.rs", "El servidor local para la extensión del navegador"],
+          [
+            "src-tauri/src/power.rs",
+            "Mantener el equipo despierto, espacio libre, suspender y apagar"
+          ],
+          ["src-tauri/src/watch.rs", "Comprobaciones programadas de la lista de seguimiento"],
+          [
+            "src-tauri/src/app.rs",
+            "Ventana, bandeja, notificaciones, portapapeles, actualizaciones en directo"
+          ],
+          [
+            "src-tauri/src/android.rs",
+            "Android: acceso a archivos, el servicio de descargas, enlaces compartidos"
+          ],
+          ["src-tauri/gen/android/", "El proyecto de Android (Kotlin)"],
+          ["src-tauri/src/commands.rs", "Todo lo que la interfaz puede llamar"],
+          [
+            "src-tauri/tests/",
+            "Pruebas del motor contra un sitio simulado, y las comprobaciones contra el sitio real"
+          ],
+          ["src/features/", "Una carpeta por cada página de la aplicación"],
+          ["src/ui/", "Componentes, diseño, tema, los estilos dibujados a mano, estado"],
+          ["src/lib/", "El puente con Rust, el backend de demostración, traducciones, utilidades"],
+          ["tests/", "Pruebas de Vitest y Playwright"],
+          [
+            "scripts/",
+            "Subconjuntos de fuentes, contornos de iconos, traducciones, capturas de pantalla"
+          ],
+          ["site/", "Este sitio web"]
+        ]
+      },
+      {
+        "id": "translate",
+        "title": "Traducir",
+        "body": [
+          "La aplicación habla nueve idiomas, y cualquier mejora en la redacción es bienvenida. Los diccionarios que carga la aplicación (`src/lib/i18n/locales/`) se generan, así que los cambios van en los archivos fuente de `scripts/i18n-src/`:"
+        ],
+        "steps": [
+          "Edita o añade mensajes en `scripts/i18n-src/<locale>.json`. Conserva cada `{placeholder}` del texto en inglés.",
+          "Combínalos en los diccionarios.",
+          "Comprueba que cada idioma tiene todos los mensajes, formas de plural y marcadores.",
+          "Mira el resultado: `pnpm dev` y luego Ajustes > Idioma."
+        ],
+        "code": [
+          ["node scripts/merge-locale.mjs en ja ko zh_CN es pt_BR ru de fr", ""],
+          ["pnpm lint:locales", ""]
+        ],
+        "after": [
+          "Un mensaje puede tener una versión para Android con la misma clave más `.android`, para textos que no encajarían en un móvil. El menú de la bandeja y las notificaciones se traducen en Rust, en `src-tauri/src/app.rs`."
+        ],
+        "links": [["docs/TRANSLATING.md", "La guía completa de traducción"]]
+      },
+      {
+        "id": "contribute",
+        "title": "Contribuir",
+        "list": [
+          "Para cualquier cosa más grande que un arreglo pequeño, abre antes un issue para acordar cómo hacerlo.",
+          "Los límites de solicitudes de Pawchive (cinco descargas a la vez, una solicitud nueva por segundo, esperas ante 429 y 503) se quedan. Los cambios que se los salten no se aceptarán.",
+          "TypeScript va en modo estricto y Svelte usa solo runes. Prettier y ESLint deciden el formato, y `cargo fmt` y Clippy hacen lo mismo con Rust.",
+          "El texto de la interfaz pasa por `t('key')` y existe en todos los idiomas. Si no puedes traducir un texto nuevo, pon el inglés en todos los archivos y dilo en el pull request.",
+          "Nada de emojis, en ningún sitio.",
+          "Un cambio por pull request, con pruebas. Los cambios en el motor necesitan una prueba en `src-tauri/tests/engine.rs`. Añade una línea a `CHANGELOG.md` en Unreleased, y capturas de pantalla de todo lo que se vea (`pnpm screenshots` las genera).",
+          "Los mensajes de commit dicen qué cambió y por qué, en imperativo: “Add a speed limit”."
+        ],
+        "links": [
+          ["CONTRIBUTING.md", "Contribuir"],
+          ["CODE_OF_CONDUCT.md", "Código de conducta"]
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Informar de un problema de seguridad",
+        "body": [
+          "Infórmalo en privado, nunca en un issue público: en la pestaña Security de GitHub elige **Report a vulnerability**, o usa el correo que aparece en la política de seguridad. Incluye la versión de la aplicación que sale en Acerca de, tu sistema, los pasos y lo que podría hacer un atacante. Tendrás una respuesta en menos de una semana."
+        ],
+        "links": [
+          [
+            "https://github.com/VoxDroid/PawchiveDownloader/security/advisories/new",
+            "Informar de una vulnerabilidad"
+          ],
+          ["SECURITY.md", "Política de seguridad"]
+        ]
+      },
+      {
+        "id": "releases",
+        "title": "Cómo se publican las versiones",
+        "body": [
+          "Los mantenedores suben la versión en `package.json`, `src-tauri/Cargo.toml` y `src-tauri/tauri.conf.json`, actualizan el registro de cambios y suben una etiqueta `vX.Y.Z`. Después, un repositorio aparte y privado compila a partir de esa etiqueta los instaladores de Windows, macOS y Linux y el APK de Android firmado, que se publican en Ko-fi. La versión que se ve arriba en este sitio sale directamente de la última versión publicada."
+        ],
+        "links": [
+          ["CHANGELOG.md", "Registro de cambios"],
+          ["https://github.com/VoxDroid/PawchiveDownloader/releases", "Versiones"]
+        ]
+      },
+      {
+        "id": "site",
+        "title": "Este sitio web",
+        "body": [
+          "El sitio es HTML normal generado por un solo script, en los nueve idiomas de la aplicación. La demo en vivo es la interfaz real, compilada en modo demostración para que nunca se conecte a los sitios de verdad."
+        ],
+        "code": [
+          ["node site/build.mjs", "todo, en site/dist"],
+          ["node site/build.mjs --no-demo", "reutilizar la última compilación de la demo"]
+        ],
+        "after": [
+          "Los textos están en `site/content/`, un archivo por idioma, con `en.json` como original. La página de comparación se lee de `docs/COMPARISON.md`, así que las dos nunca se desincronizan."
+        ],
+        "links": [["site/README.md", "El README del sitio web"]]
+      }
+    ]
+  }
+}

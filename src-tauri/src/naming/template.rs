@@ -281,7 +281,9 @@ pub fn build_archive_path(
 ) -> String {
     static POST_LEVEL: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"(?i)\{(post_id|title|published|added)").unwrap());
-    let segments: Vec<&str> = folder_template.split('/').collect();
+    let normalized = folder_template.replace('\\', "/");
+    let trimmed = normalized.trim_end_matches('/');
+    let segments: Vec<&str> = trimmed.split('/').collect();
     let post_level = POST_LEVEL.is_match(segments.last().copied().unwrap_or(""));
     let parent = if post_level {
         segments[..segments.len() - 1].join("/")
@@ -360,6 +362,10 @@ mod tests {
             "Pawchive/Aster_ Vale (patreon)/Aster_ Vale - 2026-03-04 Forest _ Studies [777].zip"
         );
         assert_eq!(build_archive_path("Flat", "{post_id}", &c), "Flat/777.zip");
+        assert_eq!(
+            build_archive_path("Pawchive\\{creator}\\{title}/", "{post_id}", &c),
+            "Pawchive/Aster_ Vale/777.zip"
+        );
     }
 
     #[test]

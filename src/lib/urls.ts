@@ -82,7 +82,12 @@ export const pageUrls = {
     const s = splitService(service);
     return `${siteOrigin(s.site)}/${e(s.service)}/user/${e(creatorId)}`;
   },
-  icon: (service: string, creatorId: string) => {
+  /**
+   * A creator's picture. Null in the website's live demo (built with
+   * `--mode demo`), so a visitor's browser never asks the real sites for one.
+   */
+  icon: (service: string, creatorId: string): string | null => {
+    if (import.meta.env.MODE === 'demo') return null;
     const s = splitService(service);
     const origin =
       s.site === 'pawchive' ? siteOrigin(s.site) : `https://img.${siteOrigin(s.site).slice(8)}`;

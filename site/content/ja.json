@@ -1,0 +1,1262 @@
+{
+  "meta": {
+    "title": "Pawchive Downloader: 投稿もクリエイターも Mega のリンクも、どの OS でも",
+    "description": "Pawchive、Kemono、Coomer 用の無料でオープンソースのダウンローダー。投稿、クリエイター丸ごと、そこで共有された Mega、Google Drive、Dropbox のリンクを、再開できてチェックサムで検証されるダウンロードで保存します。Windows、macOS、Linux、Android 対応。",
+    "guideTitle": "ガイド: Pawchive Downloader",
+    "guideDescription": "Pawchive Downloader の使い方。最初のダウンロード、クリエイター、一括ダウンロード、保存形式、キュー、ウォッチリスト、ファイル名、外部ホストなど。",
+    "demoTitle": "ライブデモ: Pawchive Downloader",
+    "notFoundTitle": "ページが見つかりません",
+    "compareTitle": "Pawchive Downloader とほかのツールの比較",
+    "compareDescription": "Pawchive Downloader を KToolBox、gallery-dl、kumono やほかの Pawchive 用ダウンローダーと機能ごとに並べました。確認に使った出典も載せています。",
+    "developTitle": "Pawchive Downloader のビルドと開発",
+    "developDescription": "ソースから Pawchive Downloader を動かす方法。Windows、macOS、Linux で必要なもの、実行のしかた、テスト、インストーラーと Android APK のビルド、翻訳、コントリビュートについて。"
+  },
+  "nav": {
+    "skip": "本文へスキップ",
+    "home": "Pawchive Downloader ホーム",
+    "features": "機能",
+    "film": "動画",
+    "demo": "ライブデモ",
+    "looks": "スタイル",
+    "android": "Android",
+    "extension": "拡張機能",
+    "guide": "ガイド",
+    "download": "ダウンロード",
+    "language": "言語",
+    "menu": "メニュー",
+    "close": "閉じる",
+    "github": "GitHub のソース",
+    "compare": "比較",
+    "develop": "開発",
+    "search": "検索",
+    "look": "スタイル",
+    "lookTitle": "スタイルを変える"
+  },
+  "langBanner": {
+    "text": "このページには{lang}版もあります。",
+    "switch": "切り替える",
+    "dismiss": "このままにする"
+  },
+  "hero": {
+    "badge": "バージョン {version}、無料でオープンソース",
+    "title": "Pawchive、Kemono、Coomer のためのダウンローダー。",
+    "lead": "投稿、添付ファイル、クリエイター丸ごと、そして投稿で共有された Mega、Google Drive、Dropbox のリンクまで。Windows、macOS、Linux、Android で使えます。",
+    "download": "アプリをダウンロード",
+    "demo": "ブラウザーで試す",
+    "source": "ソースを読む",
+    "note": "ビルド済みのインストーラーは Ko-fi にあります。ソースは MIT ライセンスなので、誰でも無料でビルドできます。",
+    "shotAlt": "「ステッカー」スタイルでクリエイターの投稿を表示している Pawchive Downloader"
+  },
+  "pitch": {
+    "title": "リンクを貼り付けるか、名前を入力するだけ。",
+    "body": "欲しいものを選べば、あとはサイトに優しく、再開できて、チェックサムで検証するダウンロードエンジンがトレイからバックグラウンドで引き受けます。投稿内の Mega、Google Drive、Dropbox、Pixeldrain、GoFile、MediaFire へのリンクも一緒に取得し、投稿に書かれたパスワードを使ってお使いのコンピューター上で復号・展開します。"
+  },
+  "glance": {
+    "title": "ひと目でわかる特徴",
+    "items": [
+      {
+        "big": "3",
+        "small": "つのサイト: Pawchive、Kemono、Coomer。古い kemono.su と coomer.su のリンクも使えます"
+      },
+      {
+        "big": "7",
+        "small": "種類の外部ホストに対応。Mega はお使いのコンピューター上で復号"
+      },
+      {
+        "big": "5.9 MB",
+        "small": "Windows インストーラーのダウンロードサイズ"
+      },
+      {
+        "big": "Android",
+        "small": "8.0 以降のスマートフォンとタブレット"
+      },
+      {
+        "big": "SHA-256",
+        "small": "すべてのファイルをサイト自身のハッシュと照合"
+      },
+      {
+        "big": "6",
+        "small": "種類の手描きスタイルで、アプリ全体を描き直し"
+      },
+      {
+        "big": "9",
+        "small": "言語に対応、その場で切り替え"
+      },
+      {
+        "big": "300+",
+        "small": "件のテストを、変更のたびに Windows、macOS、Linux で実行"
+      }
+    ]
+  },
+  "film": {
+    "title": "動いているところを見る",
+    "lead": "デモデータで動く実際のアプリを、約 1 分半で紹介します。字幕はこのページの言語で表示されます。",
+    "chapters": "チャプター",
+    "poster": "動画を再生",
+    "noVideo": "お使いのブラウザーではこの動画を再生できません。代わりにダウンロードできます。",
+    "downloadVideo": "動画をダウンロード",
+    "captions": "字幕",
+    "items": [
+      {
+        "t": 0,
+        "label": "クリエイターを開く"
+      },
+      {
+        "t": 0,
+        "label": "欲しい投稿を選ぶ"
+      },
+      {
+        "t": 0,
+        "label": "バックグラウンドでダウンロード"
+      },
+      {
+        "t": 0,
+        "label": "Mega と Drive のリンク"
+      },
+      {
+        "t": 0,
+        "label": "ライブラリ"
+      },
+      {
+        "t": 0,
+        "label": "ウォッチリストとツール"
+      },
+      {
+        "t": 0,
+        "label": "6 つのスタイル"
+      }
+    ],
+    "soon": "動画は準備中です。それまでは、下のライブデモで本物のアプリを触ってみてください。",
+    "cues": {
+      "paste": "クリエイター、投稿、検索のリンクを貼り付けるか、名前を入力するだけ。",
+      "pick": "欲しい投稿にチェック。個別ファイル、投稿ごとの ZIP、サムネイルで保存できます。",
+      "download": "ダウンロードはバックグラウンドで進み、再起動後も続きから。全ファイルを照合します。",
+      "links": "投稿内の Mega や Google Drive などのリンクも、書かれたパスワードと一緒に取得。",
+      "library": "ライブラリは、ダウンロードしたものすべてのオフラインギャラリーです。",
+      "watch": "ウォッチリストがクリエイターを見張り、ツールが手元のファイルを整理します。",
+      "looks": "手描きのスタイルが 6 つ、言語が 9 つ。アプリを動かしたまま切り替えられます。",
+      "outro": "Ko-fi で入手するか、ソースから自分でビルドできます。"
+    }
+  },
+  "steps": {
+    "title": "リンクからフォルダーまで 4 ステップ",
+    "items": [
+      {
+        "title": "貼り付けるか検索する",
+        "body": "pawchive.pw、kemono.cr、coomer.st からリンクをコピーして、ブラウズ上部のバーに貼り付けます (Ctrl+L を押しても、ウィンドウにドラッグしても OK)。クリエイター名を入力して検索することもできます。"
+      },
+      {
+        "title": "選ぶ",
+        "body": "投稿ならファイルが、クリエイターなら投稿の一覧が開きます。欲しいものを選び、種類、タイトル、日付で絞り込めます。"
+      },
+      {
+        "title": "保存方法を決める",
+        "body": "個別ファイル、ZIP 書庫、サムネイルのどれにするか。投稿の本文を保存するか、取得済みのファイルをスキップするか、外部リンクをたどるか、そして保存先。決めたらダウンロードを押します。"
+      },
+      {
+        "title": "ウィンドウを閉じる",
+        "body": "進み具合はダウンロードのページで見られますが、見ていなくても大丈夫です。アプリはトレイで動き続け、終わったら知らせます。Android ではバックグラウンドで続き、進行状況は通知に表示されます。"
+      }
+    ]
+  },
+  "features": {
+    "title": "できること",
+    "lead": "アプリと同じ分け方で並べています。どれもアカウントは不要です。",
+    "groups": [
+      {
+        "id": "finding",
+        "title": "探す",
+        "items": [
+          {
+            "icon": "earth",
+            "title": "3 つのサイト",
+            "body": "pawchive.pw、kemono.cr、coomer.st のリンクは、古いドメインも含めてどれも同じように使えます。投稿、クリエイター、検索、最近の投稿に対応します。"
+          },
+          {
+            "icon": "search",
+            "title": "クリエイター検索",
+            "body": "リンクの代わりに名前を入力すると、サイトの全クリエイター (Pawchive だけで約 100,000 人) から、サービス、人気、更新日、名前で探せます。一覧の取得は 1 日 1 回までです。"
+          },
+          {
+            "icon": "thumbnails",
+            "title": "ブラウズ",
+            "body": "投稿はすべてのファイルをサムネイル付きで表示します。クリエイターはバナー、アイコン、ほかのアカウントと一緒に投稿を表示します。戻る・進むで、開いたページが開いたときの状態のまま戻ります。"
+          },
+          {
+            "icon": "image",
+            "title": "画像ビューアー",
+            "body": "投稿の画像を矢印キーで送りながら原寸で見て、見ながら選択できます。ズーム、全画面表示、サイトの動画の再生にも対応します。"
+          },
+          {
+            "icon": "eye",
+            "title": "表示済みの印",
+            "body": "前に開いた投稿には印が付くので、どこまで見たかがわかります。"
+          },
+          {
+            "icon": "clipboard",
+            "title": "クリップボード",
+            "body": "オンにすると、どこかでコピーしたリンクを検出して、開くかどうかを提案します。"
+          },
+          {
+            "icon": "web",
+            "title": "ブラウザーとの連携",
+            "body": "ブラウザー拡張機能から、ワンクリックでダウンロードをアプリに渡せます。最初に 6 桁のコードでペアリングします。"
+          }
+        ]
+      },
+      {
+        "id": "downloading",
+        "title": "ダウンロード",
+        "items": [
+          {
+            "icon": "checkAll",
+            "title": "ファイルの選択",
+            "body": "クリックと Shift+クリックでファイルや投稿を選択。種類 (画像、動画、音声、書庫、文書、テキスト) での絞り込み、選択の反転、取得済みのものを隠すこともできます。"
+          },
+          {
+            "icon": "account",
+            "title": "クリエイター丸ごと",
+            "body": "全部、期間指定、サイト内の検索結果、またはチェックした投稿だけ。大きなクリエイターはページごとに読み込み、その間にもダウンロードは始まっています。"
+          },
+          {
+            "icon": "filter",
+            "title": "フィルター",
+            "body": "特定の語句を含む投稿だけ、別の語句を含む投稿やファイルは除外 (普通の語句でも `/regex/` でも)、新しい N 件だけ、残すファイル形式や除外するファイル形式。"
+          },
+          {
+            "icon": "external",
+            "title": "外部ホスト",
+            "body": "投稿が Mega、Google Drive、Dropbox、Pixeldrain、GoFile、MediaFire で共有しているファイルも、投稿と一緒にダウンロードします。"
+          },
+          {
+            "icon": "folderZip",
+            "title": "展開",
+            "body": "ダウンロードした ZIP 書庫は、投稿に書かれたパスワードを試しながら、すぐ隣に展開できます。フォルダーの外には何も書き込まれません。"
+          },
+          {
+            "icon": "playlistPlus",
+            "title": "一括キュー",
+            "body": "リンクをいくつでも貼り付けたり、`.txt` ファイルを読み込んだり、ウィンドウにドラッグしたりできます。クリエイターはそれぞれ 1 つのダウンロードになり、同じクリエイターの投稿はまとめられます。"
+          },
+          {
+            "icon": "folder",
+            "title": "3 つの保存形式",
+            "body": "投稿ごとのフォルダーに入れる個別ファイル、投稿ごとに 1 つの ZIP (ZIP64 でサイズ上限なし、分割も可能)、またはサムネイルのみ。"
+          },
+          {
+            "icon": "retry",
+            "title": "再開できるダウンロード",
+            "body": "ファイルは `.part` ファイルとして書き込まれ、一時停止、接続の切断、再起動のあとも HTTP Range リクエストで続きから再開します。"
+          },
+          {
+            "icon": "fileCheck",
+            "title": "チェックサム",
+            "body": "完了したファイルはすべて、アドレスに含まれる SHA-256 と照合し、一致しなければもう一度ダウンロードします。"
+          },
+          {
+            "icon": "eyeOff",
+            "title": "プレビューのみのファイル",
+            "body": "Pawchive にプレビューしか残っていないときは、投稿ページにある一時リンクから完全なファイルを取得します。"
+          },
+          {
+            "icon": "warning",
+            "title": "止まったメディアサーバー",
+            "body": "Kemono や Coomer からダウンロードする前に、アプリがメディアサーバーを確認します。停止していたら、キャンセルする、代わりにサムネイルを保存する、フルサイズのファイルを後のためにキューに追加する、から選べます。"
+          },
+          {
+            "icon": "copy",
+            "title": "重複のスキップ",
+            "body": "ファイルは投稿、クリエイター、サイトをまたいで内容のハッシュで判別され、手元にある間はスキップされます。削除したり移動したりしたファイルは、もう一度取得します。"
+          },
+          {
+            "icon": "text",
+            "title": "投稿の本文とメタデータ",
+            "body": "説明文を `content.txt` または `content.html` として保存できます。ほかに `post.json`、外部リンクとパスワードを書いた `links.txt`、コメント、お知らせも保存できます。"
+          },
+          {
+            "icon": "rename",
+            "title": "名前の整理",
+            "body": "タイトルやファイル名から `[HD]` などの語句を取り除きます。"
+          },
+          {
+            "icon": "lightning",
+            "title": "高速モード",
+            "body": "スイッチ 1 つで、すべてのファイル形式を保存済みの設定でダウンロード。毎回選ぶ必要はありません。"
+          }
+        ]
+      },
+      {
+        "id": "managing",
+        "title": "管理",
+        "items": [
+          {
+            "icon": "queue",
+            "title": "ダウンロードキュー",
+            "body": "一時停止、再開、キャンセル、再試行、並べ替え。項目ごとの速度と進捗の確認、ファイル単位の再試行、フォルダーを開くこともできます。"
+          },
+          {
+            "icon": "retry",
+            "title": "自動再試行",
+            "body": "失敗したファイルは、指定した時間が経つと自動でキューに戻ります (最大 3 回)。まとめて再試行することも、失敗一覧を書き出すこともできます。"
+          },
+          {
+            "icon": "clock",
+            "title": "ダウンロード時間帯",
+            "body": "夜間など、決めた時間にだけダウンロードを始めます。実行中はコンピューターをスリープさせません。"
+          },
+          {
+            "icon": "harddisk",
+            "title": "空き容量の確保",
+            "body": "ドライブがいっぱいになりそうなとき、新しいダウンロードは失敗せずに待機し、空きができたら自動で続行します。"
+          },
+          {
+            "icon": "power",
+            "title": "完了後",
+            "body": "キューが終わったら、アプリを終了、スリープ、シャットダウンのいずれかを実行します。カウントダウン中はキャンセルできます。"
+          },
+          {
+            "icon": "database",
+            "title": "クラッシュしても安心",
+            "body": "キューはローカルの SQLite ライブラリに随時保存され、止まったところから再開します。"
+          },
+          {
+            "icon": "grid",
+            "title": "ライブラリ",
+            "body": "ダウンロードフォルダーにあるものすべてを、クリエイターと投稿ごとに見られるオフラインのギャラリー。検索、スライドショー、ズーム、全画面表示、シークできる動画再生。ネットには接続しません。"
+          },
+          {
+            "icon": "history",
+            "title": "履歴",
+            "body": "完了したダウンロードを、ファイル、サイズ、所要時間、エラーと一緒に記録します。フォルダーで表示、もう一度ダウンロード、CSV や JSON への書き出しができます。"
+          },
+          {
+            "icon": "bell",
+            "title": "ウォッチリスト",
+            "body": "どのサイトのクリエイターでもフォローできます。定期的に確認し、新しい投稿があるとバッジと通知で知らせ、自動でダウンロードすることもできます。"
+          },
+          {
+            "icon": "starOutline",
+            "title": "お気に入り",
+            "body": "投稿やクリエイターをメモ付きでブックマーク。ワンクリックでもう一度ダウンロードでき、一覧のインポートとエクスポートもできます。"
+          },
+          {
+            "icon": "speed",
+            "title": "統計",
+            "body": "累計、直近 12 か月、よくダウンロードしたクリエイター、種類別のファイル、そして削除や移動されたファイルを見つける確認機能。"
+          },
+          {
+            "icon": "tools",
+            "title": "ファイルの整理",
+            "body": "手元のファイルの名前を変えて移動し、フォルダー名とファイル名の設定に合わせます。古いバージョンや他のダウンローダーで保存したファイルにも使えます。移動はすべて事前に表示され、上書きはせず、実行後に元に戻せます。"
+          },
+          {
+            "icon": "harddisk",
+            "title": "ポータブルモード",
+            "body": "プログラムの隣に `data` フォルダーがあれば、すべてをそこに保存するので、USB メモリーから実行できます。"
+          },
+          {
+            "icon": "restore",
+            "title": "バックアップ",
+            "body": "設定、ウォッチリスト、お気に入り、履歴を 1 つのファイルにまとめ、別のコンピューターで復元できます。"
+          },
+          {
+            "icon": "tray",
+            "title": "トレイとバックグラウンド",
+            "body": "ウィンドウを閉じてもアプリはトレイに残り、進捗はツールチップとタスクバーのボタンに表示されます。サインイン時に起動することもできます。"
+          },
+          {
+            "icon": "logs",
+            "title": "ログとヘルプ",
+            "body": "検索できるリアルタイムのアクティビティログ (ローテーションするファイルにも記録) と、アプリ内で検索できるガイド。"
+          }
+        ]
+      },
+      {
+        "id": "interface",
+        "title": "インターフェース",
+        "items": [
+          {
+            "icon": "language",
+            "title": "9 言語",
+            "body": "英語、日本語、韓国語、簡体字中国語、スペイン語、ブラジルポルトガル語、ロシア語、ドイツ語、フランス語。再起動せずに切り替えられます。"
+          },
+          {
+            "icon": "palette",
+            "title": "6 つのテーマ",
+            "body": "ミッドナイト、グラファイト、プラム、フォレスト、エンバー、ライト、またはシステムに合わせる。アクセントカラーは 6 色から選ぶか、好きな色を指定できます。"
+          },
+          {
+            "icon": "pencil",
+            "title": "手描きのスタイル",
+            "body": "夜のインク、スケッチブック、リソグラフ、設計図、ネオン、ステッカー。それぞれがすべてのアイコンを描き直し、紙、パネル、ボタンもスタイル専用のものに変わります。"
+          },
+          {
+            "icon": "dock",
+            "title": "サイドバーの折りたたみ",
+            "body": "Ctrl+B でサイドバーをアイコンだけの幅に折りたためます。"
+          },
+          {
+            "icon": "search",
+            "title": "設定の検索",
+            "body": "Ctrl+F を押して入力すれば、どの設定でも見つかります。"
+          },
+          {
+            "icon": "eyeOff",
+            "title": "プレビューのぼかし",
+            "body": "サムネイル、アイコン、バナー、ライブラリは、マウスを乗せるまでぼかして表示します。画面共有や人前での作業に。"
+          }
+        ]
+      }
+    ]
+  },
+  "hosts": {
+    "title": "投稿の中のリンクも一緒に",
+    "lead": "投稿の本当のファイルは、別の場所に置かれていることがよくあります。アプリはそのリンクをたどり、投稿と一緒にファイルを取得します。",
+    "items": [
+      {
+        "name": "Mega",
+        "body": "ファイルとフォルダー。お使いのコンピューター上で復号し、Mega 自身の MAC で検証します。リンクの後ろに別に書かれたキーも見つけます。"
+      },
+      {
+        "name": "Google Drive",
+        "body": "ファイルとフォルダー。"
+      },
+      {
+        "name": "Dropbox",
+        "body": "共有されたファイルとフォルダー。"
+      },
+      {
+        "name": "Pixeldrain",
+        "body": "ファイルとリスト。"
+      },
+      {
+        "name": "GoFile",
+        "body": "共有フォルダー。"
+      },
+      {
+        "name": "MediaFire",
+        "body": "共有ファイル。"
+      },
+      {
+        "name": "直接リンク",
+        "body": "投稿内にある、ファイルを直接指すアドレスすべて。"
+      }
+    ],
+    "passwords": "投稿に書かれたパスワードは `links.txt` に保存され、ZIP を展開するときに試されます。"
+  },
+  "demo": {
+    "title": "ここで試せます",
+    "lead": "これは本物のインターフェースで、アプリのデモデータ (架空のクリエイターと手描きのサムネイル) を使ってブラウザー上で動いています。自由に触ってみてください。何もダウンロードされず、このページの外に送られるものもありません。",
+    "start": "デモを始める",
+    "open": "全画面で開く",
+    "frameTitle": "Pawchive Downloader のライブデモ",
+    "phone": "スマートフォンでは、デモは Android のレイアウトで表示されます。",
+    "pages": "おすすめ: クリエイターのページ、ダウンロード、ライブラリ、設定 > 外観。",
+    "loading": "デモを読み込んでいます…"
+  },
+  "looks": {
+    "title": "6 つの手描きスタイル",
+    "lead": "どのスタイルも、すべてのアイコンを独自のタッチで描き直し、色、紙、パネル、ボタンも専用のものに変わります。空のページでは猫が手を振ります。このサイトは今「ステッカー」スタイルです。ほかのスタイルにも着せ替えてみてください。",
+    "tryIt": "着せ替える",
+    "wearing": "表示中",
+    "reset": "「ステッカー」に戻す",
+    "items": [
+      {
+        "id": "ink",
+        "name": "夜のインク",
+        "body": "暗いページに揺れるインクの線。"
+      },
+      {
+        "id": "sketchbook",
+        "name": "スケッチブック",
+        "body": "紙に鉛筆とハッチング。"
+      },
+      {
+        "id": "riso",
+        "name": "リソグラフ",
+        "body": "版のずれた 2 色の印刷インク。"
+      },
+      {
+        "id": "blueprint",
+        "name": "設計図",
+        "body": "青地に白い製図の線。"
+      },
+      {
+        "id": "neon",
+        "name": "ネオン",
+        "body": "暗い壁に光るネオン管。"
+      },
+      {
+        "id": "sticker",
+        "name": "ステッカー",
+        "body": "ダイカットのステッカー。"
+      }
+    ],
+    "standard": "こうした装飾がいらなければ、「標準」でテーマとアクセントカラーをそのまま使えます。",
+    "tryStandard": "「標準」を試す",
+    "standardName": "標準"
+  },
+  "android": {
+    "title": "Android でも同じアプリ",
+    "lead": "Android 8.0 以降のスマートフォンとタブレットに対応しています。スマートフォンでは画面下部にバー (ブラウズ、ダウンロード、ライブラリ、ウォッチリスト、残りは「その他」) が表示され、タブレットではサイドバーのままです。",
+    "points": [
+      {
+        "title": "ダウンロードはバックグラウンドで継続",
+        "body": "進行状況は通知に表示されます。最近使ったアプリの一覧からスワイプして消すとアプリは終了しますが、次に開いたときにダウンロードが再開します。"
+      },
+      {
+        "title": "リンクをアプリに共有",
+        "body": "ブラウザーやほかのアプリから共有できます。長い文章の中にあるリンクでも大丈夫です。Pawchive、Kemono、Coomer のリンクをこのアプリで開くこともできます。"
+      },
+      {
+        "title": "ギャラリーから見える場所に保存",
+        "body": "ダウンロードはデバイスの `Download/Pawchive` に保存され、ギャラリーやファイルアプリから見つけられます。フォルダーは設定で変更できます。"
+      }
+    ],
+    "setupTitle": "初回起動時に求める許可",
+    "setup": [
+      {
+        "title": "ファイルへのアクセス",
+        "tag": "必須",
+        "body": "共有の Download フォルダーに保存するために必要です。"
+      },
+      {
+        "title": "アプリの通知",
+        "tag": "推奨",
+        "body": "ダウンロードの進行状況と完了のお知らせ。"
+      },
+      {
+        "title": "サイトのリンクをアプリで開く",
+        "tag": "任意",
+        "body": "Android 12 以降は、アプリのシステム設定の「デフォルトで開く」で設定します。"
+      }
+    ],
+    "notOn": "Android にないもの: トレイ、サインイン時の起動、ブラウザー拡張機能、コピーしたリンクの検出、完了後のスリープやシャットダウン、ダウンロードごとの保存先の変更、全画面表示、キーボードショートカット。",
+    "shots": ["スタート画面", "クリエイターの投稿", "ダウンロード", "ライブラリ"]
+  },
+  "extension": {
+    "title": "ブラウザー拡張機能もあります",
+    "lead": "ブラウザー版の Pawchive Downloader は、Chrome、Edge、Firefox で Pawchive、Kemono、Coomer のすべての投稿ページとクリエイターページにダウンロードパネルを追加します。単体でも使えますが、アプリとペアリングすれば大きな作業をアプリに任せられます。",
+    "steps": [
+      "アプリで **設定 > ブラウザー拡張機能** を開き、オンにして **ブラウザーをペアリング** を押します。",
+      "拡張機能の **設定 > デスクトップアプリ** に 6 桁のコードを入力し、**ダウンロードをアプリに送る** をオンにします。",
+      "以降は、パネルからのダウンロードとウォッチ中のクリエイターがアプリに送られます。アプリはブラウザーを閉じたあとも作業を続け、Mega、Google Drive、Dropbox のリンクも取得します。"
+    ],
+    "local": "接続がお使いのコンピューターの外に出ることはありません。アプリは `127.0.0.1` で、ペアリングした拡張機能だけを待ち受けます。",
+    "get": "拡張機能を入手",
+    "repo": "拡張機能のソース"
+  },
+  "kemono": {
+    "title": "KemonoDownloader から移る方へ",
+    "lead": "Pawchive Downloader は KemonoDownloader の後継です。2026 年 11 月 20 日にリリースされた KemonoDownloader 5.16.0 が最終バージョンです。今後も入手でき、オープンソースのままですが、新機能やサイトの変更への対応はこちらで行います。",
+    "whyTitle": "なぜ新しいアプリなのか",
+    "why": "KemonoDownloader は、タブを 1 つずつ増やしながら育ってきた Python と PyQt6 のアプリです。Python と Qt を同梱するため Windows では 54〜82 MB になり、再起動しても続くダウンロード、すべてをまとめる 1 つのキュー、外部ホスト、ウォッチリストといった機能は、その設計には収まりませんでした。そこでこちらは、Tauri の上に Rust のダウンロードエンジンと Svelte のインターフェースでゼロから作り直し、サイズは約 6 MB になりました。",
+    "carriesTitle": "引き継がれるもの",
+    "carries": [
+      "同じ 3 つのサイト。古い kemono.su や coomer.su のリンクも今までどおり開けます。",
+      "サイトに優しい制限: サイトごとに同時ダウンロードは最大 5 件、新しいリクエストは 1 秒に 1 回まで、正直なユーザーエージェント、サイトが 429 を返したときは全体で待機。",
+      "履歴とお気に入り、メディアサーバー停止時のサムネイル、Tor とカスタムプロキシ、そしてミッドナイト、グラファイト、プラム、フォレスト、エンバーの各テーマ (新たにライトも加わりました)。"
+    ],
+    "switchTitle": "乗り換え",
+    "switch": [
+      "KemonoDownloader と並べてインストールできます。設定、履歴、お気に入りは共有しないので、何かが移動したり変更されたりすることはありません。",
+      "**設定 > ダウンロード** で同じダウンロードフォルダーを選べます。ツールのページでは、手元のファイルを新しいフォルダー構成に整理できます。",
+      "Ko-fi の月額サポーターには、サポートの一環として Pawchive Downloader のビルドが届きます。"
+    ]
+  },
+  "compare": {
+    "title": "ほかのツールとの比較",
+    "lead": "{date} 時点で、各プロジェクト自身のページをもとに確認しました。ダッシュは、そのプロジェクトのドキュメントに記載がないという意味です。機能自体はある可能性もあります。",
+    "full": "出典付きの詳しい比較",
+    "thisApp": "このアプリ",
+    "yes": "対応",
+    "partly": "一部対応",
+    "notMentioned": "記載なし",
+    "sizesNote": "* KToolBox と kumono のダウンロードサイズは、2026 年 11 月 19 日に最後に確認したものです。",
+    "kinds": {
+      "app": "デスクトップと Android のアプリ",
+      "desktop": "デスクトップアプリ",
+      "cli": "コマンドライン"
+    },
+    "off": "現在は停止中",
+    "rows": {
+      "kind": "種類",
+      "download": "Windows 版のダウンロードサイズ",
+      "release": "最新バージョン",
+      "kemonoCoomer": "Kemono と Coomer",
+      "resume": "一時停止や再起動のあとに再開",
+      "sha": "全ファイルの SHA-256 チェック",
+      "outside": "Mega、Drive などの外部ホストからのダウンロード",
+      "creatorSearch": "クリエイターを名前で検索",
+      "watch": "クリエイターをフォローして新しい投稿を取得",
+      "zip": "投稿ごとに 1 つの ZIP",
+      "polite": "サイトに優しい制限と 429 での待機",
+      "retries": "失敗したファイルをあとで自動的に再試行",
+      "gallery": "ダウンロードしたもののオフラインギャラリー",
+      "organize": "手元のファイルを整理",
+      "backup": "ポータブルモードと完全バックアップ",
+      "extension": "ダウンロードを引き渡すブラウザー拡張機能",
+      "languages": "インターフェースの言語"
+    },
+    "fullPage": "すべての機能を並べて見る"
+  },
+  "privacy": {
+    "title": "プライバシーを守り、サイトにも優しく",
+    "body": [
+      "アカウントも、アクセス解析も、トラッキングもありません。設定、履歴、ウォッチリスト、お気に入り、ログは、デバイス上のアプリのフォルダーに残ります。",
+      "アプリが接続するのは、使っているサイト、ダウンロードすると決めたリンクのファイルホスト、そしてアップデートの確認をオンにしている場合は GitHub だけです。Mega のキーはデバイス上で使われ、どこにも送信されません。"
+    ],
+    "politeTitle": "サイトに優しい設計",
+    "polite": "各サイトはクライアントに、同時ダウンロードを最大 5 件、新しいリクエストを 1 秒に 1 回までにするよう求めています。アプリはサイトごとにその両方を守り、ユーザーエージェントで名乗り、サイトが 429 を返したときは、そのサイトへのすべてのリクエストがサイトの指定する時間だけ待ちます。",
+    "policy": "プライバシーポリシー"
+  },
+  "get": {
+    "title": "入手する",
+    "kofiTitle": "公式ビルド",
+    "kofiBody": "テスト済みのインストーラーをすぐに使えます。購入していただくと、プロジェクトを続ける支えになります。",
+    "kofiButton": "Ko-fi で入手",
+    "platforms": [
+      {
+        "os": "Windows",
+        "files": "セットアップ、MSI、ポータブル版"
+      },
+      {
+        "os": "macOS",
+        "files": "ユニバーサル DMG (Apple Silicon と Intel)"
+      },
+      {
+        "os": "Linux",
+        "files": "AppImage、deb、rpm"
+      },
+      {
+        "os": "Android",
+        "files": "64 ビットと 32 ビットの ARM 向け APK"
+      }
+    ],
+    "buildTitle": "自分でビルド",
+    "buildBody": "無料です。Node.js 20 以降、pnpm 10、Rust、そしてお使いのシステム向けの Tauri の前提条件が必要です。",
+    "buildAfter": "インストーラーは `src-tauri/target/release/bundle/` に出力されます。ソースからビルドしたものは、「このアプリについて」のページに **ソースからビルド** と表示されます。",
+    "buildGuide": "Android も含めた詳しいビルド手順",
+    "firstRunTitle": "初回起動",
+    "firstRun": [
+      {
+        "os": "Windows",
+        "body": "インストーラーはまだコード署名されていないため、初回は SmartScreen の確認が表示されます。**詳細情報 > 実行** を選んでください。アプリは Windows 10 と 11 に最初から入っている WebView2 ランタイムを使います。"
+      },
+      {
+        "os": "macOS",
+        "body": "初回は Gatekeeper の確認が表示されます。アプリを右クリックして **開く** を選んでください。"
+      },
+      {
+        "os": "Linux",
+        "body": "WebKitGTK 4.1 が必要です。パッケージが自動で入れます。"
+      },
+      {
+        "os": "Android",
+        "body": "デバイスで APK を開き、APK を開いたアプリからのインストールを許可してください。新しい公式 APK は古いものに上書きでインストールでき、データはすべて残ります。"
+      }
+    ]
+  },
+  "faq": {
+    "title": "よくある質問",
+    "items": [
+      {
+        "q": "無料ですか?",
+        "a": "ソースは MIT ライセンスで無料公開されていて、誰でもビルドできます。ビルド済みのインストーラーは Ko-fi で販売しています。購入するのがいちばん手軽な入手方法で、開発の資金にもなります。"
+      },
+      {
+        "q": "サイトのアカウントは必要ですか?",
+        "a": "いいえ。サインインしなくてもすべて使えます。パスワードや Cookie をアプリに渡す必要もありません。"
+      },
+      {
+        "q": "サイトに負荷をかけませんか?",
+        "a": "かけません。各サイトの制限 (同時ダウンロード 5 件、新しいリクエストは 1 秒に 1 回) を守り、名乗ったうえで、サイトに求められれば待ちます。"
+      },
+      {
+        "q": "接続が切れたらどうなりますか?",
+        "a": "一時停止、接続の切断、アプリの再起動のあとも、ファイルは止まったところから続きます。完了したら SHA-256 で検証します。"
+      },
+      {
+        "q": "RAR や 7z の書庫は展開できますか?",
+        "a": "いいえ、ZIP だけです。RAR と 7z、画像の変換、音声のタグ付けはあえて入れていません。ファイルを書き換えたり大きな追加部品が必要になったりするうえ、専用のツールのほうが上手にこなせるからです。"
+      },
+      {
+        "q": "アカウントや CAPTCHA が必要なホストは?",
+        "a": "ダウンロードされません。ただしリンクは一覧に表示され、`links.txt` に保存されます。"
+      },
+      {
+        "q": "自動でアップデートされますか?",
+        "a": "いいえ。新しいバージョンを確認して Ko-fi やソースを案内することはできますが、勝手に何かをインストールすることはありません。"
+      },
+      {
+        "q": "設定はどこに保存されますか?",
+        "a": "デバイス上のアプリ専用のフォルダーにある、1 つの SQLite ライブラリに保存されます。プログラムの隣に `data` フォルダーがあれば、代わりにすべてそこに保存されます。"
+      }
+    ]
+  },
+  "footer": {
+    "disclaimer": "このプロジェクトは Pawchive、Kemono、Coomer とは関係ありません。クリエイターは支援者に支えられています。権利のあるものだけをダウンロードして個人利用にとどめ、気に入ったクリエイターは本人のページで支援してください。アプリの使い方と、お住まいの地域の法律を守ることについては、ご自身の責任となります。",
+    "made": "制作: VoxDroid。MIT ライセンス。",
+    "credits": "Tauri、Rust、Svelte で作られています。JetBrains Mono と Nerd Fonts は SIL Open Font License のもとで使用しています。アイコンは Blender でレンダリングしました。動画の音楽はこの動画のために作ったものです。",
+    "links": {
+      "kofi": "Ko-fi",
+      "github": "GitHub",
+      "changelog": "変更履歴",
+      "privacy": "プライバシー",
+      "issues": "問題を報告",
+      "license": "ライセンス"
+    },
+    "languages": "このサイトの言語",
+    "voice": "動画のナレーションには、Apache 2.0 ライセンスのオープンな音声モデル Kokoro を使い、自分たちのマシンで生成しました。",
+    "pages": "このサイトのページ",
+    "top": "ページの先頭へ"
+  },
+  "guide": {
+    "title": "ガイド",
+    "lead": "すべての仕組みを手短にまとめました。アプリのヘルプにあるのと同じガイドに、ファイル名とキーボードショートカットを加えたものです。",
+    "search": "ガイドを検索",
+    "empty": "ガイドに一致する項目はありません。",
+    "onThisPage": "このページの内容",
+    "back": "ホームページに戻る",
+    "namingTitle": "ファイル名とフォルダー",
+    "namingLead": "ファイルはダウンロードフォルダーの中に、テンプレートに従って配置されます。テンプレートは「設定 > ファイル名」で、ライブプレビューを見ながら変更できます。",
+    "namingDefaults": "既定値",
+    "namingKinds": {
+      "folder": "フォルダー",
+      "file": "ファイル",
+      "zip": "ZIP 書庫"
+    },
+    "tokensTitle": "トークン",
+    "tokensNote": "日付には書式 (`{published:YYYY/MM}`)、`{index}` には桁数 (`{index:3}` で `007`)、`{hash}` には長さ (`{hash:8}`) を指定できます。値はすべて整えられるので、名前は Windows、macOS、Linux で有効になり、本当の拡張子を隠すことはできず、ダウンロードフォルダーの外を指すこともありません。",
+    "shortcutsTitle": "キーボードショートカット",
+    "shortcutsNote": "macOS では Ctrl の代わりに Cmd を使います。",
+    "android": "Android の場合",
+    "siteToken": "サイト (pawchive、kemono、coomer のいずれか)",
+    "tokenCol": "トークン",
+    "meaningCol": "入る内容",
+    "keysCol": "キー",
+    "actionCol": "動作"
+  },
+  "notFound": {
+    "title": "ここには何もありません。",
+    "body": "そのページは存在しないか、移動しました。",
+    "home": "ホームページへ"
+  },
+  "search": {
+    "title": "サイト内を検索",
+    "placeholder": "機能、ガイド、ビルドなどを検索…",
+    "empty": "一致するものがありません。もっと短い言葉で試してみてください。",
+    "hint": "↑ ↓ で移動、Enter で開く、Esc で閉じる",
+    "close": "閉じる",
+    "loading": "読み込み中…",
+    "pages": {
+      "home": "ホーム",
+      "guide": "ガイド",
+      "compare": "比較",
+      "develop": "開発"
+    }
+  },
+  "release": {
+    "latest": "最新リリース",
+    "on": "{version}、{date} リリース",
+    "notes": "変更点"
+  },
+  "comparePage": {
+    "title": "ほかのツールとの比較",
+    "lead": "見つけられた Pawchive 用ダウンローダーをすべて、このアプリと並べました。どのプロジェクトも本家のページとリリースをもとに確認していて、最後に確認したのは {date} です。ダッシュは、そのプロジェクトのドキュメントに記載がないという意味で、できないという意味ではありません。",
+    "jump": "移動",
+    "legendTitle": "表の見方",
+    "legend": {
+      "yes": "対応している",
+      "partly": "一部対応、または制限あり",
+      "none": "ドキュメントに記載なし",
+      "stand": "このアプリならではの点"
+    },
+    "toolsTitle": "比較したツール",
+    "visit": "プロジェクトのページ",
+    "leftOutTitle": "あえて入れていないもの",
+    "leftOutLead": "Pawchive Downloader がやらないことと、その理由です。",
+    "sourcesTitle": "出典",
+    "sourcesLead": "各行はこれらのページで確認しました。サイズは各プロジェクトの最新リリースの Windows 版ダウンロードです。スター数は毎日変わるので載せていません。",
+    "readme": "README とドキュメント",
+    "releases": "リリース",
+    "docs": "ドキュメントサイト",
+    "thisRepo": "このアプリのソースと変更履歴",
+    "inEnglish": "リポジトリにある同じ比較 (英語)",
+    "wrong": "古くなった情報を見つけたら{link}。直します。",
+    "wrongLink": "Issue で教えてください",
+    "t": {
+      "9": "9",
+      "14": "14",
+      "A look at the other tools people use to download from Pawchive (and from Kemono, the site Pawchive is based on), made in November 2026 from each project's own documentation and releases, and checked again on 11 December 2026. It shows where Pawchive Downloader stands and what it deliberately leaves out.": "Pawchive (と、Pawchive の元になったサイト Kemono) からのダウンロードに使われているほかのツールをまとめました。2026 年 11 月に各プロジェクト自身のドキュメントとリリースをもとに作り、2026 年 12 月 11 日にもう一度確認しています。Pawchive Downloader がどんな位置にあり、何をあえて入れていないのかがわかります。",
+      "The tools:": "比較したツール:",
+      "Legend: **Yes**, **Partly**, a short note, or **-** when the project's documentation does not mention it (it may still exist).": "凡例: **対応**、**一部対応**、短い補足、またはそのプロジェクトのドキュメントに記載がない場合は **-** (機能自体はあるかもしれません)。",
+      "desktop app for Windows, macOS and Linux, and an Android app built from the same code.": "Windows、macOS、Linux 用のデスクトップアプリと、同じコードから作った Android アプリ。",
+      "by whyamihere773: Python desktop app for Pawchive, Cum.st, Telegram and other hosts. Its README says Kemono and Coomer support is \"turned off for now\".": "whyamihere773 作。Pawchive、Cum.st、Telegram などのホストに対応した Python 製のデスクトップアプリ。README によると、Kemono と Coomer への対応は「今のところ停止中」です。",
+      "command line tool with a web interface, a Python API and an MCP service.": "Web インターフェース、Python API、MCP サービスを備えたコマンドラインツール。",
+      "by Yuvi9587: Python desktop app for Kemono, Coomer, Pawchive and more, which now also downloads from Mega, Google Drive, Dropbox and GoFile. (Yuvi9587 started a separate, newer app called Pawchive-Downloader in November 2026; it is not in the tables.)": "Yuvi9587 作。Kemono、Coomer、Pawchive などに対応した Python 製のデスクトップアプリで、今は Mega、Google Drive、Dropbox、GoFile からもダウンロードできます。(Yuvi9587 は 2026 年 11 月に Pawchive-Downloader という別の新しいアプリを始めましたが、表には入れていません。)",
+      "general command line downloader with a Pawchive extractor. Its development moved from GitHub to Codeberg.": "Pawchive 用のエクストラクターを持つ汎用のコマンドラインダウンローダー。開発は GitHub から Codeberg に移りました。",
+      "Rust command line tool.": "Rust 製のコマンドラインツール。",
+      "a userscript that zips one post in the browser.": "ブラウザー上で 1 つの投稿を ZIP にまとめるユーザースクリプト。",
+      "this app's little sibling, an extension that works on the page you view and hands downloads to this app.": "このアプリの弟分にあたる拡張機能。見ているページの上で動き、ダウンロードをこのアプリに引き渡します。",
+      "At a glance": "ひと目でわかる比較",
+      "Sizes are the Windows download of each project's latest release, checked on 2026-12-11 where the release page could be read (KToolBox's and kumono's sizes are from 2026-11-19). Star counts are left out: they change every day and could not all be checked on the same day.": "サイズは各プロジェクトの最新リリースの Windows 版ダウンロードで、リリースページを読めたものは 2026-12-11 に確認しました (KToolBox と kumono のサイズは 2026-11-19 時点)。スター数は載せていません。毎日変わるうえ、すべてを同じ日に確認できなかったためです。",
+      "Kind": "種類",
+      "Desktop and Android app": "デスクトップと Android のアプリ",
+      "Desktop app": "デスクトップアプリ",
+      "CLI and web UI": "CLI と Web UI",
+      "CLI": "CLI",
+      "Windows download": "Windows 版のダウンロード",
+      "5.9 MB zip (19 MB exe)": "zip で 5.9 MB (exe は 19 MB)",
+      "388 MB zip": "zip で 388 MB",
+      "43 MB zip": "zip で 43 MB",
+      "15 MB exe + 120 MB `_internal.rar`": "exe 15 MB + `_internal.rar` 120 MB",
+      "22 MB exe, or pip": "exe で 22 MB、または pip",
+      "8 MB exe": "exe で 8 MB",
+      "Installers": "インストーラー",
+      "Setup, MSI, portable, DMG, AppImage, deb, rpm, APK": "セットアップ、MSI、ポータブル版、DMG、AppImage、deb、rpm、APK",
+      "Zip, tar.gz, Flatpak, Arch package": "Zip、tar.gz、Flatpak、Arch パッケージ",
+      "Zip per system, pip": "システムごとの Zip、pip",
+      "Exe and `_internal.rar`": "Exe と `_internal.rar`",
+      "pip, exe, Linux": "pip、exe、Linux",
+      "Binary, AUR, cargo": "バイナリ、AUR、cargo",
+      "Systems": "対応システム",
+      "Windows, macOS (universal), Linux, Android": "Windows、macOS (ユニバーサル)、Linux、Android",
+      "Windows, Linux": "Windows、Linux",
+      "Windows, macOS, Linux": "Windows、macOS、Linux",
+      "Windows": "Windows",
+      "Any with Python": "Python が動くものなら何でも",
+      "Built with": "使用技術",
+      "Rust and Svelte (Tauri)": "Rust と Svelte (Tauri)",
+      "Python, PySide6 and QML": "Python、PySide6、QML",
+      "Python and TypeScript": "Python と TypeScript",
+      "Python (Qt)": "Python (Qt)",
+      "Python": "Python",
+      "Rust": "Rust",
+      "Sites": "対応サイト",
+      "Pawchive, Kemono, Coomer": "Pawchive、Kemono、Coomer",
+      "Pawchive, Cum.st, Telegram, others": "Pawchive、Cum.st、Telegram ほか",
+      "Pawchive": "Pawchive",
+      "Kemono, Coomer, Pawchive, Bunkr, others": "Kemono、Coomer、Pawchive、Bunkr ほか",
+      "Hundreds": "数百",
+      "Kemono, Coomer": "Kemono、Coomer",
+      "Latest release": "最新リリース",
+      "2.3.0, 2026-12-06": "2.3.0、2026-12-06",
+      "1.5.3, 2026-12-11": "1.5.3、2026-12-11",
+      "1.1.0, 2026-11-30": "1.1.0、2026-11-30",
+      "10.01, 2026-10-12": "10.01、2026-10-12",
+      "1.32.22, 2026-12-04": "1.32.22、2026-12-04",
+      "0.77.1, 2026-09-12": "0.77.1、2026-09-12",
+      "License": "ライセンス",
+      "MIT (builds on Ko-fi)": "MIT (ビルドは Ko-fi で)",
+      "own license file": "独自のライセンスファイル",
+      "BSD-3-Clause": "BSD-3-Clause",
+      "MIT": "MIT",
+      "GPL-2.0": "GPL-2.0",
+      "MIT-0": "MIT-0",
+      "Automated tests": "自動テスト",
+      "About 300 (Rust, unit, UI) on 3 systems": "約 300 個 (Rust、ユニット、UI)、3 つのシステムで",
+      "Getting posts": "投稿の取得",
+      "Single posts, creators, site search": "単独の投稿、クリエイター、サイト内検索",
+      "Paste, drop or import many links": "たくさんのリンクを貼り付け、ドロップ、読み込み",
+      "Search creators by name": "クリエイターを名前で検索",
+      "Browse a post's files with thumbnails before downloading": "ダウンロード前に投稿のファイルをサムネイル付きで見る",
+      "Partly (web UI)": "一部対応 (Web UI)",
+      "Image viewer while picking files": "ファイルを選ぶときの画像ビューアー",
+      "Linked accounts of a creator": "クリエイターのリンク済みアカウント",
+      "Shown": "表示",
+      "Preview-only files (signed relay links)": "プレビューのみのファイル (署名付き中継リンク)",
+      "Comments": "コメント",
+      "Announcements": "お知らせ",
+      "Outside links (Mega, Drive...) and passwords": "外部リンク (Mega、Drive など) とパスワード",
+      "Saved, listed, downloaded": "保存、一覧表示、ダウンロード",
+      "Downloads them": "ダウンロードする",
+      "Metadata": "メタデータ",
+      "Downloads from outside hosts": "外部ホストからのダウンロード",
+      "Yes: Mega (decrypted), Drive, Dropbox, Pixeldrain, GoFile, MediaFire": "対応: Mega (復号)、Drive、Dropbox、Pixeldrain、GoFile、MediaFire",
+      "Some": "一部",
+      "Choosing what to download": "ダウンロードするものを選ぶ",
+      "File types by category": "カテゴリ別のファイル形式",
+      "Exact extensions to keep or skip": "残す拡張子とスキップする拡張子を指定",
+      "Keywords a post must have": "投稿に必須のキーワード",
+      "Yes (title)": "対応 (タイトル)",
+      "Yes (expressions)": "対応 (式)",
+      "Words that skip a post or a file": "投稿やファイルをスキップする単語",
+      "Regular expressions in filters": "フィルターでの正規表現",
+      "Date range": "日付の範囲",
+      "Newest N posts": "新しい順に N 件の投稿",
+      "Offset and length": "オフセットと件数",
+      "Ranges": "範囲指定",
+      "Skip files already downloaded (by content hash)": "ダウンロード済みのファイルをスキップ (内容のハッシュで判定)",
+      "Archive file": "アーカイブファイル",
+      "Remove words from names": "名前から単語を取り除く",
+      "Name templates": "名前のテンプレート",
+      "Yes, with live preview": "対応、ライブプレビュー付き",
+      "Downloading": "ダウンロード",
+      "Resume after pause, network loss or restart": "一時停止、通信切断、再起動のあとに再開",
+      "SHA-256 check of every file": "全ファイルの SHA-256 チェック",
+      "One ZIP per post (ZIP64, split parts)": "投稿ごとに 1 つの ZIP (ZIP64、分割)",
+      "Post-processor": "ポストプロセッサー",
+      "Polite limits and 429 cooldowns": "サイトに優しい制限と 429 での待機",
+      "Proxy and Tor": "プロキシと Tor",
+      "Partly (proxy)": "一部対応 (プロキシ)",
+      "Speed limit": "速度制限",
+      "Waits for the network instead of failing": "失敗せずにネットワークの復帰を待つ",
+      "Waits instead of failing when the disk is full": "ディスクがいっぱいでも失敗せずに待つ",
+      "Download window (for example at night)": "ダウンロードする時間帯 (夜だけなど)",
+      "Cron plans": "cron のプラン",
+      "Keeps the computer awake": "コンピューターをスリープさせない",
+      "Quit, sleep or shut down when done": "終わったら終了、スリープ、シャットダウン",
+      "Queue with pause, reorder and retry per file": "ファイルごとに一時停止、並べ替え、再試行できるキュー",
+      "Retry all failed, export failed list": "失敗したものをまとめて再試行、失敗リストの書き出し",
+      "Rerun": "再実行",
+      "Notices dead media servers, falls back to thumbnails": "落ちたメディアサーバーに気づき、サムネイルで代用",
+      "Unpacks ZIP archives with the post's passwords": "投稿のパスワードで ZIP 書庫を展開",
+      "Yes (zip, rar, 7z)": "対応 (zip、rar、7z)",
+      "Retries failed files later by itself": "失敗したファイルをあとで自動的に再試行",
+      "Keeping up and looking back": "追いかける、振り返る",
+      "Watchlist with new-post badges and notifications": "新着バッジと通知付きのウォッチリスト",
+      "Sync plans": "同期プラン",
+      "Download new posts automatically": "新しい投稿を自動でダウンロード",
+      "Per-creator folder, mode and filters": "クリエイターごとのフォルダー、モード、フィルター",
+      "Per plan": "プランごと",
+      "Favorites with notes": "メモ付きのお気に入り",
+      "Account favorites": "アカウントのお気に入り",
+      "History with download again and CSV": "再ダウンロードと CSV に対応した履歴",
+      "Statistics": "統計",
+      "Overview": "概要",
+      "Offline gallery of everything downloaded": "ダウンロードしたもののオフラインギャラリー",
+      "Find deleted or moved files and get them back": "削除や移動されたファイルを見つけて取り戻す",
+      "Yes, by themselves": "対応、自動で",
+      "Sort files you already have, also from other downloaders": "手元のファイルを整理 (ほかのダウンローダーのものも)",
+      "Crash-safe queue": "クラッシュしても消えないキュー",
+      "Read markers on posts": "投稿の既読マーク",
+      "Portable mode, full backup and restore": "ポータブルモード、完全バックアップと復元",
+      "Partly (portable)": "一部対応 (ポータブル)",
+      "Browser extension hands downloads to the app": "ブラウザー拡張機能からアプリにダウンロードを引き渡す",
+      "The app itself": "アプリそのもの",
+      "Native app for Windows, macOS and Linux": "Windows、macOS、Linux のネイティブアプリ",
+      "Rust CLI": "Rust の CLI",
+      "Tray, start at sign-in, taskbar progress": "トレイ、サインイン時に起動、タスクバーの進捗表示",
+      "Languages": "言語",
+      "Docs in 7": "ドキュメントは 7 言語",
+      "English": "英語",
+      "Themes": "テーマ",
+      "6, accents and 6 hand-drawn looks": "6 種類、アクセントカラー、6 つの手描きスタイル",
+      "n/a": "該当なし",
+      "Searchable help inside the app": "アプリ内で検索できるヘルプ",
+      "Docs site": "ドキュメントサイト",
+      "**RAR and 7z archives, converting images, tagging audio, AI character recognition.** These change your files or need large extra components; dedicated tools do them better. ZIP archives are unpacked.": "**RAR と 7z の書庫、画像の変換、音声へのタグ付け、AI によるキャラクター認識。** これらはファイルを書き換えたり、大きな追加コンポーネントが必要になったりします。専用のツールのほうが上手にこなせます。ZIP 書庫は展開します。",
+      "**Hosts that need an account or a captcha** (Bunkr and similar). Their links are still listed and saved to `links.txt`.": "**アカウントや CAPTCHA が必要なホスト** (Bunkr など)。リンクは一覧に出し、`links.txt` に保存します。",
+      "**Signing in.** Everything the app does works without an account, and no password or cookie ever has to be handed to it.": "**サインイン。** アプリの機能はすべてアカウントなしで使えるので、パスワードや Cookie を渡す必要は一切ありません。",
+      "**Discord servers on Kemono.** They are a chat archive rather than posts; they may come later.": "**Kemono の Discord サーバー。** 投稿ではなくチャットのアーカイブだからです。あとで対応するかもしれません。"
+    }
+  },
+  "develop": {
+    "title": "ビルドと開発",
+    "lead": "ソースから Pawchive Downloader を動かし、手を加え、テストし、自分でインストーラーをビルドするのに必要なことをまとめました。ソースは無料で、ビルドするのも無料です。",
+    "onThisPage": "このページの内容",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "docs": "リポジトリで詳しく読む",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "全体の仕組み",
+        "body": [
+          "Pawchive Downloader は Tauri 2 のアプリです。ネットワークやディスクに触れる処理はすべて Rust のコアが受け持ち、Svelte 5 のインターフェースはシステムに入っている WebView で動きます。Windows では WebView2、macOS では WKWebView、Linux では WebKitGTK、スマートフォンでは Android System WebView です。",
+          "この 2 つは型付きのコマンドとイベントでやり取りします。インターフェース側で Rust を呼び出すのは `src/lib/api.ts` だけです。普通のブラウザーで開くと、代わりにサンプルデータ入りのデモ用バックエンド (`src/lib/mock.ts`) を読み込みます。このサイトのライブデモも UI テストも、これで動いています。"
+        ],
+        "links": [
+          ["docs/ARCHITECTURE.md", "アーキテクチャ"],
+          ["docs/BRIDGE.md", "ブラウザー拡張機能のブリッジ"]
+        ]
+      },
+      {
+        "id": "needs",
+        "title": "必要なもの",
+        "body": [
+          "Node.js 20 以降 (CI では 22)、pnpm 10、Rust stable、それにお使いのシステム向けの Tauri の前提条件が必要です。システムを選んでください:"
+        ],
+        "tabs": [
+          {
+            "os": "windows",
+            "label": "Windows",
+            "body": [
+              "**C++ によるデスクトップ開発** ワークロードを入れた Microsoft C++ Build Tools。WebView2 は Windows 10 (バージョン 1803 以降) と Windows 11 に最初から入っています。",
+              "Rust をインストールするときは MSVC ツールチェーンを選んでください。すでに Rust が入っているなら、こうして切り替えます:"
+            ],
+            "code": [["rustup default stable-msvc", ""]],
+            "after": [
+              "MSI のビルドが `failed to run light.exe` で失敗するときは、Windows のオプション機能 **VBSCRIPT** をオンにしてください。"
+            ]
+          },
+          {
+            "os": "mac",
+            "label": "macOS",
+            "body": [
+              "Xcode。デスクトップアプリだけをビルドするなら、Command Line Tools だけでも大丈夫です。それから Rust を入れます:"
+            ],
+            "code": [
+              ["xcode-select --install", ""],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": []
+          },
+          {
+            "os": "linux",
+            "label": "Linux",
+            "body": ["WebKitGTK 4.1 といくつかのライブラリ。Debian と Ubuntu ではこうです:"],
+            "code": [
+              ["sudo apt update", ""],
+              [
+                "sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev",
+                ""
+              ],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": [
+              "Fedora や Arch などのシステムにも、同じパッケージが別の名前で用意されています。"
+            ]
+          }
+        ],
+        "after": [
+          "pnpm には専用のインストールガイドがあります。リポジトリの `package.json` で正確なバージョンが固定されているので、pnpm 10 ならどれでもそのバージョンを使います。"
+        ],
+        "links": [
+          ["https://v2.tauri.app/start/prerequisites/", "Tauri の前提条件"],
+          ["https://pnpm.io/installation", "pnpm のインストール"],
+          ["https://rustup.rs", "rustup"]
+        ]
+      },
+      {
+        "id": "clone",
+        "title": "コードを取得する",
+        "code": [
+          ["git clone https://github.com/VoxDroid/PawchiveDownloader.git", ""],
+          ["cd PawchiveDownloader", ""],
+          ["pnpm install", ""]
+        ]
+      },
+      {
+        "id": "run",
+        "title": "動かす",
+        "code": [
+          ["pnpm app:dev", "アプリ本体 (ホットリロードあり)"],
+          ["pnpm dev", "インターフェースだけをブラウザーで、デモデータで"]
+        ],
+        "body": [
+          "最初の `pnpm app:dev` では Rust 側を丸ごとコンパイルするので、数分かかります。その後は変わった部分だけが再ビルドされます。",
+          "`pnpm dev` は数秒で起動するので、画面に見えるものを触るならこれが一番手っ取り早い方法です。アドレスに次を付けると、特定の状態で開けます。`?lang=ja` で言語、`?look=riso` でスタイル、`?platform=android` でスマートフォンのレイアウト、`?setup=1` で初回起動の画面です。"
+        ]
+      },
+      {
+        "id": "tests",
+        "title": "テストとチェック",
+        "body": [
+          "自動テストは約 300 個あります。Rust のユニットテストはコードのすぐ隣にあります。エンジンテストは、本物のダウンロードエンジンをモックの Pawchive に対して動かします。対象は、クリエイター丸ごと、再開、レート制限、チェックサムの不一致、プレビューのみのリンク、ZIP 出力、一時停止・再開・キャンセル、ウォッチリストです。Vitest はインターフェースのロジックとコンポーネントを確かめ、Playwright はデモ用バックエンド上のインターフェースを実際にクリックして回ります。"
+        ],
+        "code": [
+          ["pnpm check", "lint、フォーマット、型、翻訳、Vitest"],
+          ["pnpm test:rust", "Rust のユニットテストとエンジンテスト"],
+          [
+            "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+            "Rust の lint。警告もエラー扱い"
+          ],
+          ["cargo fmt --manifest-path src-tauri/Cargo.toml --check", "Rust のフォーマット"],
+          ["pnpm test:e2e", "Playwright。PW_CHANNEL=msedge で Edge を使用"],
+          ["pnpm test:coverage", "Vitest とカバレッジレポート"]
+        ],
+        "table": {
+          "head": ["内容", "ツール", "場所"],
+          "rows": [
+            ["Rust のユニット", "`cargo test`", "コードの隣にある `#[cfg(test)]` モジュール"],
+            [
+              "エンジンのエンドツーエンド",
+              "`cargo test` と wiremock",
+              "`src-tauri/tests/engine.rs`"
+            ],
+            [
+              "インターフェースのロジックとコンポーネント",
+              "Vitest と Testing Library",
+              "`tests/unit/`"
+            ],
+            ["インターフェースの操作の流れ", "デモ用バックエンド上の Playwright", "`tests/e2e/`"]
+          ]
+        },
+        "after": [
+          "CI はプッシュとプルリクエストのたびに、これらすべてを Windows、macOS、Linux で実行し、Android APK もビルドします。",
+          "本物のサイトに対するチェックもいくつかあります。CI が Pawchive に一切アクセスしないよう、既定ではスキップされます。実行はたまににとどめて、`src-tauri` から動かしてください:"
+        ],
+        "code2": [["cargo test --test live -- --ignored --test-threads=1", ""]]
+      },
+      {
+        "id": "build",
+        "title": "インストーラーをビルドする",
+        "code": [["pnpm tauri build", ""]],
+        "body": [
+          "インストーラーは `src-tauri/target/release/bundle/` に、プログラム本体は `src-tauri/target/release/` に出力されます。それぞれのシステムで、そのシステム用のものがビルドされます:"
+        ],
+        "list": [
+          "**Windows:** NSIS のセットアップ (`.exe`) と MSI。",
+          "**macOS:** `.app` と `.dmg`。",
+          "**Linux:** `.deb`、`.rpm`、AppImage。"
+        ],
+        "after": [
+          "Apple Silicon と Intel の両方で動く 1 つの Mac アプリを作るには、Rust のターゲットを両方追加して、ユニバーサルターゲットでビルドします:"
+        ],
+        "code2": [
+          ["rustup target add aarch64-apple-darwin x86_64-apple-darwin", ""],
+          ["pnpm tauri build --target universal-apple-darwin", ""]
+        ],
+        "after2": [
+          "ソースからビルドしたものは「このアプリについて」のページに **ソースからビルド** と表示され、Ko-fi のビルド済み版には **公式ビルド** と表示されます。どちらも同じコードから作られています。"
+        ]
+      },
+      {
+        "id": "android",
+        "title": "Android 向けにビルドする",
+        "body": [
+          "さらに、API レベル 37 の SDK プラットフォーム、NDK、Java 17 以降 (CI では 21) を入れた Android Studio (またはそのコマンドラインツール) が必要です。Java は Android Studio に付いてくるもので足ります。`ANDROID_HOME`、`NDK_HOME`、`JAVA_HOME` を設定し、Rust のターゲットを追加してビルドします:"
+        ],
+        "code": [
+          [
+            "rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android",
+            ""
+          ],
+          ["pnpm tauri android build --apk", "すべてのプロセッサー向け"],
+          [
+            "pnpm tauri android build --apk --target aarch64",
+            "64 ビット ARM のみ。ほぼすべてのスマートフォンはこれ"
+          ],
+          ["pnpm tauri android dev", "スマートフォンかエミュレーターで実行 (ホットリロードあり)"]
+        ],
+        "after": [
+          "APK は `src-tauri/gen/android/app/build/outputs/apk/` に出力されます。`src-tauri/gen/android/keystore.properties` で署名鍵を指定しない限り、リリース APK は署名されないままです。このファイルがコミットされることはありません。",
+          "Windows では、アプリのライブラリをシンボリックリンクで Android プロジェクトにつないでビルドします。Windows でシンボリックリンクが作れるのは、**開発者モード** がオンのとき (設定 > システム > 開発者向け) か、管理者として開いたターミナルからだけです。"
+        ]
+      },
+      {
+        "id": "layout",
+        "title": "どこに何があるか",
+        "body": [
+          "ネットワークやディスクに触れるものはすべて `src-tauri/src` に、画面に見えるものはすべて `src` にあります。"
+        ],
+        "paths": [
+          [
+            "src-tauri/src/pawchive/",
+            "サイト (Pawchive、Kemono、Coomer)、API クライアント、クリエイター一覧、リンク、プレビューのみのファイル"
+          ],
+          [
+            "src-tauri/src/hosts/",
+            "Mega (復号あり)、Google Drive、Dropbox、Pixeldrain、GoFile、MediaFire"
+          ],
+          ["src-tauri/src/net/", "HTTP クライアント、レートリミッター、速度制限"],
+          ["src-tauri/src/naming/", "名前のテンプレートと安全なファイル名"],
+          ["src-tauri/src/jobs/", "ジョブ、フィルター、計画、エンジン、転送、ZIP、展開"],
+          [
+            "src-tauri/src/store/",
+            "SQLite に保存するデータ: キュー、履歴、ハッシュ、ウォッチリスト、お気に入り、既読マーク"
+          ],
+          ["src-tauri/src/organize.rs", "ツール: 手元にあるファイルの整理と、その取り消し"],
+          ["src-tauri/src/gallery.rs", "ライブラリ: フォルダーのスキャンとサムネイル"],
+          ["src-tauri/src/bridge.rs", "ブラウザー拡張機能用のローカルサーバー"],
+          ["src-tauri/src/power.rs", "スリープ防止、空き容量、スリープとシャットダウン"],
+          ["src-tauri/src/watch.rs", "ウォッチリストの定期チェック"],
+          ["src-tauri/src/app.rs", "ウィンドウ、トレイ、通知、クリップボード、ライブ更新"],
+          [
+            "src-tauri/src/android.rs",
+            "Android: ファイルアクセス、ダウンロードサービス、共有されたリンク"
+          ],
+          ["src-tauri/gen/android/", "Android プロジェクト (Kotlin)"],
+          ["src-tauri/src/commands.rs", "インターフェースから呼び出せるものすべて"],
+          ["src-tauri/tests/", "モックのサイトを使ったエンジンテストと、本物のサイトでのチェック"],
+          ["src/features/", "アプリのページごとに 1 フォルダー"],
+          ["src/ui/", "コンポーネント、レイアウト、テーマ、手描きスタイル、状態"],
+          ["src/lib/", "Rust へのブリッジ、デモ用バックエンド、翻訳、ヘルパー"],
+          ["tests/", "Vitest と Playwright のテスト"],
+          ["scripts/", "フォントのサブセット化、アイコンのアウトライン、翻訳、スクリーンショット"],
+          ["site/", "このウェブサイト"]
+        ]
+      },
+      {
+        "id": "translate",
+        "title": "翻訳",
+        "body": [
+          "アプリは 9 つの言語に対応していて、もっとよい言い回しはいつでも歓迎です。アプリが読み込む辞書 (`src/lib/i18n/locales/`) は自動で生成されるので、編集は `scripts/i18n-src/` にある元のファイルに対して行います:"
+        ],
+        "steps": [
+          "`scripts/i18n-src/<locale>.json` のメッセージを編集するか、追加します。英語にある `{placeholder}` はすべて残してください。",
+          "それを辞書にマージします。",
+          "すべての言語に、すべてのメッセージ、複数形、プレースホルダーがそろっているか確認します。",
+          "結果を見てみます。`pnpm dev` を開いて、設定 > 言語 へ。"
+        ],
+        "code": [
+          ["node scripts/merge-locale.mjs en ja ko zh_CN es pt_BR ru de fr", ""],
+          ["pnpm lint:locales", ""]
+        ],
+        "after": [
+          "スマートフォンだとおかしくなる文言には、同じキーに `.android` を付けた Android 版のメッセージを用意できます。トレイメニューと通知は Rust 側の `src-tauri/src/app.rs` で翻訳しています。"
+        ],
+        "links": [["docs/TRANSLATING.md", "翻訳について詳しく"]]
+      },
+      {
+        "id": "contribute",
+        "title": "コントリビュート",
+        "list": [
+          "ちょっとした修正より大きな変更なら、進め方をすり合わせるために、まず Issue を立ててください。",
+          "Pawchive へのリクエスト制限 (同時ダウンロードは 5 件まで、新しいリクエストは 1 秒に 1 回、429 と 503 のあとは待機) はそのままです。これを回避する変更はマージされません。",
+          "TypeScript は strict で、Svelte は runes だけを使います。フォーマットは Prettier と ESLint に任せ、Rust では `cargo fmt` と Clippy に任せています。",
+          "インターフェースの文言は `t('key')` を通し、すべての言語に用意します。新しい文字列を翻訳できない場合は、すべてのファイルに英語を入れて、プルリクエストにそう書いてください。",
+          "絵文字はどこにも使いません。",
+          "プルリクエスト 1 つにつき変更は 1 つで、テストも付けてください。エンジンの変更には `src-tauri/tests/engine.rs` にテストが必要です。`CHANGELOG.md` の Unreleased の下に 1 行追加し、見た目が変わるものにはスクリーンショットを付けてください (`pnpm screenshots` で作れます)。",
+          "コミットメッセージには、何をなぜ変えたかを命令形で書きます (例: 「Add a speed limit」)。"
+        ],
+        "links": [
+          ["CONTRIBUTING.md", "コントリビュートの手引き"],
+          ["CODE_OF_CONDUCT.md", "行動規範"]
+        ]
+      },
+      {
+        "id": "security",
+        "title": "セキュリティの問題を報告する",
+        "body": [
+          "公開の Issue には書かず、必ず非公開で報告してください。GitHub の Security タブで **Report a vulnerability** を選ぶか、セキュリティポリシーにあるメールアドレスを使ってください。「このアプリについて」のページにあるアプリのバージョン、お使いのシステム、再現手順、攻撃者に何ができるかを書いてください。1 週間以内に返事をします。"
+        ],
+        "links": [
+          [
+            "https://github.com/VoxDroid/PawchiveDownloader/security/advisories/new",
+            "脆弱性を報告する"
+          ],
+          ["SECURITY.md", "セキュリティポリシー"]
+        ]
+      },
+      {
+        "id": "releases",
+        "title": "リリースの作り方",
+        "body": [
+          "メンテナーが `package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` のバージョンを上げ、変更履歴を更新して `vX.Y.Z` タグをプッシュします。するとそのタグをもとに、別の非公開リポジトリが Windows、macOS、Linux のインストーラーと署名済みの Android APK をビルドし、それが Ko-fi に並びます。このサイトの上部に出ているバージョンは、公開された最新のリリースからそのまま取ってきたものです。"
+        ],
+        "links": [
+          ["CHANGELOG.md", "変更履歴"],
+          ["https://github.com/VoxDroid/PawchiveDownloader/releases", "リリース"]
+        ]
+      },
+      {
+        "id": "site",
+        "title": "このウェブサイト",
+        "body": [
+          "このサイトは 1 つのスクリプトでビルドするただの HTML で、アプリと同じ 9 つの言語に対応しています。ライブデモは本物のインターフェースをデモモードでビルドしたもので、本物のサイトには一切アクセスしません。"
+        ],
+        "code": [
+          ["node site/build.mjs", "すべてを site/dist に"],
+          ["node site/build.mjs --no-demo", "前回のデモビルドを使い回す"]
+        ],
+        "after": [
+          "文章は `site/content/` に言語ごとに 1 ファイルずつあり、`en.json` が元になっています。比較ページは `docs/COMPARISON.md` から読み込むので、両者の内容がずれることはありません。"
+        ],
+        "links": [["site/README.md", "ウェブサイトの README"]]
+      }
+    ]
+  }
+}

@@ -89,6 +89,99 @@ fn host_name(url: &Url) -> String {
         .to_ascii_lowercase()
 }
 
+/// An IPv4 address on the public internet: not this computer, the local
+/// network, a carrier's shared space, multicast, or a reserved range.
+fn is_public_ipv4(ip: std::net::Ipv4Addr) -> bool {
+    let [a, b, c, _] = ip.octets();
+    !(a == 0                                    // "this network", 0.0.0.0/8
+        || a == 10                              // private
+        || a == 127                             // loopback
+        || (a == 100 && (64..128).contains(&b)) // carrier-grade NAT, 100.64/10
+        || (a == 169 && b == 254)               // link-local (cloud metadata)
+        || (a == 172 && (16..32).contains(&b))  // private
+        || (a == 192 && b == 0 && c == 0)       // IETF protocol assignments
+        || (a == 192 && b == 0 && c == 2)       // documentation
+        || (a == 192 && b == 168)               // private
+        || (a == 198 && (18..20).contains(&b))  // benchmarking
+        || (a == 198 && b == 51 && c == 100)    // documentation
+        || (a == 203 && b == 0 && c == 113)     // documentation
+        || a >= 224) // multicast, reserved, broadcast
+}
+
+/// An IPv6 address on the public internet. Forms that carry an IPv4 address
+/// (mapped, compatible, NAT64, 6to4, Teredo) are judged by that address.
+fn is_public_ipv6(ip: std::net::Ipv6Addr) -> bool {
+    let s = ip.segments();
+    let v4 = |hi: u16, lo: u16| {
+        let [a, b] = hi.to_be_bytes();
+        let [c, d] = lo.to_be_bytes();
+        std::net::Ipv4Addr::new(a, b, c, d)
+    };
+    if let Some(mapped) = ip.to_ipv4_mapped() {
+        return is_public_ipv4(mapped);
+    }
+    match s {
+        // Unspecified, loopback, and the old IPv4-compatible ::a.b.c.d.
+        [0, 0, 0, 0, 0, 0, _, _] => false,
+        // NAT64 (64:ff9b::/96 and the local 64:ff9b:1::/48).
+        [0x64, 0xff9b, 0, 0, 0, 0, hi, lo] => is_public_ipv4(v4(hi, lo)),
+        [0x64, 0xff9b, 1, ..] => false,
+        // 6to4: 2002:AABB:CCDD::/48 reaches AA.BB.CC.DD.
+        [0x2002, hi, lo, ..] => is_public_ipv4(v4(hi, lo)),
+        // Teredo: the client's address is in the last 32 bits, inverted.
+        [0x2001, 0, _, _, _, _, hi, lo] => is_public_ipv4(v4(!hi, !lo)),
+        // Documentation, 2001:db8::/32.
+        [0x2001, 0xdb8, ..] => false,
+        [first, ..] => {
+            first & 0xfe00 != 0xfc00     // unique local, fc00::/7
+                && first & 0xffc0 != 0xfe80 // link-local, fe80::/10
+                && first & 0xffc0 != 0xfec0 // old site-local, fec0::/10
+                && first & 0xff00 != 0xff00 // multicast
+        }
+    }
+}
+
+/// Names that only mean something on this computer or the local network.
+fn is_local_name(domain: &str) -> bool {
+    let name = domain.trim_end_matches('.').to_ascii_lowercase();
+    const LOCAL: &[&str] = &[
+        "localhost",
+        "local",
+        "internal",
+        "intranet",
+        "lan",
+        "home.arpa",
+    ];
+    // A single label ("http://router/") is looked up on the local network.
+    !name.contains('.')
+        || LOCAL
+            .iter()
+            .any(|l| name == *l || name.ends_with(&format!(".{l}")))
+}
+
+/// Whether a URL's host is on the public internet, as far as its text
+/// shows. Every way of writing an address the URL parser accepts (decimal
+/// `2130706433`, hex `0x7f.1`, short `127.1`, IPv6 forms) is read as the
+/// address it is. A public name that resolves to a local address is not
+/// caught here.
+pub fn is_public_host(url: &Url) -> bool {
+    match url.host() {
+        Some(url::Host::Domain(domain)) => !is_local_name(domain),
+        Some(url::Host::Ipv4(ip)) => is_public_ipv4(ip),
+        Some(url::Host::Ipv6(ip)) => is_public_ipv6(ip),
+        None => false,
+    }
+}
+
+/// A link the app may fetch for someone else (the browser extension): an
+/// `http`/`https` URL to a public host.
+pub fn is_public_http_url(link: &str) -> bool {
+    let Ok(url) = Url::parse(link.trim()) else {
+        return false;
+    };
+    matches!(url.scheme(), "http" | "https") && is_public_host(&url)
+}
+
 static FILE_EXT_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
         r"(?i)\.(zip|rar|7z|png|jpe?g|gif|webp|mp4|webm|mkv|mov|mp3|wav|flac|pdf|psd|clip|txt)$",
@@ -99,6 +192,9 @@ static FILE_EXT_RE: LazyLock<Regex> = LazyLock::new(|| {
 /// Which host a link belongs to, when the app can download from it.
 pub fn detect(link: &str) -> Option<Host> {
     let url = Url::parse(link).ok()?;
+    if !matches!(url.scheme(), "http" | "https") {
+        return None;
+    }
     let host = host_name(&url);
     let path = url.path();
     let in_domain = |d: &str| host == d || host.ends_with(&format!(".{d}"));
@@ -588,6 +684,96 @@ mod tests {
             Some(Host::Direct)
         );
         assert_eq!(detect("https://twitter.com/someone"), None);
+        assert_eq!(detect("file:///etc/passwd.txt"), None);
+    }
+
+    /// Every way of writing a local address is refused; public ones pass.
+    #[test]
+    fn public_links_only() {
+        let local = [
+            "http://127.0.0.1/secret.zip",
+            "http://127.1/a.zip",
+            "http://2130706433/a.zip",
+            "http://0x7f000001/a.zip",
+            "http://0x7f.0.0.1/a.zip",
+            "http://0177.0.0.1/a.zip",
+            "http://017700000001/a.zip",
+            "http://0/a.zip",
+            "http://0.0.0.0/a.zip",
+            "http://0.1.2.3/a.zip",
+            "http://10.0.0.5/a.zip",
+            "http://172.16.0.1/a.zip",
+            "http://172.31.255.255/a.zip",
+            "http://192.168.1.1/a.zip",
+            "http://169.254.169.254/latest.txt",
+            "http://100.64.0.1/a.zip",
+            "http://100.127.255.254/a.zip",
+            "http://192.0.0.8/a.zip",
+            "http://198.18.0.1/a.zip",
+            "http://224.0.0.1/a.zip",
+            "http://255.255.255.255/a.zip",
+            "http://[::1]/a.zip",
+            "http://[::]/a.zip",
+            "http://[0:0:0:0:0:0:0:1]/a.zip",
+            "http://[::ffff:127.0.0.1]/a.zip",
+            "http://[::ffff:7f00:1]/a.zip",
+            "http://[::ffff:192.168.0.1]/a.zip",
+            "http://[::127.0.0.1]/a.zip",
+            "http://[64:ff9b::7f00:1]/a.zip",
+            "http://[64:ff9b::a9fe:a9fe]/a.zip",
+            "http://[2002:7f00:1::]/a.zip",
+            "http://[2002:c0a8:101::1]/a.zip",
+            "http://[2001:0:4136:e378:8000:63bf:80ff:fffe]/a.zip",
+            "http://[fc00::1]/a.zip",
+            "http://[fd12:3456::1]/a.zip",
+            "http://[fe80::1]/a.zip",
+            "http://[fec0::1]/a.zip",
+            "http://[ff02::1]/a.zip",
+            "http://[2001:db8::1]/a.zip",
+            "http://localhost/secret.zip",
+            "http://LOCALHOST./a.zip",
+            "http://localhost:8080/a.zip",
+            "http://a.b.localhost/a.zip",
+            "http://router/a.zip",
+            "http://router./a.zip",
+            "http://nas.local/a.zip",
+            "http://db.internal/a.zip",
+            "http://box.lan/a.zip",
+            "http://printer.home.arpa/a.zip",
+            "http://user:pw@127.0.0.1/a.zip",
+            "http://example.com@127.0.0.1/a.zip",
+            "http://%31%32%37.0.0.1/a.zip",
+            "http://１２７.0.0.1/a.zip",
+            "file:///etc/passwd.txt",
+            "ftp://example.com/a.zip",
+            "javascript:alert(1)//a.zip",
+            "data:text/plain,a.zip",
+            "not a url",
+            "",
+        ];
+        for link in local {
+            assert!(!is_public_http_url(link), "{link}");
+        }
+        let public = [
+            "https://example.com/pack.zip",
+            "https://files.catbox.moe/abc.png",
+            "http://93.184.216.34/a.zip",
+            "http://8.8.8.8/a.zip",
+            "http://100.63.255.255/a.zip",
+            "http://100.128.0.1/a.zip",
+            "http://172.15.0.1/a.zip",
+            "http://172.32.0.1/a.zip",
+            "http://[2606:4700::1111]/a.zip",
+            "http://[::ffff:8.8.8.8]/a.zip",
+            "http://[64:ff9b::808:808]/a.zip",
+            "http://[2002:808:808::1]/a.zip",
+            "https://example.com./a.zip",
+            "  https://example.com/a.zip  ",
+            "https://xn--bcher-kva.example/a.zip",
+        ];
+        for link in public {
+            assert!(is_public_http_url(link), "{link}");
+        }
     }
 
     #[test]

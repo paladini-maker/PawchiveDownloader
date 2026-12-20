@@ -683,39 +683,115 @@ fn mime(path: &Path) -> &'static str {
     }
 }
 
-/// `bytes=START-END` (END optional) against a file of `len` bytes, clamped.
-/// At most CHUNK bytes are answered at a time, whatever was asked: a player
-/// asking for `bytes=0-` and its full length must not read a 4 GB video into
-/// memory. It asks again for the rest, as with any partial answer.
-fn parse_range(header: &str, len: u64) -> Option<(u64, u64)> {
-    let spec = header.trim().strip_prefix("bytes=")?;
-    let (start, end) = spec.split(',').next()?.split_once('-')?;
-    if start.trim().is_empty() {
-        // The last N bytes.
-        let n: u64 = end.trim().parse().ok()?;
-        return (n > 0 && len > 0).then(|| (len.saturating_sub(n.min(CHUNK)), len - 1));
-    }
-    let start: u64 = start.trim().parse().ok()?;
-    if start >= len {
-        return None;
-    }
-    let most = start.saturating_add(CHUNK).min(len) - 1;
-    let end = match end.trim() {
-        "" => most,
-        e => e.parse::<u64>().ok()?.min(most),
-    };
-    (end >= start).then_some((start, end))
+/// What a Range header asks of a file of `len` bytes. At most CHUNK bytes
+/// are answered at a time, whatever was asked: a player asking for
+/// `bytes=0-` and its full length must not read a 4 GB video into memory. It
+/// asks again for the rest, as with any partial answer.
+#[derive(Debug, PartialEq, Eq)]
+enum Range {
+    /// These bytes, at most CHUNK of them.
+    Span(u64, u64),
+    /// A well-formed range that lies past the end: 416.
+    Unsatisfiable,
+    /// Not a range this server reads (another unit, a typo, `5-2`): ignored,
+    /// as if no range was asked (RFC 9110, 14.2).
+    Unreadable,
 }
 
-fn read_part(path: &Path, start: u64, end: u64) -> std::io::Result<Vec<u8>> {
+fn read_range(header: &str, len: u64) -> Range {
+    let Some(spec) = header.trim().strip_prefix("bytes=") else {
+        return Range::Unreadable;
+    };
+    let Some((start, end)) = spec.split(',').next().and_then(|s| s.split_once('-')) else {
+        return Range::Unreadable;
+    };
+    let (start, end) = (start.trim(), end.trim());
+    if start.is_empty() {
+        // The last N bytes.
+        let Ok(n) = end.parse::<u64>() else {
+            return Range::Unreadable;
+        };
+        if n == 0 || len == 0 {
+            return Range::Unsatisfiable;
+        }
+        return Range::Span(len.saturating_sub(n.min(CHUNK)), len - 1);
+    }
+    let Ok(start) = start.parse::<u64>() else {
+        return Range::Unreadable;
+    };
+    let end = match end {
+        "" => None,
+        // A last byte too big to be a number is still "to the end".
+        e if e.bytes().all(|b| b.is_ascii_digit()) => Some(e.parse::<u64>().unwrap_or(u64::MAX)),
+        _ => return Range::Unreadable,
+    };
+    if end.is_some_and(|e| e < start) {
+        return Range::Unreadable;
+    }
+    if start >= len {
+        return Range::Unsatisfiable;
+    }
+    let most = start.saturating_add(CHUNK).min(len) - 1;
+    Range::Span(start, end.map_or(most, |e| e.min(most)))
+}
+
+/// Reads `want` bytes at `start`, failing rather than aborting the app when
+/// the memory is not there. Stops early (and fails) if the file shrank.
+fn read_exactly(path: &Path, start: u64, want: u64) -> std::io::Result<Vec<u8>> {
+    let size = usize::try_from(want).map_err(|_| std::io::ErrorKind::OutOfMemory)?;
+    let mut buf = Vec::new();
+    buf.try_reserve_exact(size)
+        .map_err(|_| std::io::ErrorKind::OutOfMemory)?;
     let mut file = File::open(path)?;
     file.seek(SeekFrom::Start(start))?;
-    let mut buf = vec![0; (end - start + 1) as usize];
-    file.read_exact(&mut buf)?;
+    // Never more than was measured, even if the file grew since.
+    file.take(want).read_to_end(&mut buf)?;
+    if buf.len() != size {
+        return Err(std::io::ErrorKind::UnexpectedEof.into());
+    }
     Ok(buf)
 }
 
-/// Serves a recorded file: the whole image, or a piece of a video.
+/// A video longer than this, asked for without a range, gets its first
+/// chunk as a partial answer instead of being read whole: the player then
+/// asks for the rest by ranges. A short one is simply answered whole.
+const WHOLE_VIDEO: u64 = CHUNK * 4;
+/// The biggest file answered whole. An image has to be (`<img>` never asks
+/// for a range, so a part or a refusal is a broken picture), and no window
+/// shows one bigger than this; past it, a file is more likely not what its
+/// name says, and reading it would only take the app's memory.
+const WHOLE_MAX: u64 = 1024 * 1024 * 1024;
+/// Big files read whole at the same time: more wait their turn, so a grid
+/// of large pictures opening at once cannot add up to gigabytes in memory.
+const BIG_READS_AT_ONCE: usize = 2;
+
+static BIG_READS: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
+static BIG_READ_FREED: std::sync::Condvar = std::sync::Condvar::new();
+
+/// A turn to read a big file whole; it ends when dropped.
+struct BigRead;
+
+impl BigRead {
+    fn wait() -> Self {
+        let mut busy = BIG_READS.lock().unwrap_or_else(|e| e.into_inner());
+        while *busy >= BIG_READS_AT_ONCE {
+            busy = BIG_READ_FREED.wait(busy).unwrap_or_else(|e| e.into_inner());
+        }
+        *busy += 1;
+        BigRead
+    }
+}
+
+impl Drop for BigRead {
+    fn drop(&mut self) {
+        let mut busy = BIG_READS.lock().unwrap_or_else(|e| e.into_inner());
+        *busy -= 1;
+        BIG_READ_FREED.notify_one();
+    }
+}
+
+/// Serves a recorded file: a piece of it when a range is asked, the start
+/// of a long video, or the whole of anything else.
 pub fn serve_file(path: &Path, range: Option<&str>) -> Served {
     let Some(kind) = kind_of(path) else {
         return Served::status(403);
@@ -729,25 +805,32 @@ pub fn serve_file(path: &Path, range: Option<&str>) -> Served {
         // The address is the file's content hash, so it never changes.
         ("Cache-Control", "max-age=31536000, immutable".to_string()),
     ];
-    let wanted = match range {
-        Some(r) => match parse_range(r, len) {
-            Some(span) => Some(span),
-            None => {
-                headers.push(("Content-Range", format!("bytes */{len}")));
-                return Served {
-                    status: 416,
-                    headers,
-                    body: vec![],
-                };
-            }
-        },
-        // A big video without a range: answer with its start, the player
-        // asks for the rest.
-        None if kind == MediaKind::Video && len > CHUNK * 4 => Some((0, CHUNK - 1)),
-        None => None,
+    let wanted = match range.map(|r| read_range(r, len)) {
+        Some(Range::Span(start, end)) => Some((start, end)),
+        Some(Range::Unsatisfiable) => {
+            headers.push(("Content-Range", format!("bytes */{len}")));
+            return Served {
+                status: 416,
+                headers,
+                body: vec![],
+            };
+        }
+        // A long video without a (readable) range: answer with its start,
+        // the player asks for the rest.
+        Some(Range::Unreadable) | None if kind == MediaKind::Video && len > WHOLE_VIDEO => {
+            Some((0, CHUNK - 1))
+        }
+        Some(Range::Unreadable) | None => None,
+    };
+    let failed = |e: std::io::Error| {
+        Served::status(if e.kind() == std::io::ErrorKind::OutOfMemory {
+            503
+        } else {
+            500
+        })
     };
     match wanted {
-        Some((start, end)) => match read_part(path, start, end) {
+        Some((start, end)) => match read_exactly(path, start, end - start + 1) {
             Ok(body) => {
                 headers.push(("Content-Range", format!("bytes {start}-{end}/{len}")));
                 Served {
@@ -756,16 +839,24 @@ pub fn serve_file(path: &Path, range: Option<&str>) -> Served {
                     body,
                 }
             }
-            Err(_) => Served::status(500),
+            Err(e) => failed(e),
         },
-        None => match std::fs::read(path) {
-            Ok(body) => Served {
-                status: 200,
-                headers,
-                body,
-            },
-            Err(_) => Served::status(500),
+        None if len > WHOLE_MAX => Served {
+            status: 413,
+            headers,
+            body: vec![],
         },
+        None => {
+            let _turn = (len > WHOLE_VIDEO).then(BigRead::wait);
+            match read_exactly(path, 0, len) {
+                Ok(body) => Served {
+                    status: 200,
+                    headers,
+                    body,
+                },
+                Err(e) => failed(e),
+            }
+        }
     }
 }
 
@@ -783,12 +874,17 @@ pub fn can_thumbnail(path: &Path) -> bool {
 
 /// Makes a JPEG thumbnail (THUMB_SIZE on its longest side). Blocking.
 pub fn make_thumbnail(src: &Path, dest: &Path) -> Result<(), String> {
-    let image = image::ImageReader::open(src)
+    let mut reader = image::ImageReader::open(src)
         .map_err(|e| e.to_string())?
         .with_guessed_format()
-        .map_err(|e| e.to_string())?
-        .decode()
         .map_err(|e| e.to_string())?;
+    // A decompression bomb (a small file that claims a huge picture) is
+    // refused by the memory it would take, not by its sides: a long comic
+    // strip (800 x 30000) is an ordinary picture here.
+    let mut limits = image::Limits::default();
+    limits.max_alloc = Some(512 * 1024 * 1024);
+    reader.limits(limits);
+    let image = reader.decode().map_err(|e| e.to_string())?;
     let small = image.thumbnail(THUMB_SIZE, THUMB_SIZE).to_rgba8();
     let mut rgb = image::RgbImage::new(small.width(), small.height());
     for (x, y, p) in small.enumerate_pixels() {
@@ -999,14 +1095,26 @@ mod tests {
         // A long range is answered a chunk at a time, never the whole file.
         let len = CHUNK * 3;
         assert_eq!(
-            parse_range(&format!("bytes=0-{}", len - 1), len),
-            Some((0, CHUNK - 1))
+            read_range(&format!("bytes=0-{}", len - 1), len),
+            Range::Span(0, CHUNK - 1)
         );
         assert_eq!(
-            parse_range(&format!("bytes=-{len}"), len),
-            Some((len - CHUNK, len - 1))
+            read_range(&format!("bytes=-{len}"), len),
+            Range::Span(len - CHUNK, len - 1)
         );
-        assert_eq!(parse_range("bytes=5-2", len), None);
+        assert_eq!(read_range("bytes=5-2", len), Range::Unreadable);
+        assert_eq!(read_range("bytes=x-", len), Range::Unreadable);
+        assert_eq!(read_range("lines=0-1", len), Range::Unreadable);
+        assert_eq!(
+            read_range(&format!("bytes={len}-"), len),
+            Range::Unsatisfiable
+        );
+        assert_eq!(read_range("bytes=-0", len), Range::Unsatisfiable);
+        assert_eq!(read_range(" bytes= 3 - 4 , 9-9", len), Range::Span(3, 4));
+        // A file that shrank after it was measured: an error, not a short body.
+        let short = read_exactly(&video, 90, 20).unwrap_err();
+        assert_eq!(short.kind(), std::io::ErrorKind::UnexpectedEof);
+        assert_eq!(read_exactly(&video, 90, 10).unwrap().len(), 10);
 
         let image = dir.path().join("i.png");
         std::fs::write(&image, b"png").unwrap();
@@ -1048,6 +1156,50 @@ mod tests {
         assert!(can_thumbnail(&src));
         assert!(!can_thumbnail(Path::new("a.mp4")));
         assert_eq!(serve_thumb(&dest).status, 200);
+    }
+
+    /// A long comic strip is thumbnailed like any picture; a decompression
+    /// bomb (a tiny file that claims gigapixels) is refused, not decoded.
+    #[test]
+    fn thumbnails_tall_strips_but_not_bombs() {
+        let dir = tempfile::tempdir().unwrap();
+        let strip = dir.path().join("strip.png");
+        image::RgbImage::new(400, 20_000).save(&strip).unwrap();
+        let dest = dir.path().join("strip.jpg");
+        make_thumbnail(&strip, &dest).unwrap();
+        let thumb = image::open(&dest).unwrap();
+        assert_eq!(thumb.height(), THUMB_SIZE);
+        assert!((9..=10).contains(&thumb.width()), "{}", thumb.width());
+
+        // A PNG header for 60000 x 60000 RGBA (14 GB once decoded).
+        let bomb = dir.path().join("bomb.png");
+        let mut ihdr = b"IHDR".to_vec();
+        ihdr.extend_from_slice(&60_000u32.to_be_bytes());
+        ihdr.extend_from_slice(&60_000u32.to_be_bytes());
+        ihdr.extend_from_slice(&[8, 6, 0, 0, 0]);
+        let mut png = b"\x89PNG\r\n\x1a\n".to_vec();
+        png.extend_from_slice(&13u32.to_be_bytes());
+        png.extend_from_slice(&ihdr);
+        png.extend_from_slice(&crc32(&ihdr).to_be_bytes());
+        std::fs::write(&bomb, png).unwrap();
+        let refused = make_thumbnail(&bomb, &dir.path().join("bomb.jpg"));
+        assert!(refused.is_err());
+        assert!(!dir.path().join("bomb.jpg").exists());
+    }
+
+    fn crc32(bytes: &[u8]) -> u32 {
+        let mut crc = !0u32;
+        for b in bytes {
+            crc ^= u32::from(*b);
+            for _ in 0..8 {
+                crc = if crc & 1 == 1 {
+                    (crc >> 1) ^ 0xEDB8_8320
+                } else {
+                    crc >> 1
+                };
+            }
+        }
+        !crc
     }
 }
 

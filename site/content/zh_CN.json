@@ -1,0 +1,1241 @@
+{
+  "meta": {
+    "title": "Pawchive Downloader：下载帖子、创作者及其 Mega 链接，全平台可用",
+    "description": "免费开源的 Pawchive、Kemono 和 Coomer 下载器。可断点续传、经过校验，下载帖子、整个创作者及其分享的 Mega、Google Drive 和 Dropbox 链接，支持 Windows、macOS、Linux 和 Android。",
+    "guideTitle": "指南：Pawchive Downloader",
+    "guideDescription": "Pawchive Downloader 的用法：第一次下载、创作者、批量、保存格式、队列、关注列表、文件名、外部网盘等。",
+    "demoTitle": "在线演示：Pawchive Downloader",
+    "notFoundTitle": "找不到页面",
+    "compareTitle": "Pawchive Downloader 和其他工具的比较",
+    "compareDescription": "把 Pawchive Downloader 和 KToolBox、gallery-dl、kumono 以及其他 Pawchive 下载器逐项对比，并附上核对时用到的来源。",
+    "developTitle": "构建和开发 Pawchive Downloader",
+    "developDescription": "从源码搭建 Pawchive Downloader：Windows、macOS 和 Linux 上要准备什么，怎么运行、测试、构建安装包和 Android APK，以及怎么翻译和参与贡献。"
+  },
+  "nav": {
+    "skip": "跳到正文",
+    "home": "Pawchive Downloader 首页",
+    "features": "功能",
+    "film": "视频",
+    "demo": "在线演示",
+    "looks": "风格",
+    "android": "Android",
+    "extension": "扩展",
+    "guide": "指南",
+    "download": "下载",
+    "language": "语言",
+    "menu": "菜单",
+    "close": "关闭",
+    "github": "GitHub 上的源代码",
+    "compare": "比较",
+    "develop": "开发",
+    "search": "搜索",
+    "look": "风格",
+    "lookTitle": "更换风格"
+  },
+  "langBanner": {
+    "text": "本页面也有{lang}版本。",
+    "switch": "切换",
+    "dismiss": "不用了"
+  },
+  "hero": {
+    "badge": "版本 {version}，免费开源",
+    "title": "Pawchive、Kemono 和 Coomer 的下载器。",
+    "lead": "帖子、附件、整个创作者，以及他们分享的 Mega、Google Drive 和 Dropbox 链接。支持 Windows、macOS、Linux 和 Android。",
+    "download": "下载应用",
+    "demo": "在浏览器中试用",
+    "source": "查看源代码",
+    "note": "现成的安装包在 Ko-fi 上提供。源代码采用 MIT 许可证，任何人都可以免费自行构建。",
+    "shotAlt": "Pawchive Downloader 正在显示一位创作者的帖子，使用贴纸风格"
+  },
+  "pitch": {
+    "title": "粘贴链接，或者直接输入名字。",
+    "body": "选好你想要的内容，剩下的交给下载引擎：它对网站很友好，可断点续传，每个文件都会校验，在后台和托盘中默默运行。帖子里的 Mega、Google Drive、Dropbox、Pixeldrain、GoFile 和 MediaFire 链接也会一并下载，在你的电脑上解密，并用帖子里提到的密码解压。"
+  },
+  "glance": {
+    "title": "一览",
+    "items": [
+      {
+        "big": "3",
+        "small": "个网站：Pawchive、Kemono 和 Coomer，旧的 kemono.su 和 coomer.su 链接也可以"
+      },
+      {
+        "big": "7",
+        "small": "种外部网盘，Mega 在你的电脑上解密"
+      },
+      {
+        "big": "5.9 MB",
+        "small": "Windows 安装包的下载大小"
+      },
+      {
+        "big": "Android",
+        "small": "8.0 及以上版本，手机和平板均可"
+      },
+      {
+        "big": "SHA-256",
+        "small": "每个文件都用网站自己的哈希值校验"
+      },
+      {
+        "big": "6",
+        "small": "种手绘风格，重新绘制整个应用"
+      },
+      {
+        "big": "9",
+        "small": "种语言，可随时切换"
+      },
+      {
+        "big": "300+",
+        "small": "项测试，每次改动都在 Windows、macOS 和 Linux 上运行"
+      }
+    ]
+  },
+  "film": {
+    "title": "看看实际效果",
+    "lead": "大约一分半钟，真实的应用，运行在演示数据上。字幕跟随本页面的语言。",
+    "chapters": "跳到",
+    "poster": "播放视频",
+    "noVideo": "你的浏览器无法播放此视频，可以改为下载。",
+    "downloadVideo": "下载视频",
+    "captions": "字幕",
+    "items": [
+      {
+        "t": 0,
+        "label": "打开创作者"
+      },
+      {
+        "t": 0,
+        "label": "挑选想要的帖子"
+      },
+      {
+        "t": 0,
+        "label": "后台下载"
+      },
+      {
+        "t": 0,
+        "label": "Mega 和 Drive 链接"
+      },
+      {
+        "t": 0,
+        "label": "媒体库"
+      },
+      {
+        "t": 0,
+        "label": "关注列表和工具"
+      },
+      {
+        "t": 0,
+        "label": "六种风格"
+      }
+    ],
+    "soon": "视频还在制作中。在那之前，下面的在线演示就是真实的应用。",
+    "cues": {
+      "paste": "粘贴创作者、帖子或搜索的链接，或者直接输入名字。",
+      "pick": "勾选想要的帖子，保存为单独文件、每个帖子一个 ZIP，或者缩略图。",
+      "download": "下载在后台进行，重启后接着下，每个文件都会校验。",
+      "links": "帖子里的 Mega、Google Drive 等链接也会一起下载，连同帖子里提到的密码。",
+      "library": "媒体库是你下载过的所有内容的离线图库。",
+      "watch": "关注列表替你盯着创作者，工具负责整理你已有的文件。",
+      "looks": "六种手绘风格、九种语言，应用运行时随时切换。",
+      "outro": "在 Ko-fi 获取，或者用源代码自己构建。"
+    }
+  },
+  "steps": {
+    "title": "从链接到文件夹，只需四步",
+    "items": [
+      {
+        "title": "粘贴或搜索",
+        "body": "从 pawchive.pw、kemono.cr 或 coomer.st 复制链接，粘贴到浏览页面顶部的栏中（也可以按 Ctrl+L，或把链接拖到窗口上）。也可以输入创作者的名字进行搜索。"
+      },
+      {
+        "title": "挑选",
+        "body": "帖子会显示其文件，创作者会显示其帖子。挑选你想要的内容，可按类型、标题或日期筛选。"
+      },
+      {
+        "title": "选择保存方式",
+        "body": "单独文件、ZIP 压缩包或缩略图；是否保存帖子文字、跳过已有的文件、下载外部链接，以及保存到哪里。然后点击下载。"
+      },
+      {
+        "title": "关掉窗口",
+        "body": "可以在下载页面查看进度，也可以不管它：应用会在托盘中继续工作，完成后通知你。在 Android 上，下载会在后台继续，进度显示在通知中。"
+      }
+    ]
+  },
+  "features": {
+    "title": "全部功能",
+    "lead": "按应用里的分组排列。这里的一切都不需要账户。",
+    "groups": [
+      {
+        "id": "finding",
+        "title": "查找内容",
+        "items": [
+          {
+            "icon": "earth",
+            "title": "三个网站",
+            "body": "pawchive.pw、kemono.cr 和 coomer.st 的链接以及它们的旧域名，用法完全相同：帖子、创作者、搜索和最新帖子。"
+          },
+          {
+            "icon": "search",
+            "title": "创作者搜索",
+            "body": "输入名字而不是链接，就能搜索网站上的所有创作者（仅 Pawchive 就有约 10 万位），可按服务、热度、更新日期或名字排序。列表每天最多获取一次。"
+          },
+          {
+            "icon": "thumbnails",
+            "title": "浏览",
+            "body": "帖子会以缩略图显示每个文件。创作者会显示其帖子、横幅、头像和其他账号。后退和前进会带你回到之前打开的内容，保持原样。"
+          },
+          {
+            "icon": "image",
+            "title": "图片查看器",
+            "body": "用方向键全尺寸查看帖子里的图片，边看边挑选。支持缩放、全屏，也可以播放网站上的视频。"
+          },
+          {
+            "icon": "eye",
+            "title": "已读标记",
+            "body": "以前打开过的帖子会有标记，方便看出上次看到哪里。"
+          },
+          {
+            "icon": "clipboard",
+            "title": "剪贴板",
+            "body": "如果你愿意，在任何地方复制的链接都会被检测到，并提示你打开。"
+          },
+          {
+            "icon": "web",
+            "title": "浏览器桥接",
+            "body": "用六位代码配对后，浏览器扩展只需一次点击就能把下载交给应用。"
+          }
+        ]
+      },
+      {
+        "id": "downloading",
+        "title": "下载",
+        "items": [
+          {
+            "icon": "checkAll",
+            "title": "挑选文件",
+            "body": "点击和 Shift+点击选择文件或帖子，按类型筛选（图片、视频、音频、压缩包、文档、文字），反选，隐藏已有的内容。"
+          },
+          {
+            "icon": "account",
+            "title": "整个创作者",
+            "body": "全部内容、一个日期范围、一次站内搜索，或者只要你勾选的帖子。大型创作者会逐页扫描，同时已经开始下载。"
+          },
+          {
+            "icon": "filter",
+            "title": "筛选",
+            "body": "只要包含某些词的帖子，跳过包含其他词的帖子或文件（普通文字或 `/regex/`），只要最新的 N 个帖子，保留或跳过某些文件类型。"
+          },
+          {
+            "icon": "external",
+            "title": "外部网盘",
+            "body": "帖子在 Mega、Google Drive、Dropbox、Pixeldrain、GoFile 和 MediaFire 上分享的文件会和帖子一起下载。"
+          },
+          {
+            "icon": "folderZip",
+            "title": "解压",
+            "body": "下载的 ZIP 压缩包可以解压到旁边，并尝试帖子中提到的密码。任何内容都不会写到文件夹之外。"
+          },
+          {
+            "icon": "playlistPlus",
+            "title": "批量队列",
+            "body": "粘贴任意数量的链接，导入 `.txt` 文件，或把链接拖到窗口上。每个创作者成为一个下载；同一创作者的帖子会合并在一起。"
+          },
+          {
+            "icon": "folder",
+            "title": "三种格式",
+            "body": "单独文件，每个帖子一个文件夹；每个帖子一个 ZIP（ZIP64，没有大小限制，可分卷）；或者只要缩略图。"
+          },
+          {
+            "icon": "retry",
+            "title": "断点续传",
+            "body": "文件先写成 `.part` 文件，暂停、断网或重启之后，用 HTTP Range 请求接着下载。"
+          },
+          {
+            "icon": "fileCheck",
+            "title": "校验",
+            "body": "每个下载完的文件都会用其地址中的 SHA-256 校验，不一致就重新下载。"
+          },
+          {
+            "icon": "eyeOff",
+            "title": "仅有预览的文件",
+            "body": "Pawchive 只保留预览时，会通过帖子页面提供的临时链接获取完整文件。"
+          },
+          {
+            "icon": "warning",
+            "title": "媒体服务器宕机",
+            "body": "下载 Kemono 或 Coomer 之前，应用会先检查媒体服务器。服务器宕机时由你决定：取消、改为下载缩略图，或者把完整文件排队稍后下载。"
+          },
+          {
+            "icon": "copy",
+            "title": "跳过重复文件",
+            "body": "文件按内容哈希识别，跨帖子、跨创作者、跨网站都有效，只要你还留着就会跳过。被删除或移动的文件会重新下载。"
+          },
+          {
+            "icon": "text",
+            "title": "帖子文字和元数据",
+            "body": "把说明保存为 `content.txt` 或 `content.html`，另有 `post.json`、包含外部链接和密码的 `links.txt`、评论和公告。"
+          },
+          {
+            "icon": "rename",
+            "title": "名称整理",
+            "body": "从标题和文件名中去掉 `[HD]` 之类的词。"
+          },
+          {
+            "icon": "lightning",
+            "title": "快速模式",
+            "body": "一个开关：所有文件类型，使用已保存的选项，每次下载不再询问。"
+          }
+        ]
+      },
+      {
+        "id": "managing",
+        "title": "管理",
+        "items": [
+          {
+            "icon": "queue",
+            "title": "下载队列",
+            "body": "暂停、继续、取消、重试和调整顺序。查看每一项的速度和进度，重试单个文件，打开文件夹。"
+          },
+          {
+            "icon": "retry",
+            "title": "自动重试",
+            "body": "失败的文件会在你设定的时间后自动回到队列，最多三次。可以一次全部重试，也可以导出失败列表。"
+          },
+          {
+            "icon": "clock",
+            "title": "下载时段",
+            "body": "只在选定的时间开始下载，比如夜里。下载期间电脑会保持唤醒。"
+          },
+          {
+            "icon": "harddisk",
+            "title": "磁盘空间保护",
+            "body": "磁盘快满时，新的下载会等待而不是失败，有空间后自动继续。"
+          },
+          {
+            "icon": "power",
+            "title": "完成后",
+            "body": "队列完成后退出、睡眠或关机，有可以取消的倒计时。"
+          },
+          {
+            "icon": "database",
+            "title": "不怕崩溃",
+            "body": "队列会持续保存到本地的 SQLite 资料库，从中断的地方接着运行。"
+          },
+          {
+            "icon": "grid",
+            "title": "媒体库",
+            "body": "下载文件夹中所有内容的离线图库，按创作者和帖子排列：搜索、幻灯片、缩放、全屏，视频可拖动进度。全程离线。"
+          },
+          {
+            "icon": "history",
+            "title": "历史记录",
+            "body": "每个完成的下载及其文件、大小、用时和错误。可以在文件夹中显示、重新下载、导出为 CSV 或 JSON。"
+          },
+          {
+            "icon": "bell",
+            "title": "关注列表",
+            "body": "关注任意网站上的创作者。应用会定时检查；有新帖子时显示角标并发送通知，也可以自动下载。"
+          },
+          {
+            "icon": "starOutline",
+            "title": "收藏",
+            "body": "为帖子和创作者加书签并写备注，一键重新下载，导入和导出列表。"
+          },
+          {
+            "icon": "speed",
+            "title": "统计",
+            "body": "累计总量、最近十二个月、下载最多的创作者、按类型分的文件数，还能检查出被删除或移动的文件。"
+          },
+          {
+            "icon": "tools",
+            "title": "整理文件",
+            "body": "按你的文件夹和文件名设置，重命名并移动已有的文件，旧版本或其他下载器保存的文件也可以。每次移动都会先列出来，不会覆盖任何文件，而且可以撤销。"
+          },
+          {
+            "icon": "harddisk",
+            "title": "便携模式",
+            "body": "程序旁边有 `data` 文件夹时，所有内容都保存在里面，可以从 U 盘运行。"
+          },
+          {
+            "icon": "restore",
+            "title": "备份",
+            "body": "设置、关注列表、收藏和历史记录存为一个文件，在另一台电脑上恢复。"
+          },
+          {
+            "icon": "tray",
+            "title": "托盘和后台",
+            "body": "关闭窗口后应用会留在托盘中，进度显示在托盘图标的提示和任务栏按钮上。可选登录时启动。"
+          },
+          {
+            "icon": "logs",
+            "title": "日志和帮助",
+            "body": "实时、可搜索的活动日志，同时写入滚动的日志文件；应用内还有可搜索的指南。"
+          }
+        ]
+      },
+      {
+        "id": "interface",
+        "title": "界面",
+        "items": [
+          {
+            "icon": "language",
+            "title": "九种语言",
+            "body": "英语、日语、韩语、简体中文、西班牙语、巴西葡萄牙语、俄语、德语和法语，可随时切换。"
+          },
+          {
+            "icon": "palette",
+            "title": "六种主题",
+            "body": "午夜、石墨、梅紫、森林、余烬和浅色，或跟随系统，有六种强调色可选，也可以自定义。"
+          },
+          {
+            "icon": "pencil",
+            "title": "手绘风格",
+            "body": "夜墨、速写本、孔版印刷、蓝图、霓虹和贴纸。每种风格都会重新绘制所有图标，并带有自己的纸张、面板和按钮。"
+          },
+          {
+            "icon": "dock",
+            "title": "紧凑模式",
+            "body": "按 Ctrl+B 把侧边栏收起为图标。"
+          },
+          {
+            "icon": "search",
+            "title": "搜索设置",
+            "body": "按 Ctrl+F，输入文字即可找到任何设置。"
+          },
+          {
+            "icon": "eyeOff",
+            "title": "模糊预览图",
+            "body": "缩略图、头像、横幅和媒体库在鼠标指向前保持模糊，适合共享屏幕或在公共场合使用。"
+          }
+        ]
+      }
+    ]
+  },
+  "hosts": {
+    "title": "帖子里的链接也会一起下载",
+    "lead": "帖子常常把真正的文件放在别处。应用会跟着这些链接，把文件和帖子一起下载下来。",
+    "items": [
+      {
+        "name": "Mega",
+        "body": "文件和文件夹，在你的电脑上解密，并用 Mega 自己的 MAC 校验。写在链接后面的密钥也能找到。"
+      },
+      {
+        "name": "Google Drive",
+        "body": "文件和文件夹。"
+      },
+      {
+        "name": "Dropbox",
+        "body": "共享的文件和文件夹。"
+      },
+      {
+        "name": "Pixeldrain",
+        "body": "文件和列表。"
+      },
+      {
+        "name": "GoFile",
+        "body": "共享文件夹。"
+      },
+      {
+        "name": "MediaFire",
+        "body": "共享文件。"
+      },
+      {
+        "name": "直链",
+        "body": "帖子中任何普通的文件地址。"
+      }
+    ],
+    "passwords": "帖子中提到的密码会保存到 `links.txt`，解压 ZIP 时会逐一尝试。"
+  },
+  "demo": {
+    "title": "就在这里试试",
+    "lead": "这是真实的界面，在你的浏览器中运行，使用应用的演示数据：虚构的创作者和手绘的缩略图。随便点点看。不会下载任何东西，也没有任何数据离开本页面。",
+    "start": "开始演示",
+    "open": "全屏打开",
+    "frameTitle": "Pawchive Downloader 在线演示",
+    "phone": "在手机上，演示会显示 Android 布局。",
+    "pages": "值得一看：创作者页面、下载、媒体库、设置 > 外观。",
+    "loading": "正在加载演示…"
+  },
+  "looks": {
+    "title": "六种手绘风格",
+    "lead": "每种风格都会用自己的笔触重新绘制所有图标，并带有自己的配色、纸张、面板和按钮，空白页面上还有一只招手的猫。本网站现在用的是贴纸风格，也可以换上其他风格看看。",
+    "tryIt": "换上",
+    "wearing": "使用中",
+    "reset": "换回贴纸",
+    "items": [
+      {
+        "id": "ink",
+        "name": "夜墨",
+        "body": "深色纸面上歪歪扭扭的墨线。"
+      },
+      {
+        "id": "sketchbook",
+        "name": "速写本",
+        "body": "纸上的铅笔线条和排线。"
+      },
+      {
+        "id": "riso",
+        "name": "孔版印刷",
+        "body": "两种错位叠印的油墨。"
+      },
+      {
+        "id": "blueprint",
+        "name": "蓝图",
+        "body": "蓝底上的白色制图线。"
+      },
+      {
+        "id": "neon",
+        "name": "霓虹",
+        "body": "暗墙上发光的灯管。"
+      },
+      {
+        "id": "sticker",
+        "name": "贴纸",
+        "body": "模切贴纸。"
+      }
+    ],
+    "standard": "如果这些都不想要，选择“标准”即可保留你的主题和强调色。",
+    "tryStandard": "换上标准",
+    "standardName": "标准"
+  },
+  "android": {
+    "title": "Android 上也是同一个应用",
+    "lead": "Android 8.0 及以上版本，手机和平板均可。手机底部有导航栏（浏览、下载、媒体库、关注列表，其余在“更多”里）；平板保留侧边栏。",
+    "points": [
+      {
+        "title": "下载在后台继续",
+        "body": "进度显示在通知中。在最近任务中划掉应用会结束它；再次打开时下载会继续。"
+      },
+      {
+        "title": "把链接分享到应用",
+        "body": "可以从浏览器或任何其他应用分享，链接夹在一段长文字里也行。也可以直接用它打开 Pawchive、Kemono 和 Coomer 链接。"
+      },
+      {
+        "title": "文件放在图库能看到的地方",
+        "body": "下载保存到设备上的 `Download/Pawchive`，图库和文件管理应用都能找到。文件夹可以在设置中更改。"
+      }
+    ],
+    "setupTitle": "首次启动时会请求",
+    "setup": [
+      {
+        "title": "所有文件访问权限",
+        "tag": "必需",
+        "body": "这样下载才能保存到共享的 Download 文件夹。"
+      },
+      {
+        "title": "通知",
+        "tag": "推荐",
+        "body": "下载进度和已完成的下载。"
+      },
+      {
+        "title": "打开网站链接",
+        "tag": "可选",
+        "body": "从 Android 12 起，在应用的系统设置中“默认打开”里设置。"
+      }
+    ],
+    "notOn": "Android 版没有：托盘、登录时启动、浏览器扩展、检测复制的链接、完成后睡眠或关机、每个下载一个文件夹、全屏和键盘快捷键。",
+    "shots": ["起始页", "创作者的帖子", "下载", "媒体库"]
+  },
+  "extension": {
+    "title": "还有浏览器扩展",
+    "lead": "浏览器版 Pawchive Downloader 会在 Pawchive、Kemono 和 Coomer 的每个帖子和创作者页面上添加下载面板，支持 Chrome、Edge 和 Firefox。它可以单独使用；和应用配对后，较大的任务会交给应用处理。",
+    "steps": [
+      "在应用中打开**设置 > 浏览器扩展**，开启它，然后点击**配对浏览器**。",
+      "在扩展的**设置 > 桌面应用**中输入六位代码，并打开**把下载发送到应用**。",
+      "之后，面板中的下载和关注的创作者都会交给应用。浏览器关闭后应用仍会继续，还会下载 Mega、Google Drive 和 Dropbox 链接。"
+    ],
+    "local": "连接从不离开你的电脑：应用只在 `127.0.0.1` 上监听，而且只接受已配对的扩展。",
+    "get": "获取扩展",
+    "repo": "扩展源代码"
+  },
+  "kemono": {
+    "title": "从 KemonoDownloader 迁移过来",
+    "lead": "Pawchive Downloader 是 KemonoDownloader 的后继者。2026 年 11 月 20 日发布的 KemonoDownloader 5.16.0 是它的最终版本。它仍然可以下载，也仍然开源，但新功能和网站适配都会放在这里。",
+    "whyTitle": "为什么要做一个新应用",
+    "why": "KemonoDownloader 是用 Python 和 PyQt6 写的，功能是一个标签页一个标签页加上去的。要打包 Python 和 Qt，它在 Windows 上有 54 到 82 MB，而且重启后还能继续的下载、统一的队列、外部网盘和关注列表这些功能，都很难塞进它原来的设计。所以这个应用是从零开始写的：Rust 下载引擎加 Svelte 界面，运行在 Tauri 中，大约只有 6 MB。",
+    "carriesTitle": "保留下来的",
+    "carries": [
+      "同样的三个网站，旧的 kemono.su 和 coomer.su 链接仍然可以打开。",
+      "同样友好的限制：每个网站最多同时下载五个、每秒最多一个新请求，如实的 User-Agent，网站返回 429 时所有请求一起等待。",
+      "历史记录和收藏，媒体服务器宕机时下载缩略图，Tor 和自定义代理，以及午夜、石墨、梅紫、森林和余烬主题（现在还多了浅色）。"
+    ],
+    "switchTitle": "切换过来",
+    "switch": [
+      "它可以和 KemonoDownloader 并存安装。两者不共享设置、历史记录或收藏，所以不会移动或改动任何东西。",
+      "你可以在**设置 > 下载**中选择同一个下载文件夹，工具页面还能把已有的文件整理成新的文件夹结构。",
+      "Ko-fi 上的每月支持者可以获得 Pawchive Downloader 的构建，作为支持回馈的一部分。"
+    ]
+  },
+  "compare": {
+    "title": "和其他工具比较",
+    "lead": "于 {date} 对照各项目自己的页面核对。短横线表示该项目的文档没有提到这一点，实际可能仍然有。",
+    "full": "完整的比较及来源",
+    "thisApp": "本应用",
+    "yes": "支持",
+    "partly": "部分支持",
+    "notMentioned": "未提及",
+    "sizesNote": "* KToolBox 和 kumono 的下载大小最后一次核对于 2026 年 11 月 19 日。",
+    "kinds": {
+      "app": "桌面和 Android 应用",
+      "desktop": "桌面应用",
+      "cli": "命令行"
+    },
+    "off": "暂时关闭",
+    "rows": {
+      "kind": "类型",
+      "download": "Windows 下载大小",
+      "release": "最新版本",
+      "kemonoCoomer": "Kemono 和 Coomer",
+      "resume": "暂停或重启后继续下载",
+      "sha": "每个文件都做 SHA-256 校验",
+      "outside": "从 Mega、Drive 等外部网盘下载",
+      "creatorSearch": "按名字搜索创作者",
+      "watch": "关注创作者，获取新帖子",
+      "zip": "每个帖子一个 ZIP",
+      "polite": "友好的限制和 429 等待",
+      "retries": "稍后自动重试失败的文件",
+      "gallery": "已下载内容的离线图库",
+      "organize": "整理已有的文件",
+      "backup": "便携模式和完整备份",
+      "extension": "把下载交给应用的浏览器扩展",
+      "languages": "界面语言"
+    },
+    "fullPage": "查看所有功能的完整对比"
+  },
+  "privacy": {
+    "title": "注重隐私，也对网站友好",
+    "body": [
+      "没有账户、没有统计分析、没有跟踪。设置、历史记录、关注列表、收藏和日志都保存在你设备上的应用文件夹中。",
+      "应用只会连接你使用的网站、你选择下载的链接所在的网盘，以及在你开启检查更新时连接 GitHub。Mega 密钥只在你的设备上使用，从不发送到任何地方。"
+    ],
+    "politeTitle": "从设计上就友好",
+    "polite": "每个网站都要求客户端最多同时下载五个、每秒最多一个新请求。应用对每个网站都遵守这两条，在 User-Agent 中说明自己的身份；当网站返回 429 时，发往该网站的所有请求都会按网站要求的时间等待。",
+    "policy": "隐私政策"
+  },
+  "get": {
+    "title": "获取",
+    "kofiTitle": "官方构建",
+    "kofiBody": "现成、经过测试的安装包，购买也能支持这个项目继续下去。",
+    "kofiButton": "在 Ko-fi 获取",
+    "platforms": [
+      {
+        "os": "Windows",
+        "files": "安装程序、MSI 和便携版"
+      },
+      {
+        "os": "macOS",
+        "files": "通用 DMG，Apple Silicon 和 Intel"
+      },
+      {
+        "os": "Linux",
+        "files": "AppImage、deb 和 rpm"
+      },
+      {
+        "os": "Android",
+        "files": "适用于 64 位和 32 位 ARM 的 APK"
+      }
+    ],
+    "buildTitle": "自行构建",
+    "buildBody": "免费。需要 Node.js 20 或更高版本、pnpm 10、Rust，以及你的系统所需的 Tauri 前置依赖。",
+    "buildAfter": "安装包会生成在 `src-tauri/target/release/bundle/`。从源码构建的版本会在“关于”页面显示**从源码构建**。",
+    "buildGuide": "完整的构建说明，包括 Android",
+    "firstRunTitle": "首次启动",
+    "firstRun": [
+      {
+        "os": "Windows",
+        "body": "安装包目前还没有代码签名，所以第一次运行时 SmartScreen 会询问：选择**更多信息 > 仍要运行**。应用使用 Windows 10 和 11 自带的 WebView2 运行时。"
+      },
+      {
+        "os": "macOS",
+        "body": "第一次打开时 Gatekeeper 会询问：右键点击应用，选择**打开**。"
+      },
+      {
+        "os": "Linux",
+        "body": "需要 WebKitGTK 4.1，安装包会自动把它装上。"
+      },
+      {
+        "os": "Android",
+        "body": "在设备上打开 APK，并允许用来打开它的应用安装其他应用。较新的官方 APK 会覆盖安装旧版本，所有数据都会保留。"
+      }
+    ]
+  },
+  "faq": {
+    "title": "常见问题",
+    "items": [
+      {
+        "q": "免费吗？",
+        "a": "源代码免费，采用 MIT 许可证，任何人都可以自行构建。现成的安装包在 Ko-fi 上出售；买一个是获取应用最省事的方式，也能资助后续开发。"
+      },
+      {
+        "q": "需要在这些网站上注册账户吗？",
+        "a": "不需要。所有功能都无需登录，也从来不需要把密码或 Cookie 交给应用。"
+      },
+      {
+        "q": "会不会把网站拖垮？",
+        "a": "不会。它遵守每个网站的限制（同时下载五个，每秒一个新请求），说明自己的身份，网站要求等待时就会等待。"
+      },
+      {
+        "q": "网络断了怎么办？",
+        "a": "无论是暂停、断网还是重启应用，文件都会从中断的地方继续下载，完成后用 SHA-256 校验。"
+      },
+      {
+        "q": "能解压 RAR 或 7z 吗？",
+        "a": "不能，只支持 ZIP。RAR 和 7z、图片格式转换、音频标签都是有意不做的：它们会改动你的文件或需要很大的额外组件，专门的工具做得更好。"
+      },
+      {
+        "q": "需要账户或验证码的网盘呢？",
+        "a": "不会下载。不过它们的链接仍会列出，并保存到 `links.txt`。"
+      },
+      {
+        "q": "会自动更新吗？",
+        "a": "不会。它可以检查是否有新版本，并引导你去 Ko-fi 或源代码，但从不自行安装任何东西。"
+      },
+      {
+        "q": "设置保存在哪里？",
+        "a": "保存在你设备上应用自己的文件夹中，在一个 SQLite 资料库里。如果程序旁边有 `data` 文件夹，所有内容就改为保存在那里。"
+      }
+    ]
+  },
+  "footer": {
+    "disclaimer": "本项目与 Pawchive、Kemono 或 Coomer 没有任何关联。创作者依靠支持者生活：只下载你有权获取的内容，仅供个人使用，并在创作者自己的页面上支持你喜欢的创作者。如何使用本应用、遵守你所在地的法律，责任在你自己。",
+    "made": "由 VoxDroid 制作。采用 MIT 许可证。",
+    "credits": "使用 Tauri、Rust 和 Svelte 构建。JetBrains Mono 和 Nerd Fonts 采用 SIL Open Font License。图标用 Blender 渲染。视频的配乐是专门为它创作的。",
+    "links": {
+      "kofi": "Ko-fi",
+      "github": "GitHub",
+      "changelog": "更新日志",
+      "privacy": "隐私",
+      "issues": "报告问题",
+      "license": "许可证"
+    },
+    "languages": "本网站的语言版本",
+    "voice": "视频的旁白用 Kokoro 生成，这是一个采用 Apache 2.0 许可证的开放语音模型，在我们自己的电脑上运行。",
+    "pages": "本站页面",
+    "top": "回到顶部"
+  },
+  "guide": {
+    "title": "指南",
+    "lead": "简要说明一切是怎么运作的。这和应用中“帮助”里的指南相同，另外加上文件名和键盘快捷键。",
+    "search": "搜索指南",
+    "empty": "指南中没有匹配的内容。",
+    "onThisPage": "本页内容",
+    "back": "返回首页",
+    "namingTitle": "文件名和文件夹",
+    "namingLead": "文件保存到你的下载文件夹，按模板排列。模板可以在“设置 > 文件名”中修改，并有实时预览。",
+    "namingDefaults": "默认值",
+    "namingKinds": {
+      "folder": "文件夹",
+      "file": "文件",
+      "zip": "ZIP 压缩包"
+    },
+    "tokensTitle": "变量",
+    "tokensNote": "日期可以指定格式（`{published:YYYY/MM}`），`{index}` 可以指定宽度（`{index:3}` 得到 `007`），`{hash}` 可以指定长度（`{hash:8}`）。每个值都会经过整理，保证名称在 Windows、macOS 和 Linux 上都有效，无法隐藏真实的扩展名，也永远不会指向下载文件夹之外。",
+    "shortcutsTitle": "键盘快捷键",
+    "shortcutsNote": "在 macOS 上用 Cmd 代替 Ctrl。",
+    "android": "在 Android 上",
+    "siteToken": "网站（pawchive、kemono 或 coomer）",
+    "tokenCol": "变量",
+    "meaningCol": "填入的内容",
+    "keysCol": "按键",
+    "actionCol": "作用"
+  },
+  "notFound": {
+    "title": "这里什么都没有。",
+    "body": "这个页面不存在，或者已经移走了。",
+    "home": "前往首页"
+  },
+  "search": {
+    "title": "搜索本站",
+    "placeholder": "搜索功能、指南、构建…",
+    "empty": "没有找到匹配的内容，换个短一点的词试试。",
+    "hint": "↑ ↓ 移动，Enter 打开，Esc 关闭",
+    "close": "关闭",
+    "loading": "加载中…",
+    "pages": {
+      "home": "首页",
+      "guide": "指南",
+      "compare": "比较",
+      "develop": "开发"
+    }
+  },
+  "release": {
+    "latest": "最新版本",
+    "on": "{version}，发布于 {date}",
+    "notes": "更新内容"
+  },
+  "comparePage": {
+    "title": "和其他工具的比较",
+    "lead": "我们能找到的每一个 Pawchive 下载器，都和本应用放在一起比较。每个项目都是看它自己的页面和发布版本整理的，最近一次核对于 {date}。短横线表示该项目的文档没有提到这一点，不代表它做不到。",
+    "jump": "跳到",
+    "legendTitle": "怎么看这些表格",
+    "legend": {
+      "yes": "支持",
+      "partly": "部分支持，或有限制",
+      "none": "文档中没有提到",
+      "stand": "本应用的突出之处"
+    },
+    "toolsTitle": "这些工具",
+    "visit": "项目页面",
+    "leftOutTitle": "有意不做的功能",
+    "leftOutLead": "Pawchive Downloader 不做的事情，以及原因。",
+    "sourcesTitle": "来源",
+    "sourcesLead": "每一行都对照这些页面核对过。大小指各项目最新版本的 Windows 下载。星标数没有列出，因为它每天都在变。",
+    "readme": "README 和文档",
+    "releases": "发布版本",
+    "docs": "文档网站",
+    "thisRepo": "本应用的源代码和更新日志",
+    "inEnglish": "仓库里的同一份比较（英文）",
+    "wrong": "发现有过时的内容？{link}，我们会改过来。",
+    "wrongLink": "提一个 issue",
+    "t": {
+      "9": "9",
+      "14": "14",
+      "A look at the other tools people use to download from Pawchive (and from Kemono, the site Pawchive is based on), made in November 2026 from each project's own documentation and releases, and checked again on 11 December 2026. It shows where Pawchive Downloader stands and what it deliberately leaves out.": "这里看看大家用来从 Pawchive（以及 Pawchive 所基于的 Kemono）下载的其他工具。内容于 2026 年 11 月根据各项目自己的文档和发布版本整理，并在 2026 年 12 月 11 日再次核对。从中可以看出 Pawchive Downloader 处在什么位置，以及它有意不做哪些事。",
+      "The tools:": "这些工具：",
+      "Legend: **Yes**, **Partly**, a short note, or **-** when the project's documentation does not mention it (it may still exist).": "图例：**支持**、**部分支持**、一句简短说明，或者在项目文档没有提到时写 **-**（实际可能仍然有）。",
+      "desktop app for Windows, macOS and Linux, and an Android app built from the same code.": "适用于 Windows、macOS 和 Linux 的桌面应用，外加用同一份代码构建的 Android 应用。",
+      "by whyamihere773: Python desktop app for Pawchive, Cum.st, Telegram and other hosts. Its README says Kemono and Coomer support is \"turned off for now\".": "作者 whyamihere773：支持 Pawchive、Cum.st、Telegram 和其他网站的 Python 桌面应用。它的 README 说 Kemono 和 Coomer 的支持“暂时关闭”。",
+      "command line tool with a web interface, a Python API and an MCP service.": "带网页界面、Python API 和 MCP 服务的命令行工具。",
+      "by Yuvi9587: Python desktop app for Kemono, Coomer, Pawchive and more, which now also downloads from Mega, Google Drive, Dropbox and GoFile. (Yuvi9587 started a separate, newer app called Pawchive-Downloader in November 2026; it is not in the tables.)": "作者 Yuvi9587：支持 Kemono、Coomer、Pawchive 等网站的 Python 桌面应用，现在也能从 Mega、Google Drive、Dropbox 和 GoFile 下载。（Yuvi9587 在 2026 年 11 月另外开了一个更新的应用，叫 Pawchive-Downloader，它不在表格里。）",
+      "general command line downloader with a Pawchive extractor. Its development moved from GitHub to Codeberg.": "通用的命令行下载器，带有 Pawchive 提取器。它的开发已经从 GitHub 迁到了 Codeberg。",
+      "Rust command line tool.": "用 Rust 写的命令行工具。",
+      "a userscript that zips one post in the browser.": "在浏览器里把单个帖子打包成 zip 的用户脚本。",
+      "this app's little sibling, an extension that works on the page you view and hands downloads to this app.": "本应用的小兄弟，一个在你正在看的页面上工作、把下载交给本应用的扩展。",
+      "At a glance": "一览",
+      "Sizes are the Windows download of each project's latest release, checked on 2026-12-11 where the release page could be read (KToolBox's and kumono's sizes are from 2026-11-19). Star counts are left out: they change every day and could not all be checked on the same day.": "大小指各项目最新版本的 Windows 下载，在能打开发布页面的情况下于 2026-12-11 核对（KToolBox 和 kumono 的大小来自 2026-11-19）。星标数没有列出：它每天都在变，也没法在同一天全部核对。",
+      "Kind": "类型",
+      "Desktop and Android app": "桌面和 Android 应用",
+      "Desktop app": "桌面应用",
+      "CLI and web UI": "命令行和网页界面",
+      "CLI": "命令行",
+      "Windows download": "Windows 下载大小",
+      "5.9 MB zip (19 MB exe)": "5.9 MB zip（19 MB exe）",
+      "388 MB zip": "388 MB zip",
+      "43 MB zip": "43 MB zip",
+      "15 MB exe + 120 MB `_internal.rar`": "15 MB exe + 120 MB `_internal.rar`",
+      "22 MB exe, or pip": "22 MB exe，或 pip",
+      "8 MB exe": "8 MB exe",
+      "Installers": "安装包",
+      "Setup, MSI, portable, DMG, AppImage, deb, rpm, APK": "安装程序、MSI、便携版、DMG、AppImage、deb、rpm、APK",
+      "Zip, tar.gz, Flatpak, Arch package": "Zip、tar.gz、Flatpak、Arch 软件包",
+      "Zip per system, pip": "每个系统一个 Zip，pip",
+      "Exe and `_internal.rar`": "Exe 和 `_internal.rar`",
+      "pip, exe, Linux": "pip、exe、Linux",
+      "Binary, AUR, cargo": "二进制文件、AUR、cargo",
+      "Systems": "系统",
+      "Windows, macOS (universal), Linux, Android": "Windows、macOS（通用）、Linux、Android",
+      "Windows, Linux": "Windows、Linux",
+      "Windows, macOS, Linux": "Windows、macOS、Linux",
+      "Windows": "Windows",
+      "Any with Python": "任何装有 Python 的系统",
+      "Built with": "技术栈",
+      "Rust and Svelte (Tauri)": "Rust 和 Svelte（Tauri）",
+      "Python, PySide6 and QML": "Python、PySide6 和 QML",
+      "Python and TypeScript": "Python 和 TypeScript",
+      "Python (Qt)": "Python（Qt）",
+      "Python": "Python",
+      "Rust": "Rust",
+      "Sites": "网站",
+      "Pawchive, Kemono, Coomer": "Pawchive、Kemono、Coomer",
+      "Pawchive, Cum.st, Telegram, others": "Pawchive、Cum.st、Telegram 等",
+      "Pawchive": "Pawchive",
+      "Kemono, Coomer, Pawchive, Bunkr, others": "Kemono、Coomer、Pawchive、Bunkr 等",
+      "Hundreds": "数百个",
+      "Kemono, Coomer": "Kemono、Coomer",
+      "Latest release": "最新版本",
+      "2.3.0, 2026-12-06": "2.3.0，2026-12-06",
+      "1.5.3, 2026-12-11": "1.5.3，2026-12-11",
+      "1.1.0, 2026-11-30": "1.1.0，2026-11-30",
+      "10.01, 2026-10-12": "10.01，2026-10-12",
+      "1.32.22, 2026-12-04": "1.32.22，2026-12-04",
+      "0.77.1, 2026-09-12": "0.77.1，2026-09-12",
+      "License": "许可证",
+      "MIT (builds on Ko-fi)": "MIT（构建版在 Ko-fi 上）",
+      "own license file": "自有许可证文件",
+      "BSD-3-Clause": "BSD-3-Clause",
+      "MIT": "MIT",
+      "GPL-2.0": "GPL-2.0",
+      "MIT-0": "MIT-0",
+      "Automated tests": "自动化测试",
+      "About 300 (Rust, unit, UI) on 3 systems": "约 300 个（Rust、单元、界面），在 3 个系统上运行",
+      "Getting posts": "获取帖子",
+      "Single posts, creators, site search": "单个帖子、创作者、站内搜索",
+      "Paste, drop or import many links": "粘贴、拖入或导入大量链接",
+      "Search creators by name": "按名字搜索创作者",
+      "Browse a post's files with thumbnails before downloading": "下载前带缩略图浏览帖子里的文件",
+      "Partly (web UI)": "部分支持（网页界面）",
+      "Image viewer while picking files": "挑选文件时的图片查看器",
+      "Linked accounts of a creator": "创作者的关联账号",
+      "Shown": "会显示",
+      "Preview-only files (signed relay links)": "仅预览的文件（签名中转链接）",
+      "Comments": "评论",
+      "Announcements": "公告",
+      "Outside links (Mega, Drive...) and passwords": "外部链接（Mega、Drive 等）和密码",
+      "Saved, listed, downloaded": "保存、列出、下载",
+      "Downloads them": "会下载",
+      "Metadata": "元数据",
+      "Downloads from outside hosts": "从外部网盘下载",
+      "Yes: Mega (decrypted), Drive, Dropbox, Pixeldrain, GoFile, MediaFire": "支持：Mega（解密）、Drive、Dropbox、Pixeldrain、GoFile、MediaFire",
+      "Some": "部分",
+      "Choosing what to download": "选择下载什么",
+      "File types by category": "按类别选择文件类型",
+      "Exact extensions to keep or skip": "指定要保留或跳过的扩展名",
+      "Keywords a post must have": "帖子必须包含的关键词",
+      "Yes (title)": "支持（标题）",
+      "Yes (expressions)": "支持（表达式）",
+      "Words that skip a post or a file": "用来跳过帖子或文件的词",
+      "Regular expressions in filters": "过滤器中的正则表达式",
+      "Date range": "日期范围",
+      "Newest N posts": "最新的 N 个帖子",
+      "Offset and length": "偏移和数量",
+      "Ranges": "范围",
+      "Skip files already downloaded (by content hash)": "跳过已下载的文件（按内容哈希）",
+      "Archive file": "存档文件",
+      "Remove words from names": "从文件名中删掉某些词",
+      "Name templates": "文件名模板",
+      "Yes, with live preview": "支持，带实时预览",
+      "Downloading": "下载",
+      "Resume after pause, network loss or restart": "暂停、断网或重启后继续下载",
+      "SHA-256 check of every file": "每个文件都做 SHA-256 校验",
+      "One ZIP per post (ZIP64, split parts)": "每个帖子一个 ZIP（ZIP64，可分卷）",
+      "Post-processor": "后处理器",
+      "Polite limits and 429 cooldowns": "友好的限制和 429 冷却",
+      "Proxy and Tor": "代理和 Tor",
+      "Partly (proxy)": "部分支持（代理）",
+      "Speed limit": "限速",
+      "Waits for the network instead of failing": "等网络恢复，而不是直接失败",
+      "Waits instead of failing when the disk is full": "磁盘满了会等待，而不是直接失败",
+      "Download window (for example at night)": "下载时段（比如夜里）",
+      "Cron plans": "Cron 计划",
+      "Keeps the computer awake": "保持电脑唤醒",
+      "Quit, sleep or shut down when done": "完成后退出、睡眠或关机",
+      "Queue with pause, reorder and retry per file": "可按文件暂停、排序和重试的队列",
+      "Retry all failed, export failed list": "重试全部失败项，导出失败列表",
+      "Rerun": "重新运行",
+      "Notices dead media servers, falls back to thumbnails": "发现失效的媒体服务器，改用缩略图",
+      "Unpacks ZIP archives with the post's passwords": "用帖子里的密码解压 ZIP 压缩包",
+      "Yes (zip, rar, 7z)": "支持（zip、rar、7z）",
+      "Retries failed files later by itself": "稍后自动重试失败的文件",
+      "Keeping up and looking back": "跟进新内容，回顾旧内容",
+      "Watchlist with new-post badges and notifications": "带新帖子标记和通知的关注列表",
+      "Sync plans": "同步计划",
+      "Download new posts automatically": "自动下载新帖子",
+      "Per-creator folder, mode and filters": "每个创作者单独的文件夹、模式和过滤器",
+      "Per plan": "按计划",
+      "Favorites with notes": "带备注的收藏",
+      "Account favorites": "账号收藏",
+      "History with download again and CSV": "可重新下载、可导出 CSV 的历史记录",
+      "Statistics": "统计",
+      "Overview": "概览",
+      "Offline gallery of everything downloaded": "已下载内容的离线图库",
+      "Find deleted or moved files and get them back": "找出被删除或移动的文件并恢复",
+      "Yes, by themselves": "支持，自动完成",
+      "Sort files you already have, also from other downloaders": "整理已有的文件，包括其他下载器下的",
+      "Crash-safe queue": "崩溃也不会丢的队列",
+      "Read markers on posts": "帖子的已读标记",
+      "Portable mode, full backup and restore": "便携模式、完整备份和恢复",
+      "Partly (portable)": "部分支持（便携）",
+      "Browser extension hands downloads to the app": "把下载交给应用的浏览器扩展",
+      "The app itself": "应用本身",
+      "Native app for Windows, macOS and Linux": "Windows、macOS 和 Linux 原生应用",
+      "Rust CLI": "Rust 命令行",
+      "Tray, start at sign-in, taskbar progress": "托盘、登录时启动、任务栏进度",
+      "Languages": "语言",
+      "Docs in 7": "文档有 7 种语言",
+      "English": "英语",
+      "Themes": "主题",
+      "6, accents and 6 hand-drawn looks": "6 种，外加强调色和 6 种手绘风格",
+      "n/a": "不适用",
+      "Searchable help inside the app": "应用内可搜索的帮助",
+      "Docs site": "文档网站",
+      "**RAR and 7z archives, converting images, tagging audio, AI character recognition.** These change your files or need large extra components; dedicated tools do them better. ZIP archives are unpacked.": "**RAR 和 7z 压缩包、图片转换、音频标签、AI 角色识别。** 这些会改动你的文件，或者需要很大的额外组件，专门的工具做得更好。ZIP 压缩包会解压。",
+      "**Hosts that need an account or a captcha** (Bunkr and similar). Their links are still listed and saved to `links.txt`.": "**需要账号或验证码的网盘**（Bunkr 之类）。它们的链接仍然会列出来，并保存到 `links.txt`。",
+      "**Signing in.** Everything the app does works without an account, and no password or cookie ever has to be handed to it.": "**登录。** 应用的所有功能都不需要账号，也从来不用把密码或 cookie 交给它。",
+      "**Discord servers on Kemono.** They are a chat archive rather than posts; they may come later.": "**Kemono 上的 Discord 服务器。** 它们是聊天存档而不是帖子，以后可能会支持。"
+    }
+  },
+  "develop": {
+    "title": "构建和开发",
+    "lead": "从源码运行 Pawchive Downloader、修改它、测试它、构建自己的安装包，需要的都在这里。源代码是免费的，自己构建也不花钱。",
+    "onThisPage": "本页内容",
+    "copy": "复制",
+    "copied": "已复制",
+    "docs": "仓库里还有更多",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "整体结构",
+        "body": [
+          "Pawchive Downloader 是一个 Tauri 2 应用。所有涉及网络和磁盘的事情都由 Rust 核心来做，Svelte 5 界面则运行在系统自带的 webview 里：Windows 上是 WebView2，macOS 上是 WKWebView，Linux 上是 WebKitGTK，手机上是 Android System WebView。",
+          "两边通过带类型的命令和事件通信。在界面这边，`src/lib/api.ts` 是唯一调用 Rust 的文件。在普通浏览器里，它会改为加载一个带示例数据的演示后端（`src/lib/mock.ts`）。本站的在线演示就跑在它上面，界面测试也是。"
+        ],
+        "links": [
+          ["docs/ARCHITECTURE.md", "架构"],
+          ["docs/BRIDGE.md", "浏览器扩展桥接"]
+        ]
+      },
+      {
+        "id": "needs",
+        "title": "需要准备什么",
+        "body": [
+          "Node.js 20 或更高版本（CI 用的是 22）、pnpm 10 和 Rust stable，再加上你的系统所需的 Tauri 前置依赖。选择你的系统："
+        ],
+        "tabs": [
+          {
+            "os": "windows",
+            "label": "Windows",
+            "body": [
+              "Microsoft C++ Build Tools，并勾选 **使用 C++ 的桌面开发**（Desktop development with C++）工作负载。Windows 10（1803 及以后版本）和 Windows 11 已经自带 WebView2。",
+              "安装 Rust 时选择 MSVC 工具链。如果已经装了 Rust，切换过去就行："
+            ],
+            "code": [["rustup default stable-msvc", ""]],
+            "after": [
+              "如果 MSI 构建报错 `failed to run light.exe`，请打开 Windows 的可选功能 **VBSCRIPT**。"
+            ]
+          },
+          {
+            "os": "mac",
+            "label": "macOS",
+            "body": [
+              "Xcode；如果只构建桌面应用，装它的 Command Line Tools 就够了。然后安装 Rust："
+            ],
+            "code": [
+              ["xcode-select --install", ""],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": []
+          },
+          {
+            "os": "linux",
+            "label": "Linux",
+            "body": ["WebKitGTK 4.1 和几个库。在 Debian 和 Ubuntu 上："],
+            "code": [
+              ["sudo apt update", ""],
+              [
+                "sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev",
+                ""
+              ],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": ["Fedora、Arch 等其他系统也有同样的软件包，只是名字不一样。"]
+          }
+        ],
+        "after": [
+          "pnpm 有自己的安装指南。仓库在 `package.json` 里固定了确切的版本，所以任何 pnpm 10 都会自动用上它。"
+        ],
+        "links": [
+          ["https://v2.tauri.app/start/prerequisites/", "Tauri 前置依赖"],
+          ["https://pnpm.io/installation", "安装 pnpm"],
+          ["https://rustup.rs", "rustup"]
+        ]
+      },
+      {
+        "id": "clone",
+        "title": "获取代码",
+        "code": [
+          ["git clone https://github.com/VoxDroid/PawchiveDownloader.git", ""],
+          ["cd PawchiveDownloader", ""],
+          ["pnpm install", ""]
+        ]
+      },
+      {
+        "id": "run",
+        "title": "运行",
+        "code": [
+          ["pnpm app:dev", "完整应用，支持热重载"],
+          ["pnpm dev", "只运行界面，在浏览器里使用演示数据"]
+        ],
+        "body": [
+          "第一次运行 `pnpm app:dev` 会编译整个 Rust 部分，要等几分钟。之后只会重新构建改动过的部分。",
+          "`pnpm dev` 几秒就能启动，改界面上能看到的任何东西，用它最快。在它的地址后面加上这些参数，可以用特定方式打开：`?lang=ja` 切换语言，`?look=riso` 切换风格，`?platform=android` 使用手机布局，`?setup=1` 打开首次启动界面。"
+        ]
+      },
+      {
+        "id": "tests",
+        "title": "测试和检查",
+        "body": [
+          "自动化测试大约有 300 个。Rust 单元测试和代码放在一起。引擎测试让真正的下载引擎对着一个模拟的 Pawchive 运行：整个创作者、断点续传、速率限制、校验失败、仅预览的链接、ZIP 输出、暂停、继续和取消，还有关注列表。Vitest 覆盖界面的逻辑和组件，Playwright 则在演示后端上把界面点一遍。"
+        ],
+        "code": [
+          ["pnpm check", "lint、格式、类型、翻译、Vitest"],
+          ["pnpm test:rust", "Rust 单元测试和引擎测试"],
+          [
+            "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+            "Rust lint，警告也算错误"
+          ],
+          ["cargo fmt --manifest-path src-tauri/Cargo.toml --check", "Rust 格式"],
+          ["pnpm test:e2e", "Playwright；PW_CHANNEL=msedge 会使用 Edge"],
+          ["pnpm test:coverage", "Vitest，并生成覆盖率报告"]
+        ],
+        "table": {
+          "head": ["测试内容", "工具", "位置"],
+          "rows": [
+            ["Rust 单元", "`cargo test`", "代码旁边的 `#[cfg(test)]` 模块"],
+            ["引擎，端到端", "`cargo test` 和 wiremock", "`src-tauri/tests/engine.rs`"],
+            ["界面逻辑和组件", "Vitest 和 Testing Library", "`tests/unit/`"],
+            ["界面流程", "在演示后端上运行的 Playwright", "`tests/e2e/`"]
+          ]
+        },
+        "after": [
+          "每次推送和拉取请求，CI 都会在 Windows、macOS 和 Linux 上跑全部测试，并构建 Android APK。",
+          "另外还有几项针对真实网站的检查。它们默认会跳过，这样 CI 永远不会访问 Pawchive。偶尔在 `src-tauri` 里跑一次就行："
+        ],
+        "code2": [["cargo test --test live -- --ignored --test-threads=1", ""]]
+      },
+      {
+        "id": "build",
+        "title": "构建安装包",
+        "code": [["pnpm tauri build", ""]],
+        "body": [
+          "安装包会生成在 `src-tauri/target/release/bundle/`，程序本身在 `src-tauri/target/release/`。每个系统构建自己的安装包："
+        ],
+        "list": [
+          "**Windows：** NSIS 安装程序（`.exe`）和 MSI。",
+          "**macOS：** `.app` 和 `.dmg`。",
+          "**Linux：** `.deb`、`.rpm` 和 AppImage。"
+        ],
+        "after": [
+          "如果想要一个在 Apple Silicon 和 Intel 上都能运行的 Mac 应用，添加两个 Rust 目标，然后构建 universal 目标："
+        ],
+        "code2": [
+          ["rustup target add aarch64-apple-darwin x86_64-apple-darwin", ""],
+          ["pnpm tauri build --target universal-apple-darwin", ""]
+        ],
+        "after2": [
+          "从源码构建的版本在“关于”页面显示 **从源码构建**，Ko-fi 上的现成版本显示 **官方构建**。两者来自同一份代码。"
+        ]
+      },
+      {
+        "id": "android",
+        "title": "构建 Android 版",
+        "body": [
+          "你还需要 Android Studio（或它的命令行工具），装好 API 级别 37 的 SDK 平台、NDK，以及 Java 17 或更高版本（CI 用的是 21）。Android Studio 自带的 Java 就可以。设置好 `ANDROID_HOME`、`NDK_HOME` 和 `JAVA_HOME`，添加 Rust 目标，然后构建："
+        ],
+        "code": [
+          [
+            "rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android",
+            ""
+          ],
+          ["pnpm tauri android build --apk", "所有处理器类型"],
+          [
+            "pnpm tauri android build --apk --target aarch64",
+            "只构建 64 位 ARM，几乎所有手机都是这个"
+          ],
+          ["pnpm tauri android dev", "在手机或模拟器上运行，支持热重载"]
+        ],
+        "after": [
+          "APK 会生成在 `src-tauri/gen/android/app/build/outputs/apk/`。除非 `src-tauri/gen/android/keystore.properties` 指定了你的签名密钥，否则 release APK 不会签名。这个文件永远不会提交到仓库。",
+          "在 Windows 上，构建时会用符号链接把应用的库链接到 Android 项目里，而 Windows 只有在开启 **开发人员模式**（设置 > 系统 > 开发者选项）或使用管理员终端时才允许这么做。"
+        ]
+      },
+      {
+        "id": "layout",
+        "title": "文件都在哪",
+        "body": ["所有涉及网络和磁盘的代码都在 `src-tauri/src`。所有你能看到的东西都在 `src`。"],
+        "paths": [
+          [
+            "src-tauri/src/pawchive/",
+            "各个网站（Pawchive、Kemono、Coomer）、API 客户端、创作者列表、链接和仅预览的文件"
+          ],
+          [
+            "src-tauri/src/hosts/",
+            "Mega（含解密）、Google Drive、Dropbox、Pixeldrain、GoFile 和 MediaFire"
+          ],
+          ["src-tauri/src/net/", "HTTP 客户端、速率限制器和限速"],
+          ["src-tauri/src/naming/", "文件名模板和安全的文件名"],
+          ["src-tauri/src/jobs/", "任务、过滤器、规划、引擎、传输、ZIP 和解压"],
+          ["src-tauri/src/store/", "SQLite 数据库：队列、历史记录、哈希、关注列表、收藏、已读标记"],
+          ["src-tauri/src/organize.rs", "工具：整理你已有的文件，以及撤销整理"],
+          ["src-tauri/src/gallery.rs", "媒体库：文件夹扫描和缩略图"],
+          ["src-tauri/src/bridge.rs", "浏览器扩展用的本地服务器"],
+          ["src-tauri/src/power.rs", "保持电脑唤醒、剩余空间、睡眠和关机"],
+          ["src-tauri/src/watch.rs", "定时检查关注列表"],
+          ["src-tauri/src/app.rs", "窗口、托盘、通知、剪贴板、实时更新"],
+          ["src-tauri/src/android.rs", "Android：文件访问、下载服务、分享进来的链接"],
+          ["src-tauri/gen/android/", "Android 项目（Kotlin）"],
+          ["src-tauri/src/commands.rs", "界面能调用的所有命令"],
+          ["src-tauri/tests/", "针对模拟网站的引擎测试，以及真实网站检查"],
+          ["src/features/", "应用的每个页面一个文件夹"],
+          ["src/ui/", "组件、布局、主题、手绘风格、状态"],
+          ["src/lib/", "通往 Rust 的桥接、演示后端、翻译、辅助函数"],
+          ["tests/", "Vitest 和 Playwright 测试"],
+          ["scripts/", "字体子集化、图标轮廓、翻译、截图"],
+          ["site/", "本网站"]
+        ]
+      },
+      {
+        "id": "translate",
+        "title": "翻译",
+        "body": [
+          "应用支持九种语言，随时欢迎更好的措辞。应用加载的词典（`src/lib/i18n/locales/`）是生成出来的，所以修改要写在 `scripts/i18n-src/` 里的源文件中："
+        ],
+        "steps": [
+          "在 `scripts/i18n-src/<locale>.json` 里修改或添加文本。英文原文里的每个 `{placeholder}` 都要保留。",
+          "把它们合并到词典里。",
+          "检查每种语言是否都有全部文本、复数形式和占位符。",
+          "看看效果：运行 `pnpm dev`，然后打开 设置 > 语言。"
+        ],
+        "code": [
+          ["node scripts/merge-locale.mjs en ja ko zh_CN es pt_BR ru de fr", ""],
+          ["pnpm lint:locales", ""]
+        ],
+        "after": [
+          "一条文本可以有 Android 版本，用同一个键加上 `.android`，适合那些放在手机上就不对的文字。托盘菜单和通知是在 Rust 里翻译的，位于 `src-tauri/src/app.rs`。"
+        ],
+        "links": [["docs/TRANSLATING.md", "翻译的完整说明"]]
+      },
+      {
+        "id": "contribute",
+        "title": "参与贡献",
+        "list": [
+          "比小修复更大的改动，请先开一个 issue，把做法商量好。",
+          "Pawchive 的请求限制（同时最多五个下载、每秒最多一个新请求、遇到 429 和 503 时冷却等待）会保留。绕开这些限制的改动不会被合并。",
+          "TypeScript 使用严格模式，Svelte 只用 runes。格式由 Prettier 和 ESLint 决定，Rust 则交给 `cargo fmt` 和 Clippy。",
+          "界面文字要通过 `t('key')`，并且每种语言里都要有。如果你没法翻译新加的字符串，就在每个文件里放英文，并在拉取请求里说明。",
+          "任何地方都不要用表情符号。",
+          "每个拉取请求只做一处改动，并附带测试。引擎的改动需要在 `src-tauri/tests/engine.rs` 里加测试。在 `CHANGELOG.md` 的 Unreleased 下加一行，任何看得见的改动都附上截图（用 `pnpm screenshots` 生成）。",
+          "提交信息用祈使语气写清楚改了什么、为什么改，比如：“Add a speed limit”。"
+        ],
+        "links": [
+          ["CONTRIBUTING.md", "参与贡献"],
+          ["CODE_OF_CONDUCT.md", "行为准则"]
+        ]
+      },
+      {
+        "id": "security",
+        "title": "报告安全问题",
+        "body": [
+          "请私下报告，不要发在公开的 issue 里：在 GitHub 的 Security 标签页选择 **Report a vulnerability**，或者使用安全政策里的邮箱。请写上“关于”页面里的应用版本、你的系统、复现步骤，以及攻击者能做到什么。一周内会给你答复。"
+        ],
+        "links": [
+          ["https://github.com/VoxDroid/PawchiveDownloader/security/advisories/new", "报告漏洞"],
+          ["SECURITY.md", "安全政策"]
+        ]
+      },
+      {
+        "id": "releases",
+        "title": "新版本是怎么发布的",
+        "body": [
+          "维护者会更新 `package.json`、`src-tauri/Cargo.toml` 和 `src-tauri/tauri.conf.json` 里的版本号，更新更新日志，然后推送一个 `vX.Y.Z` 标签。接着，另一个私有仓库会根据这个标签构建 Windows、macOS 和 Linux 安装包以及签名的 Android APK，再发布到 Ko-fi 上。本站顶部显示的版本直接取自最新发布的版本。"
+        ],
+        "links": [
+          ["CHANGELOG.md", "更新日志"],
+          ["https://github.com/VoxDroid/PawchiveDownloader/releases", "发布版本"]
+        ]
+      },
+      {
+        "id": "site",
+        "title": "本网站",
+        "body": [
+          "本站是由一个脚本生成的纯 HTML，提供和应用一样的九种语言。在线演示就是真正的界面，用演示模式构建，所以永远不会连接真实的网站。"
+        ],
+        "code": [
+          ["node site/build.mjs", "构建全部内容，输出到 site/dist"],
+          ["node site/build.mjs --no-demo", "沿用上一次的演示构建"]
+        ],
+        "after": [
+          "文字放在 `site/content/` 里，每种语言一个文件，以 `en.json` 为源。比较页面读取自 `docs/COMPARISON.md`，所以两边永远不会对不上。"
+        ],
+        "links": [["site/README.md", "本网站的 README"]]
+      }
+    ]
+  }
+}

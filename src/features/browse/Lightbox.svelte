@@ -66,12 +66,45 @@
     onindex((index + delta + files.length) % files.length);
   }
 
+  const FOCUSABLE =
+    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   let box = $state<HTMLDivElement>();
+  const open = $derived(Boolean(file && (full || thumb || clip)));
+
+  $effect(() => {
+    if (!open || !box) return;
+    const prev = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    box.focus({ preventScroll: true });
+    return () => {
+      if (prev?.isConnected) prev.focus();
+    };
+  });
 
   function onkeydown(e: KeyboardEvent) {
     if (index === null || e.altKey || e.ctrlKey || e.metaKey) return;
     // Browse keeps pages loaded out of sight; a viewer there has no say.
     if (box && !box.checkVisibility()) return;
+    if (e.key === 'Tab' && box) {
+      const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+      e.stopPropagation();
+      return;
+    }
     if (e.key === 'Escape') onindex(null);
     else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);

@@ -61,13 +61,42 @@ pub fn blocked_client() -> reqwest::Client {
         .expect("a client without settings to fail on")
 }
 
+/// Redirects followed before a request fails.
+const MAX_REDIRECTS: usize = 8;
+
+/// Whether a redirect may be followed: a public server cannot send the app
+/// to this computer or the local network (a link in a post that bounces to
+/// the router, say). Going from a local address to another is left alone,
+/// as for a server on the user's own network.
+fn redirect_allowed(from: &url::Url, to: &url::Url) -> bool {
+    !crate::hosts::is_public_host(from) || crate::hosts::is_public_host(to)
+}
+
+fn redirect_policy() -> reqwest::redirect::Policy {
+    reqwest::redirect::Policy::custom(|attempt| {
+        // The first URL is the one asked for, not a redirect.
+        if attempt.previous().len() > MAX_REDIRECTS {
+            return attempt.error("too many redirects");
+        }
+        let allowed = attempt
+            .previous()
+            .last()
+            .is_none_or(|from| redirect_allowed(from, attempt.url()));
+        if allowed {
+            attempt.follow()
+        } else {
+            attempt.error("redirected from a public server to a local address")
+        }
+    })
+}
+
 fn base_builder() -> reqwest::ClientBuilder {
     reqwest::Client::builder()
         .user_agent(user_agent())
         .connect_timeout(Duration::from_secs(20))
         .read_timeout(Duration::from_secs(90))
         .pool_idle_timeout(Duration::from_secs(60))
-        .redirect(reqwest::redirect::Policy::limited(8))
+        .redirect(redirect_policy())
         .https_only(false)
 }
 
@@ -99,6 +128,71 @@ mod tests {
         let url = format!("http://{}/", listener.local_addr().unwrap());
         assert!(blocked_client().get(&url).send().await.is_err());
         assert!(listener.accept().is_err(), "the request reached the server");
+    }
+
+    #[test]
+    fn public_servers_cannot_redirect_to_local_ones() {
+        let url = |s: &str| url::Url::parse(s).unwrap();
+        let public = url("https://files.example.com/a.zip");
+        for local in [
+            "http://127.0.0.1/admin",
+            "http://localhost:8080/",
+            "http://192.168.1.1/reboot",
+            "http://169.254.169.254/latest/meta-data/",
+            "http://[::1]/",
+            "http://router/",
+        ] {
+            assert!(!redirect_allowed(&public, &url(local)), "{local}");
+        }
+        assert!(redirect_allowed(
+            &public,
+            &url("https://cdn.example.net/a.zip")
+        ));
+        // A server on the user's own network may still redirect within it.
+        assert!(redirect_allowed(
+            &url("http://127.0.0.1:9/a"),
+            &url("http://127.0.0.1:9/b")
+        ));
+        assert!(redirect_allowed(
+            &url("http://192.168.1.5/a"),
+            &url("https://example.com/b")
+        ));
+    }
+
+    #[tokio::test]
+    async fn follows_redirects_up_to_a_limit() {
+        use wiremock::matchers::path;
+        use wiremock::{Mock, MockServer, ResponseTemplate};
+        let server = MockServer::start().await;
+        for i in 0..12 {
+            Mock::given(path(format!("/r{i}")))
+                .respond_with(
+                    ResponseTemplate::new(302).insert_header("Location", format!("/r{}", i + 1)),
+                )
+                .mount(&server)
+                .await;
+        }
+        Mock::given(path("/r12"))
+            .respond_with(ResponseTemplate::new(200).set_body_string("end"))
+            .mount(&server)
+            .await;
+        let client = build_client(&ProxySettings {
+            mode: ProxyMode::None,
+            ..Default::default()
+        })
+        .unwrap();
+        let near = client
+            .get(format!("{}/r5", server.uri()))
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(
+            near.text().await.unwrap(),
+            "end",
+            "7 redirects are followed"
+        );
+        let far = client.get(format!("{}/r0", server.uri())).send().await;
+        assert!(far.unwrap_err().is_redirect(), "12 are too many");
     }
 
     #[test]

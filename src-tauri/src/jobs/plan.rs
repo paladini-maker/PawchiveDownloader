@@ -2,6 +2,7 @@
 
 use std::collections::{HashMap, HashSet};
 
+use crate::naming::sanitize::sanitize_path;
 use crate::naming::template::{
     build_archive_path, build_file_path, build_folder_path, NameContext,
 };
@@ -119,6 +120,8 @@ fn escape_html(text: &str) -> String {
     text.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
 }
 
 fn content_html_document(post: &Post) -> String {
@@ -364,7 +367,10 @@ pub fn plan_post(
                 &options.archive_template,
                 &folder_ctx,
             );
-            format!("{} - comments.txt", archive.trim_end_matches(".zip"))
+            sanitize_path(&format!(
+                "{} - comments.txt",
+                archive.trim_end_matches(".zip")
+            ))
         } else if shared_folder {
             in_folder(&format!("{safe_id}_comments.txt"))
         } else {
@@ -396,7 +402,7 @@ pub fn plan_post(
                 &options.archive_template,
                 &folder_ctx,
             );
-            format!("{} - links", archive.trim_end_matches(".zip"))
+            sanitize_path(&format!("{} - links", archive.trim_end_matches(".zip")))
         } else {
             in_folder("Links")
         };
@@ -557,7 +563,7 @@ pub fn announcements_item(options: &JobOptions, creator: &CreatorInfo, now_ms: i
     let path = if folder.is_empty() {
         "announcements.txt".to_string()
     } else {
-        format!("{folder}/announcements.txt")
+        sanitize_path(&format!("{folder}/announcements.txt"))
     };
     Item {
         id: "creator:announcements".into(),

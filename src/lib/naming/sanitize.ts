@@ -91,12 +91,15 @@ function fitPathLength(segments: string[]): string {
         segments[last] as string,
         Math.max(16, (segments[last] as string).length - excess),
       );
+      while (total() > MAX_PATH_LENGTH && segments.length > 2) {
+        segments.splice(1, 1);
+      }
       break;
     }
     segments[longest] =
       longest === segments.length - 1
         ? truncateKeepingExtension(current, target)
-        : current.slice(0, target).trimEnd() || '_';
+        : current.slice(0, target).replace(/[\s.]+$/, '') || '_';
   }
   return segments.join('/');
 }

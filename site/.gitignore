@@ -1,0 +1,4 @@
+dist/
+.demo-cache/
+__pycache__/
+.media-work/

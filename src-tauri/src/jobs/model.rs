@@ -123,7 +123,7 @@ impl JobOptions {
         let download_dir = o
             .download_dir
             .clone()
-            .filter(|d| std::path::Path::new(d).is_absolute())
+            .filter(|d| crate::settings::usable_download_dir(d))
             .unwrap_or_else(|| s.download_dir.clone());
         Self {
             mode: o.mode.unwrap_or(s.download_mode),
