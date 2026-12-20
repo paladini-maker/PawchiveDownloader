@@ -6,6 +6,102 @@ All notable changes to Pawchive Downloader. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A website at https://voxdroid.github.io/PawchiveDownloader/ in all nine
+  languages: the live demo, a short narrated film, a full comparison page, a
+  build-and-develop guide, site search and a switcher for every look. Its
+  source is in `site/`.
+
+### Changed
+
+- docs/COMPARISON.md checked again on 11 December 2026 against each
+  project's own pages. Several tools changed since November: whyamihere773's
+  app now has an offline gallery and retries failed files by itself, and
+  turned Kemono and Coomer off for now; Yuvi9587's app downloads from outside
+  hosts; gallery-dl moved to Codeberg. Cells the projects' current
+  documentation no longer backs are now "-", and star counts are gone.
+- Updated components: Svelte 5.60.2, Vite 8.4.1, serde_json 1.0.156 and
+  others.
+
+### Security
+
+- **The browser bridge checks every address it is sent**: links found in a
+  post's text, file addresses and thumbnail addresses are all checked before
+  anything is fetched. Before, only links sent without any post text were
+  checked, so a paired caller could point the app at a computer on your own
+  network. (#57, #58)
+- **More local addresses are refused**: the check now also refuses
+  0.0.0.0/8, carrier-grade NAT, multicast, reserved, benchmarking and
+  documentation ranges; IPv6 addresses that carry an IPv4 one (compatible,
+  NAT64, 6to4, Teredo), site-local and multicast IPv6; and local names (a
+  single word, `localhost.` with a trailing dot, `.local`, `.internal`,
+  `.lan`, `.home.arpa`). 23 such forms got through before. A name that only
+  turns out to be local when it is looked up is not caught yet. (#58)
+- **No redirects from the internet to your network**: a download no longer
+  follows a redirect from a public server to a local address. Redirects
+  within a local network still work, and the limit of 8 redirects is the
+  same. (#58)
+- **Direct links are web links only**: a direct download must be `http` or
+  `https` and is never fetched from this computer or a private or link-local
+  address. (#57)
+- **Download folders are checked wherever they come from**: a folder set for
+  a single download, or kept with a watched creator in an imported backup,
+  has to be a usable folder just like the one in Settings, and a folder path
+  longer than 1024 characters is not accepted. (#57)
+- The bridge checks the site and creator id of a creator it is asked to
+  watch. (#57)
+
+### Fixed
+
+- **Big pictures in the Library**: pictures and short videos are shown whole
+  up to 1 GB; a bigger file is refused, since no window could show it and it
+  may not be what its name says. Big files are read two at a time, and when
+  the computer runs out of memory the picture fails to load instead of the
+  app closing. Videos over 16 MB are still played in 4 MB parts. (#57, #58)
+- **Thumbnails**: a picture built to take up huge amounts of memory once
+  opened (a decompression bomb) no longer gets a thumbnail, while very long
+  comic strips still do; the limit is the memory a picture needs, not its
+  size in pixels. (#57, #58)
+- The Library's player no longer gets an error when it asks for a part of a
+  video in a form the app can't read; the whole file is sent instead, and a
+  part past the end is still refused. The bytes sent always match what the
+  app says it is sending. (#58)
+- On Android, videos scrolled out of sight in the Library let go of their
+  thumbnails, so long scrolls no longer run the phone's web view out of
+  memory. (#57)
+- The same post downloaded twice with different links is no longer taken for
+  a duplicate and skipped. (#57)
+- A watchlist check that was cancelled or only covered some creators no
+  longer counts as the last full check, so the next one isn't skipped.
+  (#57)
+- A folder name cut short to fit no longer ends in a dot, which Windows
+  can't use; folders nested very deep are shortened so the whole path stays
+  under 240 characters; and backslashes and a trailing slash in the ZIP
+  archive name pattern are read as folders, the same way in the app and in
+  the downloader. (#57, #58)
+- The comments and links files saved next to a ZIP archive, and a creator's
+  announcements file, get safe file names like everything else. (#57)
+- A post title or link with quotes no longer breaks the post page saved with
+  a download. (#57)
+- A Mega folder link whose key has special characters opens. (#57)
+- Links in post text lose trailing `:`, `!`, `?` and `>` as well as the
+  punctuation trimmed before, so a link at the end of a sentence works.
+  (#57)
+- A post's Download button shows for every link the downloader can fetch,
+  including `db.tt`, Google Drive download links and direct links to files,
+  and never for links that aren't `http` or `https`. (#57)
+- Linked accounts loaded for one creator can no longer show up on the next
+  creator's page when you switch quickly. (#57)
+- Organize downloaded files reads Windows paths written with backslashes.
+  (#57)
+- The update check still finds the newest version when GitHub's list of the
+  last 30 releases has no stable one. (#57)
+- Keyboard focus moves into the picture viewer when it opens, Tab stays
+  inside an open dialog or the viewer, and focus goes back to the button
+  that opened it on close. The creator picture button in a post has a name
+  for screen readers. (#57)
+
 ## [2.3.0] - 2026-12-06
 
 A Tools page sorts the files you already have into the folders and names set

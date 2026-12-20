@@ -200,7 +200,7 @@ impl WatchEntry {
                     id: p.id.clone(),
                     title: p.title.clone(),
                     published: p.published.clone(),
-                    files: p.files.len() as u32,
+                    files: u32::try_from(p.files.len()).unwrap_or(u32::MAX),
                 })
                 .collect()
         };

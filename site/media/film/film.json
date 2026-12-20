@@ -1,0 +1,54 @@
+{
+ "length": 85.5,
+ "chapters": [
+  5,
+  12,
+  22,
+  33,
+  44,
+  53,
+  62
+ ],
+ "cues": [
+  {
+   "id": "paste",
+   "start": 5.32,
+   "end": 12.5
+  },
+  {
+   "id": "pick",
+   "start": 12.65,
+   "end": 21.97
+  },
+  {
+   "id": "download",
+   "start": 22.12,
+   "end": 33.81
+  },
+  {
+   "id": "links",
+   "start": 33.96,
+   "end": 44.61
+  },
+  {
+   "id": "library",
+   "start": 44.76,
+   "end": 53.66
+  },
+  {
+   "id": "watch",
+   "start": 53.81,
+   "end": 61.88
+  },
+  {
+   "id": "looks",
+   "start": 62.03,
+   "end": 78.46
+  },
+  {
+   "id": "outro",
+   "start": 79.56,
+   "end": 85.45
+  }
+ ]
+}

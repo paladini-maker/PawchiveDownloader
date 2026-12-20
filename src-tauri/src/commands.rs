@@ -12,7 +12,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::core::Core;
 use crate::jobs::engine::{now_ms, JobAction};
-use crate::jobs::model::{CreatorInfo, ItemView, JobOverrides, JobRequest, JobSummary, PostRef};
+use crate::jobs::model::{CreatorInfo, ItemView, JobOverrides, JobRequest, JobSummary, PostRef, SelectedPost};
 use crate::logs::LogEntry;
 use crate::naming::template::{
     build_archive_path, build_file_path, validate_template, NameContext,
@@ -124,6 +124,18 @@ pub fn ack_crash(core: State<'_, Core_>) -> R<()> {
 #[tauri::command(async)]
 pub fn get_settings(core: State<'_, Core_>) -> Settings {
     core.settings()
+}
+
+/// Set or clear the Patreon session cookie. The value is held in memory only.
+#[tauri::command(async)]
+pub fn set_patreon_cookie(core: State<'_, Core_>, cookie: Option<String>) -> R<bool> {
+    core.client.set_patreon_cookie(cookie)?;
+    Ok(core.client.patreon_configured())
+}
+
+#[tauri::command(async)]
+pub fn patreon_status(core: State<'_, Core_>) -> bool {
+    core.client.patreon_configured()
 }
 
 #[tauri::command(async)]
@@ -644,7 +656,14 @@ pub fn import_backup(app: AppHandle, core: State<'_, Core_>, path: String) -> R<
         history: 0,
     };
     core.watcher.update(|entries| {
-        for w in backup.watch {
+        for mut w in backup.watch {
+            if w.options
+                .download_dir
+                .as_deref()
+                .is_some_and(|d| !settings::usable_download_dir(d))
+            {
+                w.options.download_dir = None;
+            }
             if !entries.iter().any(|e| e.key == w.key) {
                 entries.push(w);
                 report.watch += 1;
@@ -941,10 +960,9 @@ pub struct BatchResult {
     duplicate: bool,
 }
 
-/// Queues every Pawchive link in a block of text: posts of the same creator
-/// become one job, each creator link its own job.
-#[tauri::command(async)]
-pub fn queue_links(
+/// Queues archive links and Patreon URLs through the same persistent Pawchive job engine.
+#[tauri::command]
+pub async fn queue_links(
     core: State<'_, Core_>,
     text: String,
     options: Option<JobOverrides>,
@@ -953,6 +971,8 @@ pub fn queue_links(
     check_folder(&folder_of(&core, &options))?;
     let mut results = Vec::new();
     let mut posts: Vec<(String, PostRef)> = Vec::new();
+    let cancel = CancellationToken::new();
+
     for (url, page) in extract_links(&text) {
         match page {
             PageRef::Post {
@@ -989,6 +1009,49 @@ pub fn queue_links(
                     duplicate,
                 });
             }
+            PageRef::Patreon { url: patreon_url } => {
+                match core.client.import_patreon_url(&patreon_url, &cancel).await {
+                    Ok(import) if !import.posts.is_empty() => {
+                        let creator = import.creator.map(|c| CreatorInfo {
+                            service: "patreon".into(),
+                            id: c.id,
+                            name: c.name,
+                        });
+                        let selected = import
+                            .posts
+                            .into_iter()
+                            .map(|post| SelectedPost {
+                                post,
+                                file_indexes: None,
+                            })
+                            .collect();
+                        let (id, duplicate) = core.engine.create_checked(JobRequest::Posts {
+                            title: None,
+                            creator,
+                            posts: selected,
+                            options: options.clone(),
+                        });
+                        results.push(BatchResult {
+                            url,
+                            job_id: Some(id),
+                            error: None,
+                            duplicate,
+                        });
+                    }
+                    Ok(_) => results.push(BatchResult {
+                        url,
+                        job_id: None,
+                        error: Some("No accessible Patreon posts with downloadable media were found. Check the session and account access.".into()),
+                        duplicate: false,
+                    }),
+                    Err(error) => results.push(BatchResult {
+                        url,
+                        job_id: None,
+                        error: Some(error),
+                        duplicate: false,
+                    }),
+                }
+            }
             _ => results.push(BatchResult {
                 url,
                 job_id: None,
@@ -997,6 +1060,7 @@ pub fn queue_links(
             }),
         }
     }
+
     let mut groups: Vec<(String, Vec<(String, PostRef)>)> = Vec::new();
     for (url, r) in posts {
         let key = format!("{}:{}", r.service, r.creator_id);

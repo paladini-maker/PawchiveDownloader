@@ -265,7 +265,7 @@ async fn call(
     let mut url = format!("{API}?id={seq}");
     if let Some(f) = folder {
         url.push_str("&n=");
-        url.push_str(f);
+        url.push_str(&crate::pawchive::urls::enc(f));
     }
     let request = http
         .post(url)

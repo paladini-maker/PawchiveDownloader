@@ -8,3 +8,6 @@ src/lib/i18n/locales
 src/ui/icons.generated.ts
 playwright-report
 test-results
+site/dist
+site/.demo-cache
+site/media

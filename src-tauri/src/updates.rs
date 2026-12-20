@@ -11,6 +11,8 @@ use serde::{Deserialize, Serialize};
 /// there is something to get.
 pub const RELEASES_API: &str =
     "https://api.github.com/repos/VoxDroid/PawchiveDownloader/releases?per_page=30";
+pub const LATEST_RELEASE_API: &str =
+    "https://api.github.com/repos/VoxDroid/PawchiveDownloader/releases/latest";
 pub const SOURCE_PAGE: &str = "https://github.com/VoxDroid/PawchiveDownloader";
 pub const KOFI_PAGE: &str = "https://ko-fi.com/izeno";
 
@@ -96,7 +98,7 @@ pub async fn check(http: &reqwest::Client) -> UpdateInfo {
         error: Some(error),
         ..base(current)
     };
-    match response {
+    let list_result = match response {
         Ok(r) if r.status().is_success() => match r.text().await {
             Ok(body) => evaluate(current, &body),
             Err(e) => failed(e.to_string()),
@@ -105,7 +107,28 @@ pub async fn check(http: &reqwest::Client) -> UpdateInfo {
         Ok(r) if r.status().as_u16() == 404 => failed("no-release".into()),
         Ok(r) => failed(format!("HTTP {}", r.status().as_u16())),
         Err(e) => failed(crate::pawchive::client::describe(&e)),
+    };
+    if list_result.error.as_deref() == Some("no-release") {
+        if let Ok(r) = http
+            .get(LATEST_RELEASE_API)
+            .header("Accept", "application/vnd.github+json")
+            .header("X-GitHub-Api-Version", "2022-11-28")
+            .send()
+            .await
+        {
+            if r.status().is_success() {
+                if let Ok(body) = r.text().await {
+                    if let Ok(rel) = serde_json::from_str::<Release>(&body) {
+                        if !rel.draft && !rel.prerelease {
+                            let single = format!("[{body}]");
+                            return evaluate(current, &single);
+                        }
+                    }
+                }
+            }
+        }
     }
+    list_result
 }
 
 #[cfg(test)]

@@ -358,7 +358,7 @@ pub fn coerce(input: &Value) -> Settings {
     let download_dir = g("downloadDir")
         .and_then(Value::as_str)
         .map(str::trim)
-        .filter(|p| !p.is_empty() && usable_download_dir(p))
+        .filter(|p| !p.is_empty() && p.chars().count() <= 1024 && usable_download_dir(p))
         .map(str::to_string)
         .unwrap_or(d.download_dir.clone());
     let accent = g("accent")

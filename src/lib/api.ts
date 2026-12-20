@@ -103,6 +103,9 @@ export const api = {
   previewTemplates: (folder: string, file: string, archive: string) =>
     call<TemplatePreview>('preview_templates', { folder, file, archive }),
   checkProxyUrl: (url: string) => call<string | null>('check_proxy_url', { url }),
+  patreonStatus: () => call<boolean>('patreon_status'),
+  setPatreonCookie: (cookie: string | null) =>
+    call<boolean>('set_patreon_cookie', { cookie }),
 
   parseLinks: (text: string) => call<ParsedLink[]>('parse_links', { text }),
   getPost: (service: string, creatorId: string, postId: string) =>

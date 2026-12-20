@@ -21,7 +21,7 @@ const DOMAINS: Record<SiteId, readonly string[]> = {
 
 /** True when the text mentions a supported site (for paste and drop). */
 export function mentionsSite(text: string): boolean {
-  return /(?:pawchive\.pw|kemono\.(?:cr|su|party)|coomer\.(?:st|su|party))\//i.test(text);
+  return /(?:pawchive\.pw|kemono\.(?:cr|su|party)|coomer\.(?:st|su|party)|patreon\.com)\//i.test(text);
 }
 
 export function siteOf(host: string): SiteId | null {
@@ -52,6 +52,7 @@ export function siteOrigin(site: SiteId): string {
 
 /** "patreon" or "patreon on Kemono", for showing a service to people. */
 export function serviceLabel(service: string): string {
+  if (service.trim().toLowerCase() === 'patreon') return 'Patreon';
   const s = splitService(service);
   return s.site === 'pawchive' ? s.service : `${s.service} / ${siteName(s.site)}`;
 }
@@ -75,14 +76,25 @@ export function browseUrlOf(
 
 export const pageUrls = {
   post: (service: string, creatorId: string, postId: string) => {
+    if (service.trim().toLowerCase() === 'patreon')
+      return `https://www.patreon.com/posts/${e(postId)}`;
     const s = splitService(service);
     return `${siteOrigin(s.site)}/${e(s.service)}/user/${e(creatorId)}/post/${e(postId)}`;
   },
   creator: (service: string, creatorId: string) => {
+    if (service.trim().toLowerCase() === 'patreon')
+      return /^\d+$/.test(creatorId)
+        ? `https://www.patreon.com/user/posts?u=${e(creatorId)}`
+        : `https://www.patreon.com/${e(creatorId)}/posts`;
     const s = splitService(service);
     return `${siteOrigin(s.site)}/${e(s.service)}/user/${e(creatorId)}`;
   },
-  icon: (service: string, creatorId: string) => {
+  /**
+   * A creator's picture. Null in the website's live demo (built with
+   * `--mode demo`), so a visitor's browser never asks the real sites for one.
+   */
+  icon: (service: string, creatorId: string): string | null => {
+    if (import.meta.env.MODE === 'demo' || service.trim().toLowerCase() === 'patreon') return null;
     const s = splitService(service);
     const origin =
       s.site === 'pawchive' ? siteOrigin(s.site) : `https://img.${siteOrigin(s.site).slice(8)}`;

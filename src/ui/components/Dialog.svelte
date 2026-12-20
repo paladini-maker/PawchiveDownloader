@@ -36,11 +36,43 @@
     width = 440,
   }: Props = $props();
 
+  const FOCUSABLE =
+    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   let dialog = $state<HTMLDivElement>();
 
   $effect(() => {
-    if (open) dialog?.querySelector<HTMLElement>('button.primary, button.danger, button')?.focus();
+    if (!open) return;
+    const prev = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog?.querySelector<HTMLElement>('button.primary, button.danger, button')?.focus();
+    return () => {
+      if (prev?.isConnected) prev.focus();
+    };
   });
+
+  function handleKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape') {
+      oncancel();
+      return;
+    }
+    if (e.key !== 'Tab' || !dialog) return;
+    const items = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+      (el) => el.offsetParent !== null,
+    );
+    if (items.length === 0) {
+      e.preventDefault();
+      return;
+    }
+    const first = items[0]!;
+    const last = items[items.length - 1]!;
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 
   // Back closes the dialog, not the page under it.
   $effect(() => {
@@ -62,7 +94,7 @@
     aria-label={title}
     bind:this={dialog}
     transition:scale={{ start: 0.96, duration: 200, easing: cubicOut }}
-    onkeydown={(e) => e.key === 'Escape' && oncancel()}
+    onkeydown={handleKeydown}
     tabindex="-1"
     style="--w:{width}px"
   >

@@ -1976,11 +1976,26 @@ async fn the_same_download_asked_for_at_once_from_many_places_is_queued_once() {
     let env = env().await;
     let a = Fixture::new("a.png", 500, 63);
     env.mount_creator(vec![post("303", "Race", &[&a])]).await;
-    env.serve(&a).await;
+    // A slow file keeps the first job running while the others arrive, so a
+    // thread that starts late can't find it already finished and queue a new one.
+    Mock::given(method("GET"))
+        .and(path(a.data_path()))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_delay(Duration::from_millis(1500))
+                .set_body_bytes(a.bytes.clone()),
+        )
+        .mount(&env.server)
+        .await;
+    let start = Arc::new(std::sync::Barrier::new(8));
     let threads: Vec<_> = (0..8)
         .map(|_| {
             let engine = Arc::clone(&env.core.engine);
-            std::thread::spawn(move || engine.create_checked(creator_request(no_text())))
+            let start = Arc::clone(&start);
+            std::thread::spawn(move || {
+                start.wait();
+                engine.create_checked(creator_request(no_text()))
+            })
         })
         .collect();
     let results: Vec<(String, bool)> = threads.into_iter().map(|t| t.join().unwrap()).collect();

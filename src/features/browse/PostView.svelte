@@ -71,11 +71,26 @@
   const text = $derived(post ? htmlToText(post.contentHtml) : '');
   const outside = $derived(post?.links ?? []);
   const passwords = $derived(post?.passwords ?? []);
+  const FILE_EXT_RE =
+    /\.(zip|rar|7z|png|jpe?g|gif|webp|mp4|webm|mkv|mov|mp3|wav|flac|pdf|psd|clip|txt)$/i;
   /** Hosts the app can download from (the Rust side decides for real). */
-  const canDownload = (url: string) =>
-    /(^|\.)(mega\.(nz|co\.nz|io)|dropbox\.com|pixeldrain\.com|gofile\.io|mediafire\.com|catbox\.moe)$|^(drive|docs)\.google\.com$/i.test(
-      hostOf(url),
-    );
+  const canDownload = (url: string) => {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+      const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+      return (
+        /(^|\.)(mega\.(nz|co\.nz|io)|dropbox\.com|pixeldrain\.com|gofile\.io|mediafire\.com|catbox\.moe)$/i.test(
+          host,
+        ) ||
+        host === 'db.tt' ||
+        /^(drive|docs|drive\.usercontent)\.google\.com$/i.test(host) ||
+        FILE_EXT_RE.test(parsed.pathname)
+      );
+    } catch {
+      return false;
+    }
+  };
   const hostOf = (url: string) => {
     try {
       return new URL(url).hostname.replace(/^www\./, '');
@@ -273,6 +288,7 @@
     <header class="intro">
       <button
         class="avatar-btn"
+        aria-label={t('browse.openCreator')}
         onclick={() => openLink(pageUrls.creator(post.service, post.creatorId))}
         data-tip={t('browse.openCreator')}
       >

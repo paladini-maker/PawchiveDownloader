@@ -390,21 +390,42 @@ async fn create_job(
     // Files from the browser go to the folder in Settings only: a caller
     // must not be able to write into any folder (such as Startup).
     request.options_mut().download_dir = None;
-    // Posts the extension read itself: their outside links and passwords are
-    // read again from the post's text here, so the app's reading applies
-    // (Mega keys written after the link, for one) whatever the extension's
-    // version found.
     if let JobRequest::Posts { posts, .. } = &mut request {
         for selected in posts.iter_mut() {
-            let post = &mut selected.post;
-            if !post.content_html.is_empty() {
-                post.links = crate::pawchive::links::file_host_links(&post.content_html);
-                post.passwords = crate::pawchive::links::passwords(&post.content_html);
-            }
+            only_public_targets(&mut selected.post);
         }
     }
     let (job_id, duplicate) = ctx.core.engine.create_checked(request);
     Json(serde_json::json!({ "jobId": job_id, "duplicate": duplicate })).into_response()
+}
+
+/// Keeps a post from the browser to what the app may fetch for it: its file
+/// links and the links in its text must point at public `http`/`https`
+/// hosts, so a post's text (written by anyone) cannot make the app request
+/// something on this computer or the local network.
+///
+/// Its outside links and passwords are read again from the post's text when
+/// it has one, so the app's reading applies (Mega keys written after the
+/// link, for one) whatever the extension's version found.
+fn only_public_targets(post: &mut crate::pawchive::types::Post) {
+    use crate::hosts::{detect, is_public_http_url};
+    if !post.content_html.is_empty() {
+        post.links = crate::pawchive::links::file_host_links(&post.content_html);
+        post.passwords = crate::pawchive::links::passwords(&post.content_html);
+    }
+    post.links
+        .retain(|l| is_public_http_url(l) && detect(l).is_some());
+    post.files
+        .retain(|f| f.url.as_deref().is_none_or(is_public_http_url));
+    for file in &mut post.files {
+        if file
+            .thumbnail_url
+            .as_deref()
+            .is_some_and(|t| !is_public_http_url(t))
+        {
+            file.thumbnail_url = None;
+        }
+    }
 }
 
 async fn job_action(
@@ -449,7 +470,10 @@ async fn watch(
     let service = body.service.trim();
     let creator_id = body.creator_id.trim();
     let fits = |s: &str| !s.is_empty() && s.chars().count() <= 100;
-    if !fits(service) || !fits(creator_id) {
+    if !fits(service)
+        || !fits(creator_id)
+        || !crate::pawchive::urls::valid_service_and_id(service, creator_id)
+    {
         return error(StatusCode::BAD_REQUEST, "bad-creator");
     }
     let name: String = body.name.trim().chars().take(200).collect();
@@ -508,5 +532,102 @@ mod tests {
         // A new code starts with a clean count.
         let (code, _) = bridge.start_pairing();
         assert_eq!(bridge.inner.lock().try_code(&code, now_ms()), Tried::Paired);
+    }
+
+    fn file(
+        name: &str,
+        url: Option<&str>,
+        thumb: Option<&str>,
+    ) -> crate::pawchive::types::PostFile {
+        use crate::pawchive::types::{FileCategory, FileRole, PostFile};
+        PostFile {
+            index: 1,
+            role: FileRole::File,
+            name: name.into(),
+            ext: "png".into(),
+            hash: None,
+            path: format!("/{name}"),
+            url: url.map(str::to_string),
+            thumbnail_url: thumb.map(str::to_string),
+            preview_only: false,
+            category: FileCategory::Image,
+        }
+    }
+
+    /// A post's text and files cannot point the app at this computer or the
+    /// local network, whether or not the post comes with its text.
+    #[test]
+    fn posts_from_the_browser_only_reach_public_hosts() {
+        use crate::pawchive::types::Post;
+        let html = r#"<p><a href="http://127.0.0.1:8080/admin.zip">a</a>
+            <a href="http://192.168.1.1/backup.zip">b</a>
+            <a href="http://[::ffff:10.0.0.1]/c.zip">c</a>
+            <a href="http://2130706433/d.zip">d</a>
+            <a href="http://bunkr.local/e.zip">e</a>
+            <a href="http://bunkr.lan/f.zip">f</a>
+            https://bunkr.internal/g.zip
+            <a href="https://files.catbox.moe/pack.zip">fine</a>
+            <a href="https://mega.nz/file/abc#key">mega</a></p>"#;
+        let mut post = Post {
+            id: "1".into(),
+            service: "patreon".into(),
+            creator_id: "7".into(),
+            title: "T".into(),
+            content_html: html.into(),
+            published: None,
+            added: None,
+            edited: None,
+            tags: vec![],
+            files: vec![
+                file(
+                    "ok.png",
+                    Some("https://n1.example.com/data/ok.png"),
+                    Some("https://img.example.com/t.png"),
+                ),
+                file(
+                    "evil.png",
+                    Some("http://169.254.169.254/latest/meta.png"),
+                    None,
+                ),
+                file(
+                    "thumb.png",
+                    Some("https://n2.example.com/data/t.png"),
+                    Some("http://localhost/t.png"),
+                ),
+                file("preview.png", None, None),
+            ],
+            url: "https://pawchive.pw/patreon/user/7/post/1".into(),
+            next_id: None,
+            prev_id: None,
+            incomplete: false,
+            // What a caller claims: replaced by what the text says.
+            links: vec!["http://10.0.0.1/x.zip".into()],
+            passwords: vec![],
+        };
+        let mut bare = post.clone();
+        only_public_targets(&mut post);
+        assert_eq!(
+            post.links,
+            [
+                "https://files.catbox.moe/pack.zip",
+                "https://mega.nz/file/abc#key"
+            ]
+        );
+        let names: Vec<&str> = post.files.iter().map(|f| f.name.as_str()).collect();
+        assert_eq!(names, ["ok.png", "thumb.png", "preview.png"]);
+        assert!(post.files[0].thumbnail_url.is_some());
+        assert_eq!(post.files[1].thumbnail_url, None);
+
+        // Without its text, the links the caller sent are checked instead.
+        bare.content_html.clear();
+        bare.links = vec![
+            "http://10.0.0.1/x.zip".into(),
+            "http://[fd00::1]/y.zip".into(),
+            "file:///etc/passwd.txt".into(),
+            "https://twitter.com/someone".into(),
+            "https://files.example.com/pack.zip".into(),
+        ];
+        only_public_targets(&mut bare);
+        assert_eq!(bare.links, ["https://files.example.com/pack.zip"]);
     }
 }

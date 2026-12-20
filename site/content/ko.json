@@ -1,0 +1,1246 @@
+{
+  "meta": {
+    "title": "Pawchive Downloader: 게시물, 크리에이터, Mega 링크까지 모든 OS에서",
+    "description": "Pawchive, Kemono, Coomer용 무료 오픈 소스 다운로더. 게시물과 크리에이터 전체, 거기 올라온 Mega, Google Drive, Dropbox 링크까지 이어받기와 체크섬 검증으로 받습니다. Windows, macOS, Linux, Android 지원.",
+    "guideTitle": "가이드: Pawchive Downloader",
+    "guideDescription": "Pawchive Downloader 사용법: 첫 다운로드, 크리에이터, 일괄 다운로드, 저장 형식, 대기열, 관심 목록, 파일 이름, 외부 호스트 등.",
+    "demoTitle": "라이브 데모: Pawchive Downloader",
+    "notFoundTitle": "페이지를 찾을 수 없습니다",
+    "compareTitle": "Pawchive Downloader와 다른 도구 비교",
+    "compareDescription": "Pawchive Downloader를 KToolBox, gallery-dl, kumono 등 다른 Pawchive 다운로더와 기능별로 나란히 비교했습니다. 확인에 쓴 출처도 함께 있습니다.",
+    "developTitle": "Pawchive Downloader 빌드와 개발",
+    "developDescription": "소스에서 Pawchive Downloader를 실행하는 방법: Windows, macOS, Linux에서 필요한 것, 실행, 테스트, 설치 파일과 Android APK 빌드, 번역, 기여하기."
+  },
+  "nav": {
+    "skip": "본문으로 건너뛰기",
+    "home": "Pawchive Downloader 홈",
+    "features": "기능",
+    "film": "영상",
+    "demo": "라이브 데모",
+    "looks": "스타일",
+    "android": "Android",
+    "extension": "확장 프로그램",
+    "guide": "가이드",
+    "download": "다운로드",
+    "language": "언어",
+    "menu": "메뉴",
+    "close": "닫기",
+    "github": "GitHub 소스",
+    "compare": "비교",
+    "develop": "개발",
+    "search": "검색",
+    "look": "스타일",
+    "lookTitle": "스타일 바꾸기"
+  },
+  "langBanner": {
+    "text": "이 페이지는 {lang} 버전도 있습니다.",
+    "switch": "바꾸기",
+    "dismiss": "괜찮습니다"
+  },
+  "hero": {
+    "badge": "버전 {version}, 무료 오픈 소스",
+    "title": "Pawchive, Kemono, Coomer를 위한 다운로더.",
+    "lead": "게시물, 첨부 파일, 크리에이터 전체, 그리고 게시물에 공유된 Mega, Google Drive, Dropbox 링크까지. Windows, macOS, Linux, Android에서 쓸 수 있습니다.",
+    "download": "앱 다운로드",
+    "demo": "브라우저에서 써 보기",
+    "source": "소스 보기",
+    "note": "바로 쓸 수 있는 설치 파일은 Ko-fi에 있습니다. 소스는 MIT 라이선스라 누구나 무료로 빌드할 수 있습니다.",
+    "shotAlt": "스티커 스타일로 크리에이터의 게시물을 보여 주는 Pawchive Downloader"
+  },
+  "pitch": {
+    "title": "링크를 붙여넣거나, 이름만 입력하세요.",
+    "body": "원하는 것을 고르면 나머지는 다운로드 엔진이 트레이에서 백그라운드로 맡습니다. 사이트를 배려하고, 끊겨도 이어서 받고, 체크섬으로 검증합니다. 게시물 안의 Mega, Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire 링크도 함께 받아, 게시물에 적힌 비밀번호로 내 컴퓨터에서 복호화하고 압축을 풉니다."
+  },
+  "glance": {
+    "title": "한눈에 보기",
+    "items": [
+      {
+        "big": "3",
+        "small": "개 사이트: Pawchive, Kemono, Coomer. 예전 kemono.su, coomer.su 링크도 열립니다"
+      },
+      {
+        "big": "7",
+        "small": "개 외부 호스트 지원, Mega는 내 컴퓨터에서 복호화"
+      },
+      {
+        "big": "5.9 MB",
+        "small": "Windows 설치 파일 다운로드 크기"
+      },
+      {
+        "big": "Android",
+        "small": "8.0 이상, 휴대폰과 태블릿"
+      },
+      {
+        "big": "SHA-256",
+        "small": "모든 파일을 사이트가 제공한 해시로 검증"
+      },
+      {
+        "big": "6",
+        "small": "가지 손그림 스타일, 앱 전체를 새로 그립니다"
+      },
+      {
+        "big": "9",
+        "small": "개 언어, 재시작 없이 바로 전환"
+      },
+      {
+        "big": "300+",
+        "small": "개 테스트를 변경할 때마다 Windows, macOS, Linux에서 실행"
+      }
+    ]
+  },
+  "film": {
+    "title": "작동하는 모습 보기",
+    "lead": "데모 데이터로 실행한 실제 앱을 1분 30초 남짓 보여 드립니다. 자막은 이 페이지의 언어를 따릅니다.",
+    "chapters": "바로 가기",
+    "poster": "영상 재생",
+    "noVideo": "이 브라우저에서는 영상을 재생할 수 없습니다. 대신 다운로드할 수 있습니다.",
+    "downloadVideo": "영상 다운로드",
+    "captions": "자막",
+    "items": [
+      {
+        "t": 0,
+        "label": "크리에이터 열기"
+      },
+      {
+        "t": 0,
+        "label": "원하는 게시물 고르기"
+      },
+      {
+        "t": 0,
+        "label": "백그라운드 다운로드"
+      },
+      {
+        "t": 0,
+        "label": "Mega와 Drive 링크"
+      },
+      {
+        "t": 0,
+        "label": "라이브러리"
+      },
+      {
+        "t": 0,
+        "label": "관심 목록과 도구"
+      },
+      {
+        "t": 0,
+        "label": "여섯 가지 스타일"
+      }
+    ],
+    "soon": "영상은 준비 중입니다. 그때까지는 아래 라이브 데모가 바로 실제 앱입니다.",
+    "cues": {
+      "paste": "크리에이터나 게시물, 검색 링크를 붙여 넣거나 이름만 입력하세요.",
+      "pick": "원하는 게시물을 체크하고 개별 파일, 게시물별 ZIP, 썸네일로 저장하세요.",
+      "download": "다운로드는 백그라운드에서 계속되고 재시작해도 이어지며, 파일마다 검사합니다.",
+      "links": "게시물 속 Mega, Google Drive 등의 링크도 적힌 비밀번호와 함께 받아 옵니다.",
+      "library": "라이브러리는 다운로드한 모든 것을 모은 오프라인 갤러리입니다.",
+      "watch": "관심 목록은 크리에이터를 대신 지켜보고, 도구는 이미 있는 파일을 정리합니다.",
+      "looks": "손그림 스타일 6가지와 9개 언어, 앱을 켠 채로 바꿀 수 있습니다.",
+      "outro": "Ko-fi에서 받거나, 소스로 직접 빌드하세요."
+    }
+  },
+  "steps": {
+    "title": "링크에서 폴더까지 네 단계",
+    "items": [
+      {
+        "title": "붙여넣거나 검색하기",
+        "body": "pawchive.pw, kemono.cr, coomer.st에서 링크를 복사해 둘러보기 위쪽 표시줄에 붙여넣으세요(Ctrl+L을 누르거나 창으로 끌어다 놓아도 됩니다). 크리에이터 이름을 입력해 검색할 수도 있습니다."
+      },
+      {
+        "title": "고르기",
+        "body": "게시물은 파일과 함께, 크리에이터는 게시물 목록과 함께 열립니다. 원하는 것을 고르고 형식, 제목, 날짜로 거를 수 있습니다."
+      },
+      {
+        "title": "저장 방식 정하기",
+        "body": "개별 파일, ZIP 압축 파일, 썸네일 중에서 고르고, 게시물 본문을 저장할지, 이미 있는 파일을 건너뛸지, 외부 링크를 따라갈지, 어디에 저장할지 정하세요. 그런 다음 다운로드를 누르면 됩니다."
+      },
+      {
+        "title": "창 닫기",
+        "body": "다운로드에서 진행 상황을 볼 수 있지만, 안 봐도 됩니다. 앱은 트레이에서 계속 작업하고 끝나면 알려 줍니다. Android에서는 백그라운드에서 계속 진행되고 진행률은 알림에 표시됩니다."
+      }
+    ]
+  },
+  "features": {
+    "title": "모든 기능",
+    "lead": "앱과 같은 방식으로 묶었습니다. 어느 기능도 계정이 필요 없습니다.",
+    "groups": [
+      {
+        "id": "finding",
+        "title": "찾기",
+        "items": [
+          {
+            "icon": "earth",
+            "title": "세 사이트",
+            "body": "pawchive.pw, kemono.cr, coomer.st 링크와 예전 도메인 링크가 모두 같은 방식으로 작동합니다. 게시물, 크리에이터, 검색, 최근 게시물을 지원합니다."
+          },
+          {
+            "icon": "search",
+            "title": "크리에이터 검색",
+            "body": "링크 대신 이름을 입력하면 사이트의 모든 크리에이터(Pawchive만 해도 약 100,000명)를 서비스, 인기, 업데이트 날짜, 이름으로 찾을 수 있습니다. 목록은 하루에 최대 한 번만 받아 옵니다."
+          },
+          {
+            "icon": "thumbnails",
+            "title": "둘러보기",
+            "body": "게시물은 모든 파일을 썸네일과 함께 보여 줍니다. 크리에이터는 배너, 아바타, 다른 계정과 함께 게시물을 보여 줍니다. 뒤로와 앞으로를 누르면 열었던 화면이 그때 모습 그대로 돌아옵니다."
+          },
+          {
+            "icon": "image",
+            "title": "이미지 뷰어",
+            "body": "게시물의 이미지를 방향키로 넘기며 원래 크기로 보고, 보면서 바로 고를 수 있습니다. 확대/축소, 전체 화면, 사이트의 동영상 재생도 됩니다."
+          },
+          {
+            "icon": "eye",
+            "title": "열어 본 표시",
+            "body": "전에 열어 본 게시물에는 표시가 붙어 어디까지 봤는지 알 수 있습니다."
+          },
+          {
+            "icon": "clipboard",
+            "title": "클립보드",
+            "body": "원하면 어디서든 복사한 링크를 감지해 열지 물어봅니다."
+          },
+          {
+            "icon": "web",
+            "title": "브라우저 연동",
+            "body": "브라우저 확장 프로그램이 클릭 한 번으로 다운로드를 앱에 넘깁니다. 처음에 6자리 코드로 연결해 두면 됩니다."
+          }
+        ]
+      },
+      {
+        "id": "downloading",
+        "title": "다운로드",
+        "items": [
+          {
+            "icon": "checkAll",
+            "title": "파일 고르기",
+            "body": "클릭과 Shift+클릭으로 파일이나 게시물을 선택하고, 형식(이미지, 동영상, 오디오, 압축 파일, 문서, 텍스트)으로 거르고, 선택을 반전하고, 이미 있는 것은 숨길 수 있습니다."
+          },
+          {
+            "icon": "account",
+            "title": "크리에이터 전체",
+            "body": "전부, 날짜 범위, 사이트 검색 결과, 또는 체크한 게시물만 받을 수 있습니다. 큰 크리에이터는 페이지별로 불러오는 동안에도 다운로드가 먼저 시작됩니다."
+          },
+          {
+            "icon": "filter",
+            "title": "필터",
+            "body": "특정 단어가 있는 게시물만 받거나, 다른 단어가 있는 게시물이나 파일은 건너뛰고(일반 단어 또는 `/regex/`), 최신 N개 게시물만 받거나, 받을 파일 형식과 건너뛸 파일 형식을 정할 수 있습니다."
+          },
+          {
+            "icon": "external",
+            "title": "외부 호스트",
+            "body": "게시물이 Mega, Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire로 공유한 파일도 게시물과 함께 다운로드합니다."
+          },
+          {
+            "icon": "folderZip",
+            "title": "압축 풀기",
+            "body": "받은 ZIP 압축 파일을 게시물에 적힌 비밀번호로 시도하며 바로 옆에 풀 수 있습니다. 폴더 밖에는 아무것도 쓰지 않습니다."
+          },
+          {
+            "icon": "playlistPlus",
+            "title": "일괄 대기열",
+            "body": "링크를 몇 개든 붙여넣거나, `.txt` 파일을 가져오거나, 창으로 끌어다 놓으세요. 크리에이터마다 다운로드 하나가 되고, 같은 크리에이터의 게시물은 하나로 묶입니다."
+          },
+          {
+            "icon": "folder",
+            "title": "세 가지 저장 형식",
+            "body": "게시물마다 폴더에 담는 개별 파일, 게시물마다 ZIP 하나(ZIP64라 크기 제한 없음, 분할도 가능), 또는 썸네일만."
+          },
+          {
+            "icon": "retry",
+            "title": "이어받기",
+            "body": "파일은 `.part` 파일로 기록되고, 일시 정지, 연결 끊김, 재시작 뒤에도 HTTP Range 요청으로 이어서 받습니다."
+          },
+          {
+            "icon": "fileCheck",
+            "title": "체크섬",
+            "body": "완료된 파일은 모두 주소에 들어 있는 SHA-256과 비교하고, 다르면 다시 다운로드합니다."
+          },
+          {
+            "icon": "eyeOff",
+            "title": "미리보기 전용 파일",
+            "body": "Pawchive에 미리보기만 남아 있을 때는 게시물 페이지가 제공하는 임시 링크로 원본 파일을 받습니다."
+          },
+          {
+            "icon": "warning",
+            "title": "멈춘 미디어 서버",
+            "body": "Kemono나 Coomer에서 받기 전에 앱이 미디어 서버를 확인합니다. 서버가 다운되어 있으면 취소, 대신 썸네일 받기, 원본 파일을 나중을 위해 대기열에 넣기 중에서 고를 수 있습니다."
+          },
+          {
+            "icon": "copy",
+            "title": "중복 건너뛰기",
+            "body": "게시물, 크리에이터, 사이트에 상관없이 파일을 내용 해시로 알아보고, 가지고 있는 동안은 건너뜁니다. 삭제하거나 옮긴 파일은 다시 받습니다."
+          },
+          {
+            "icon": "text",
+            "title": "게시물 본문과 메타데이터",
+            "body": "설명을 `content.txt`나 `content.html`로 저장하고, `post.json`, 외부 링크와 비밀번호를 담은 `links.txt`, 댓글과 공지도 저장할 수 있습니다."
+          },
+          {
+            "icon": "rename",
+            "title": "이름 정리",
+            "body": "제목과 파일 이름에서 `[HD]` 같은 단어를 지웁니다."
+          },
+          {
+            "icon": "lightning",
+            "title": "빠른 모드",
+            "body": "스위치 하나로 모든 파일 형식을 저장해 둔 옵션대로 받습니다. 다운로드할 때마다 고를 필요가 없습니다."
+          }
+        ]
+      },
+      {
+        "id": "managing",
+        "title": "관리",
+        "items": [
+          {
+            "icon": "queue",
+            "title": "다운로드 대기열",
+            "body": "일시 정지, 재개, 취소, 다시 시도, 순서 바꾸기. 항목별 속도와 진행률을 보고, 파일 하나만 다시 시도하고, 폴더를 열 수 있습니다."
+          },
+          {
+            "icon": "retry",
+            "title": "자동 재시도",
+            "body": "실패한 파일은 정해 둔 시간이 지나면 저절로 대기열에 돌아갑니다(최대 세 번). 한꺼번에 다시 시도하거나 실패 목록을 내보낼 수도 있습니다."
+          },
+          {
+            "icon": "clock",
+            "title": "다운로드 시간대",
+            "body": "밤처럼 정한 시간에만 다운로드를 시작합니다. 다운로드하는 동안에는 컴퓨터가 절전 모드로 들어가지 않습니다."
+          },
+          {
+            "icon": "harddisk",
+            "title": "디스크 공간 확보",
+            "body": "드라이브가 거의 찼을 때 새 다운로드는 실패하지 않고 기다렸다가 공간이 생기면 저절로 이어집니다."
+          },
+          {
+            "icon": "power",
+            "title": "완료 후",
+            "body": "대기열이 끝나면 앱 종료, 절전, 시스템 종료를 실행합니다. 카운트다운 중에 취소할 수 있습니다."
+          },
+          {
+            "icon": "database",
+            "title": "충돌에도 안전",
+            "body": "대기열은 로컬 SQLite 라이브러리에 계속 저장되므로 멈춘 곳부터 다시 시작합니다."
+          },
+          {
+            "icon": "grid",
+            "title": "라이브러리",
+            "body": "다운로드 폴더에 있는 모든 것을 크리에이터와 게시물별로 보는 오프라인 갤러리. 검색, 슬라이드쇼, 확대/축소, 전체 화면, 구간 이동이 되는 동영상 재생. 인터넷 연결은 쓰지 않습니다."
+          },
+          {
+            "icon": "history",
+            "title": "기록",
+            "body": "완료된 다운로드를 파일, 크기, 소요 시간, 오류와 함께 남깁니다. 폴더에서 보기, 다시 다운로드, CSV나 JSON으로 내보내기를 할 수 있습니다."
+          },
+          {
+            "icon": "bell",
+            "title": "관심 목록",
+            "body": "어느 사이트의 크리에이터든 팔로우할 수 있습니다. 정해진 주기로 확인하고, 새 게시물이 있으면 배지와 알림으로 알려 주며, 자동으로 받을 수도 있습니다."
+          },
+          {
+            "icon": "starOutline",
+            "title": "즐겨찾기",
+            "body": "게시물과 크리에이터를 메모와 함께 북마크하고, 클릭 한 번으로 다시 받고, 목록을 가져오거나 내보낼 수 있습니다."
+          },
+          {
+            "icon": "speed",
+            "title": "통계",
+            "body": "누적 합계, 최근 12개월, 가장 많이 받은 크리에이터, 종류별 파일, 그리고 삭제되거나 옮겨진 파일을 찾아 주는 확인 기능."
+          },
+          {
+            "icon": "tools",
+            "title": "파일 정리",
+            "body": "이미 있는 파일의 이름을 바꾸고 옮겨 폴더 및 파일 이름 설정에 맞춥니다. 이전 버전이나 다른 다운로더로 받은 파일에도 쓸 수 있습니다. 모든 이동을 먼저 보여 주고, 덮어쓰지 않으며, 실행한 뒤에도 되돌릴 수 있습니다."
+          },
+          {
+            "icon": "harddisk",
+            "title": "포터블 모드",
+            "body": "프로그램 옆에 `data` 폴더가 있으면 모든 것이 그 안에 저장되어 USB에서도 실행할 수 있습니다."
+          },
+          {
+            "icon": "restore",
+            "title": "백업",
+            "body": "설정, 관심 목록, 즐겨찾기, 기록을 파일 하나에 담아 다른 컴퓨터에서 복원할 수 있습니다."
+          },
+          {
+            "icon": "tray",
+            "title": "트레이와 백그라운드",
+            "body": "창을 닫아도 앱은 트레이에 남고, 진행률은 툴팁과 작업 표시줄 버튼에 표시됩니다. 로그인할 때 시작하도록 설정할 수도 있습니다."
+          },
+          {
+            "icon": "logs",
+            "title": "로그와 도움말",
+            "body": "실시간으로 보고 검색할 수 있는 활동 로그(순환 파일에도 기록)와, 앱 안에서 검색할 수 있는 가이드."
+          }
+        ]
+      },
+      {
+        "id": "interface",
+        "title": "인터페이스",
+        "items": [
+          {
+            "icon": "language",
+            "title": "9개 언어",
+            "body": "영어, 일본어, 한국어, 중국어(간체), 스페인어, 포르투갈어(브라질), 러시아어, 독일어, 프랑스어. 재시작 없이 바로 바꿀 수 있습니다."
+          },
+          {
+            "icon": "palette",
+            "title": "여섯 가지 테마",
+            "body": "미드나이트, 그래파이트, 플럼, 포레스트, 엠버, 라이트, 또는 시스템과 같게. 강조 색상은 여섯 가지 중에서 고르거나 직접 정할 수 있습니다."
+          },
+          {
+            "icon": "pencil",
+            "title": "손그림 스타일",
+            "body": "밤의 잉크, 스케치북, 리소 인쇄, 청사진, 네온, 스티커. 스타일마다 모든 아이콘을 새로 그리고, 종이, 패널, 버튼도 그 스타일에 맞게 바뀝니다."
+          },
+          {
+            "icon": "dock",
+            "title": "사이드바 접기",
+            "body": "Ctrl+B로 사이드바를 아이콘만 남도록 접을 수 있습니다."
+          },
+          {
+            "icon": "search",
+            "title": "설정 검색",
+            "body": "Ctrl+F를 누르고 입력하면 어떤 설정이든 찾을 수 있습니다."
+          },
+          {
+            "icon": "eyeOff",
+            "title": "미리보기 흐리게",
+            "body": "썸네일, 아바타, 배너, 라이브러리가 마우스를 올리기 전까지 흐리게 보입니다. 화면을 공유하거나 공공장소에서 작업할 때 유용합니다."
+          }
+        ]
+      }
+    ]
+  },
+  "hosts": {
+    "title": "게시물 안의 링크도 함께",
+    "lead": "게시물의 실제 파일은 다른 곳에 올라가 있는 경우가 많습니다. 앱이 그 링크를 따라가 게시물과 함께 파일을 받습니다.",
+    "items": [
+      {
+        "name": "Mega",
+        "body": "파일과 폴더. 내 컴퓨터에서 복호화하고 Mega 자체의 MAC으로 검증합니다. 링크 뒤에 따로 적힌 키도 찾아냅니다."
+      },
+      {
+        "name": "Google Drive",
+        "body": "파일과 폴더."
+      },
+      {
+        "name": "Dropbox",
+        "body": "공유된 파일과 폴더."
+      },
+      {
+        "name": "Pixeldrain",
+        "body": "파일과 목록."
+      },
+      {
+        "name": "GoFile",
+        "body": "공유 폴더."
+      },
+      {
+        "name": "MediaFire",
+        "body": "공유 파일."
+      },
+      {
+        "name": "직접 링크",
+        "body": "게시물에 있는 일반 파일 주소라면 무엇이든."
+      }
+    ],
+    "passwords": "게시물에 적힌 비밀번호는 `links.txt`에 저장되고, ZIP 압축을 풀 때 시도됩니다."
+  },
+  "demo": {
+    "title": "여기서 바로 써 보세요",
+    "lead": "이것은 실제 인터페이스로, 앱의 데모 데이터(가상의 크리에이터와 손으로 그린 썸네일)를 써서 브라우저에서 실행됩니다. 마음껏 눌러 보세요. 아무것도 다운로드되지 않고, 이 페이지 밖으로 나가는 것도 없습니다.",
+    "start": "데모 시작",
+    "open": "전체 화면으로 열기",
+    "frameTitle": "Pawchive Downloader 라이브 데모",
+    "phone": "휴대폰에서는 데모가 Android 레이아웃으로 보입니다.",
+    "pages": "볼 만한 곳: 크리에이터 페이지, 다운로드, 라이브러리, 설정 > 모양.",
+    "loading": "데모를 불러오는 중…"
+  },
+  "looks": {
+    "title": "여섯 가지 손그림 스타일",
+    "lead": "스타일마다 모든 아이콘을 자기만의 화풍으로 다시 그리고, 색, 종이, 패널, 버튼도 바뀝니다. 빈 페이지에서는 고양이가 손을 흔듭니다. 이 사이트는 지금 스티커 스타일입니다. 다른 스타일도 입혀 보세요.",
+    "tryIt": "입혀 보기",
+    "wearing": "적용 중",
+    "reset": "스티커로 되돌리기",
+    "items": [
+      {
+        "id": "ink",
+        "name": "밤의 잉크",
+        "body": "어두운 페이지 위의 흔들리는 잉크 선."
+      },
+      {
+        "id": "sketchbook",
+        "name": "스케치북",
+        "body": "종이 위의 연필과 해칭."
+      },
+      {
+        "id": "riso",
+        "name": "리소 인쇄",
+        "body": "살짝 어긋나게 찍힌 두 가지 인쇄 잉크."
+      },
+      {
+        "id": "blueprint",
+        "name": "청사진",
+        "body": "파란 바탕의 흰 제도 선."
+      },
+      {
+        "id": "neon",
+        "name": "네온",
+        "body": "어두운 벽에서 빛나는 네온관."
+      },
+      {
+        "id": "sticker",
+        "name": "스티커",
+        "body": "모양대로 오려 낸 스티커."
+      }
+    ],
+    "standard": "이런 꾸밈이 필요 없다면 기본 스타일로 테마와 강조 색상만 그대로 쓸 수 있습니다.",
+    "tryStandard": "기본 스타일 써 보기",
+    "standardName": "기본"
+  },
+  "android": {
+    "title": "Android에서도 같은 앱",
+    "lead": "Android 8.0 이상의 휴대폰과 태블릿을 지원합니다. 휴대폰에서는 아래쪽에 막대(둘러보기, 다운로드, 라이브러리, 관심 목록, 나머지는 더 보기)가 생기고, 태블릿은 사이드바를 그대로 씁니다.",
+    "points": [
+      {
+        "title": "다운로드는 백그라운드에서 계속",
+        "body": "진행률은 알림에 표시됩니다. 최근 앱 화면에서 앱을 밀어서 닫으면 앱이 종료되지만, 다시 열면 다운로드가 이어집니다."
+      },
+      {
+        "title": "링크를 앱으로 공유",
+        "body": "브라우저나 다른 앱에서 공유하면 됩니다. 긴 텍스트 안에 섞인 링크도 괜찮습니다. Pawchive, Kemono, Coomer 링크를 이 앱으로 열 수도 있습니다."
+      },
+      {
+        "title": "갤러리에서 보이는 곳에 저장",
+        "body": "다운로드는 기기의 `Download/Pawchive`에 저장되어 갤러리와 파일 앱에서 바로 찾을 수 있습니다. 폴더는 설정에서 바꿀 수 있습니다."
+      }
+    ],
+    "setupTitle": "처음 실행할 때 요청하는 권한",
+    "setup": [
+      {
+        "title": "파일 접근",
+        "tag": "필수",
+        "body": "공유 Download 폴더에 저장하려면 필요합니다."
+      },
+      {
+        "title": "앱 알림",
+        "tag": "권장",
+        "body": "다운로드 진행률과 완료 알림."
+      },
+      {
+        "title": "사이트 링크를 앱에서 열기",
+        "tag": "선택",
+        "body": "Android 12부터는 앱의 시스템 설정에 있는 '기본으로 열기'에서 허용합니다."
+      }
+    ],
+    "notOn": "Android에 없는 기능: 트레이, 로그인할 때 시작, 브라우저 확장 프로그램, 복사한 링크 감지, 완료 후 절전이나 시스템 종료, 다운로드마다 저장 위치 바꾸기, 전체 화면, 키보드 단축키.",
+    "shots": ["시작 화면", "크리에이터의 게시물", "다운로드", "라이브러리"]
+  },
+  "extension": {
+    "title": "브라우저 확장 프로그램도 있습니다",
+    "lead": "브라우저용 Pawchive Downloader는 Chrome, Edge, Firefox에서 Pawchive, Kemono, Coomer의 모든 게시물 페이지와 크리에이터 페이지에 다운로드 패널을 추가합니다. 혼자서도 작동하고, 앱과 연결하면 큰 작업은 앱에 넘깁니다.",
+    "steps": [
+      "앱에서 **설정 > 브라우저 확장 프로그램**을 열고, 켠 다음 **브라우저 연결**을 누르세요.",
+      "확장 프로그램의 **설정 > 데스크톱 앱**에 6자리 코드를 입력하고 **다운로드를 앱으로 보내기**를 켜세요.",
+      "그 뒤로는 패널의 다운로드와 관심 크리에이터가 앱으로 넘어갑니다. 앱은 브라우저를 닫은 뒤에도 계속 작업하고, Mega, Google Drive, Dropbox 링크도 받습니다."
+    ],
+    "local": "연결은 내 컴퓨터 밖으로 나가지 않습니다. 앱은 `127.0.0.1`에서 연결된 확장 프로그램만 기다립니다.",
+    "get": "확장 프로그램 받기",
+    "repo": "확장 프로그램 소스"
+  },
+  "kemono": {
+    "title": "KemonoDownloader에서 넘어오셨다면",
+    "lead": "Pawchive Downloader는 KemonoDownloader의 후속 앱입니다. 2026년 11월 20일에 나온 KemonoDownloader 5.16.0이 마지막 버전입니다. 앞으로도 받을 수 있고 오픈 소스로 남지만, 새 기능과 사이트 변경 대응은 이쪽에서 이어집니다.",
+    "whyTitle": "왜 새 앱을 만들었나",
+    "why": "KemonoDownloader는 탭을 하나씩 늘려 가며 커진 Python과 PyQt6 앱입니다. Python과 Qt를 함께 넣어 배포하다 보니 Windows에서 54~82 MB나 됐고, 재시작해도 이어지는 다운로드, 모든 것을 담는 하나의 대기열, 외부 호스트, 관심 목록 같은 기능은 기존 설계에 맞지 않았습니다. 그래서 이 앱은 Tauri 위에 Rust 다운로드 엔진과 Svelte 인터페이스로 처음부터 새로 만들었고, 크기는 약 6 MB입니다.",
+    "carriesTitle": "그대로 이어지는 것",
+    "carries": [
+      "같은 세 사이트. 예전 kemono.su, coomer.su 링크도 그대로 열립니다.",
+      "사이트를 배려하는 제한: 사이트마다 동시 다운로드는 최대 5개, 새 요청은 1초에 1번까지, 정직한 사용자 에이전트, 사이트가 429로 응답하면 모든 요청이 함께 기다리기.",
+      "기록과 즐겨찾기, 미디어 서버가 다운됐을 때의 썸네일, Tor와 사용자 지정 프록시, 그리고 미드나이트, 그래파이트, 플럼, 포레스트, 엠버 테마(이제 라이트도 있습니다)."
+    ],
+    "switchTitle": "옮겨 오기",
+    "switch": [
+      "KemonoDownloader와 나란히 설치됩니다. 두 앱은 설정, 기록, 즐겨찾기를 공유하지 않으므로 아무것도 옮겨지거나 바뀌지 않습니다.",
+      "**설정 > 다운로드**에서 같은 다운로드 폴더를 고를 수 있고, 도구 페이지에서 이미 있는 파일을 새 폴더 구조로 정리할 수 있습니다.",
+      "Ko-fi 월간 후원자는 후원 혜택으로 Pawchive Downloader 빌드를 받습니다."
+    ]
+  },
+  "compare": {
+    "title": "다른 도구와 비교",
+    "lead": "{date} 기준으로 각 프로젝트의 공식 페이지를 보고 확인했습니다. 대시는 해당 프로젝트 문서에 언급이 없다는 뜻이며, 실제로는 기능이 있을 수도 있습니다.",
+    "full": "출처를 포함한 전체 비교",
+    "thisApp": "이 앱",
+    "yes": "지원",
+    "partly": "일부 지원",
+    "notMentioned": "언급 없음",
+    "sizesNote": "* KToolBox와 kumono의 다운로드 크기는 2026년 11월 19일에 마지막으로 확인했습니다.",
+    "kinds": {
+      "app": "데스크톱 및 Android 앱",
+      "desktop": "데스크톱 앱",
+      "cli": "명령줄"
+    },
+    "off": "지금은 꺼져 있음",
+    "rows": {
+      "kind": "종류",
+      "download": "Windows 다운로드 크기",
+      "release": "최신 버전",
+      "kemonoCoomer": "Kemono와 Coomer",
+      "resume": "일시 정지나 재시작 후 이어받기",
+      "sha": "모든 파일의 SHA-256 검사",
+      "outside": "Mega, Drive 등 외부 호스트에서 다운로드",
+      "creatorSearch": "이름으로 크리에이터 검색",
+      "watch": "크리에이터를 팔로우하고 새 게시물 받기",
+      "zip": "게시물마다 ZIP 하나",
+      "polite": "사이트를 배려하는 제한과 429 대기",
+      "retries": "실패한 파일을 나중에 자동으로 재시도",
+      "gallery": "다운로드한 파일의 오프라인 갤러리",
+      "organize": "이미 있는 파일 정리",
+      "backup": "포터블 모드와 전체 백업",
+      "extension": "다운로드를 앱으로 넘겨주는 브라우저 확장 프로그램",
+      "languages": "인터페이스 언어"
+    },
+    "fullPage": "모든 기능을 나란히 보기"
+  },
+  "privacy": {
+    "title": "개인 정보는 지키고, 사이트는 배려합니다",
+    "body": [
+      "계정도, 분석도, 추적도 없습니다. 설정, 기록, 관심 목록, 즐겨찾기, 로그는 기기의 앱 폴더에 남습니다.",
+      "앱은 사용하는 사이트, 다운로드하기로 고른 링크의 파일 호스트, 그리고 업데이트 확인을 켜 둔 경우 GitHub에만 연결합니다. Mega 키는 기기 안에서만 쓰이고 어디로도 전송되지 않습니다."
+    ],
+    "politeTitle": "사이트를 배려하는 설계",
+    "polite": "각 사이트는 클라이언트에 동시 다운로드는 최대 5개, 새 요청은 초당 1개까지로 해 달라고 요청합니다. 앱은 사이트마다 두 가지를 모두 지키고, 사용자 에이전트로 자신을 밝히며, 사이트가 429로 응답하면 그 사이트로 가는 모든 요청이 사이트가 말한 시간만큼 기다립니다.",
+    "policy": "개인정보 처리방침"
+  },
+  "get": {
+    "title": "받기",
+    "kofiTitle": "공식 빌드",
+    "kofiBody": "바로 쓸 수 있는, 테스트를 거친 설치 파일입니다. 구매해 주시면 프로젝트를 이어 가는 데 도움이 됩니다.",
+    "kofiButton": "Ko-fi에서 받기",
+    "platforms": [
+      {
+        "os": "Windows",
+        "files": "설치 프로그램, MSI, 포터블"
+      },
+      {
+        "os": "macOS",
+        "files": "유니버설 DMG, Apple Silicon과 Intel"
+      },
+      {
+        "os": "Linux",
+        "files": "AppImage, deb, rpm"
+      },
+      {
+        "os": "Android",
+        "files": "64비트 및 32비트 ARM용 APK"
+      }
+    ],
+    "buildTitle": "직접 빌드하기",
+    "buildBody": "무료입니다. Node.js 20 이상, pnpm 10, Rust, 그리고 사용하는 시스템에 맞는 Tauri 사전 요구 사항이 필요합니다.",
+    "buildAfter": "설치 파일은 `src-tauri/target/release/bundle/`에 생깁니다. 소스에서 빌드한 앱은 정보 페이지에 **소스에서 빌드**라고 표시됩니다.",
+    "buildGuide": "Android를 포함한 전체 빌드 안내",
+    "firstRunTitle": "처음 실행할 때",
+    "firstRun": [
+      {
+        "os": "Windows",
+        "body": "설치 파일에 아직 코드 서명이 없어서 처음 실행할 때 SmartScreen이 확인을 요청합니다. **추가 정보 > 실행**을 고르세요. 앱은 Windows 10과 11에 이미 있는 WebView2 런타임을 사용합니다."
+      },
+      {
+        "os": "macOS",
+        "body": "처음 실행할 때 Gatekeeper가 확인을 요청합니다. 앱을 오른쪽 클릭하고 **열기**를 고르세요."
+      },
+      {
+        "os": "Linux",
+        "body": "WebKitGTK 4.1이 필요하며, 패키지를 설치하면 함께 설치됩니다."
+      },
+      {
+        "os": "Android",
+        "body": "기기에서 APK를 열고, APK를 연 앱에 설치 권한을 허용하세요. 새 공식 APK는 이전 버전 위에 그대로 설치되며 모든 데이터가 유지됩니다."
+      }
+    ]
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "items": [
+      {
+        "q": "무료인가요?",
+        "a": "소스는 MIT 라이선스로 무료이며 누구나 빌드할 수 있습니다. 바로 쓸 수 있는 설치 파일은 Ko-fi에서 판매합니다. 구매가 앱을 가장 쉽게 얻는 방법이고, 개발 비용에도 보탬이 됩니다."
+      },
+      {
+        "q": "사이트 계정이 필요한가요?",
+        "a": "아니요. 로그인 없이 모든 기능이 작동하며, 비밀번호나 쿠키를 앱에 넘길 일도 없습니다."
+      },
+      {
+        "q": "사이트에 부담을 주지 않나요?",
+        "a": "주지 않습니다. 각 사이트의 제한(동시 다운로드 5개, 새 요청은 초당 1개)을 지키고, 자신을 밝히며, 사이트가 요청하면 기다립니다."
+      },
+      {
+        "q": "연결이 끊기면 어떻게 되나요?",
+        "a": "일시 정지, 연결 끊김, 앱 재시작 뒤에도 파일은 멈춘 곳부터 이어서 받고, 다 받으면 SHA-256으로 검증합니다."
+      },
+      {
+        "q": "RAR이나 7z 압축도 풀 수 있나요?",
+        "a": "아니요, ZIP만 됩니다. RAR과 7z, 이미지 변환, 오디오 태그 편집은 일부러 넣지 않았습니다. 파일을 바꾸거나 큰 추가 구성 요소가 필요하고, 전용 도구가 더 잘하기 때문입니다."
+      },
+      {
+        "q": "계정이나 캡차가 필요한 호스트는요?",
+        "a": "다운로드하지 않습니다. 다만 링크는 목록에 나오고 `links.txt`에 저장됩니다."
+      },
+      {
+        "q": "스스로 업데이트하나요?",
+        "a": "아니요. 새 버전을 확인해 Ko-fi나 소스로 안내할 수는 있지만, 스스로 무언가를 설치하지는 않습니다."
+      },
+      {
+        "q": "설정은 어디에 저장되나요?",
+        "a": "기기의 앱 폴더 안에 있는 SQLite 라이브러리 하나에 저장됩니다. 프로그램 옆에 `data` 폴더가 있으면 대신 모든 것이 그 안에 저장됩니다."
+      }
+    ]
+  },
+  "footer": {
+    "disclaimer": "이 프로젝트는 Pawchive, Kemono, Coomer와 관련이 없습니다. 크리에이터는 후원자의 지원으로 활동합니다. 권리가 있는 것만 다운로드해 개인적으로만 사용하고, 좋아하는 크리에이터는 그들의 페이지에서 후원해 주세요. 앱을 어떻게 사용하는지, 그리고 거주하는 지역의 법을 지키는 것은 사용자의 책임입니다.",
+    "made": "VoxDroid 제작. MIT 라이선스.",
+    "credits": "Tauri, Rust, Svelte로 만들었습니다. JetBrains Mono와 Nerd Fonts는 SIL Open Font License를 따릅니다. 아이콘은 Blender로 렌더링했습니다. 영상 음악은 이 영상을 위해 만든 곡입니다.",
+    "links": {
+      "kofi": "Ko-fi",
+      "github": "GitHub",
+      "changelog": "변경 기록",
+      "privacy": "개인정보",
+      "issues": "문제 신고",
+      "license": "라이선스"
+    },
+    "languages": "이 사이트의 언어",
+    "voice": "영상 내레이션은 Apache 2.0 라이선스의 공개 음성 모델 Kokoro로, 저희 컴퓨터에서 직접 만들었습니다.",
+    "pages": "이 사이트의 페이지",
+    "top": "맨 위로"
+  },
+  "guide": {
+    "title": "가이드",
+    "lead": "모든 기능의 작동 방식을 짧게 정리했습니다. 앱의 도움말에 있는 것과 같은 가이드에, 파일 이름과 키보드 단축키를 더했습니다.",
+    "search": "가이드 검색",
+    "empty": "가이드에서 일치하는 내용을 찾지 못했습니다.",
+    "onThisPage": "이 페이지의 내용",
+    "back": "홈페이지로 돌아가기",
+    "namingTitle": "파일 이름과 폴더",
+    "namingLead": "파일은 다운로드 폴더 안에 템플릿에 따라 정리됩니다. 템플릿은 설정 > 파일 이름에서 실시간 미리보기를 보며 바꿀 수 있습니다.",
+    "namingDefaults": "기본값",
+    "namingKinds": {
+      "folder": "폴더",
+      "file": "파일",
+      "zip": "ZIP 압축 파일"
+    },
+    "tokensTitle": "토큰",
+    "tokensNote": "날짜에는 형식(`{published:YYYY/MM}`), `{index}`에는 자릿수(`{index:3}`은 `007`), `{hash}`에는 길이(`{hash:8}`)를 지정할 수 있습니다. 모든 값은 정리되므로 이름이 Windows, macOS, Linux에서 유효하고, 실제 확장자를 숨길 수 없으며, 다운로드 폴더 밖을 가리킬 수도 없습니다.",
+    "shortcutsTitle": "키보드 단축키",
+    "shortcutsNote": "macOS에서는 Ctrl 대신 Cmd를 씁니다.",
+    "android": "Android에서는",
+    "siteToken": "사이트 (pawchive, kemono, coomer 중 하나)",
+    "tokenCol": "토큰",
+    "meaningCol": "들어가는 내용",
+    "keysCol": "키",
+    "actionCol": "하는 일"
+  },
+  "notFound": {
+    "title": "여기엔 아무것도 없습니다.",
+    "body": "페이지가 없거나 다른 곳으로 옮겨졌습니다.",
+    "home": "홈페이지로 가기"
+  },
+  "search": {
+    "title": "사이트 검색",
+    "placeholder": "기능, 가이드, 빌드 등 검색…",
+    "empty": "일치하는 항목이 없습니다. 더 짧은 단어로 찾아보세요.",
+    "hint": "↑ ↓ 이동, Enter 열기, Esc 닫기",
+    "close": "닫기",
+    "loading": "불러오는 중…",
+    "pages": {
+      "home": "홈",
+      "guide": "가이드",
+      "compare": "비교",
+      "develop": "개발"
+    }
+  },
+  "release": {
+    "latest": "최신 릴리스",
+    "on": "{version}, {date} 출시",
+    "notes": "바뀐 점"
+  },
+  "comparePage": {
+    "title": "다른 도구와 비교",
+    "lead": "찾을 수 있었던 Pawchive 다운로더를 모두 이 앱과 나란히 놓았습니다. 각 프로젝트는 공식 페이지와 릴리스를 보고 확인했고, 마지막 확인일은 {date}입니다. 대시는 해당 프로젝트 문서에 언급이 없다는 뜻이지, 그 기능이 없다는 뜻은 아닙니다.",
+    "jump": "바로 가기",
+    "legendTitle": "표 읽는 법",
+    "legend": {
+      "yes": "지원함",
+      "partly": "일부 지원 또는 제한 있음",
+      "none": "문서에 언급 없음",
+      "stand": "이 앱만의 강점"
+    },
+    "toolsTitle": "비교한 도구",
+    "visit": "프로젝트 페이지",
+    "leftOutTitle": "일부러 넣지 않은 것",
+    "leftOutLead": "Pawchive Downloader가 하지 않는 것과 그 이유입니다.",
+    "sourcesTitle": "출처",
+    "sourcesLead": "각 행은 이 페이지들을 보고 확인했습니다. 크기는 각 프로젝트 최신 릴리스의 Windows 다운로드 기준입니다. 스타 수는 매일 바뀌어서 넣지 않았습니다.",
+    "readme": "README와 문서",
+    "releases": "릴리스",
+    "docs": "문서 사이트",
+    "thisRepo": "이 앱의 소스와 변경 기록",
+    "inEnglish": "저장소에 있는 같은 비교 (영어)",
+    "wrong": "오래된 정보를 발견했다면 {link}. 바로 고치겠습니다.",
+    "wrongLink": "이슈로 알려 주세요",
+    "t": {
+      "9": "9",
+      "14": "14",
+      "A look at the other tools people use to download from Pawchive (and from Kemono, the site Pawchive is based on), made in November 2026 from each project's own documentation and releases, and checked again on 11 December 2026. It shows where Pawchive Downloader stands and what it deliberately leaves out.": "Pawchive(그리고 Pawchive의 바탕이 된 사이트 Kemono)에서 다운로드할 때 사람들이 쓰는 다른 도구들을 살펴봤습니다. 2026년 11월에 각 프로젝트의 문서와 릴리스를 보고 만들었고, 2026년 12월 11일에 다시 확인했습니다. Pawchive Downloader가 어디쯤 있는지, 그리고 일부러 빼 둔 것이 무엇인지 보여 줍니다.",
+      "The tools:": "비교한 도구:",
+      "Legend: **Yes**, **Partly**, a short note, or **-** when the project's documentation does not mention it (it may still exist).": "범례: **지원**, **일부 지원**, 짧은 설명, 또는 프로젝트 문서에 언급이 없으면 **-**(그래도 기능은 있을 수 있음).",
+      "desktop app for Windows, macOS and Linux, and an Android app built from the same code.": "Windows, macOS, Linux용 데스크톱 앱과, 같은 코드로 만든 Android 앱.",
+      "by whyamihere773: Python desktop app for Pawchive, Cum.st, Telegram and other hosts. Its README says Kemono and Coomer support is \"turned off for now\".": "whyamihere773 제작. Pawchive, Cum.st, Telegram 등 여러 호스트를 지원하는 Python 데스크톱 앱. README에 따르면 Kemono와 Coomer 지원은 \"지금은 꺼져 있음\"입니다.",
+      "command line tool with a web interface, a Python API and an MCP service.": "웹 인터페이스, Python API, MCP 서비스를 갖춘 명령줄 도구.",
+      "by Yuvi9587: Python desktop app for Kemono, Coomer, Pawchive and more, which now also downloads from Mega, Google Drive, Dropbox and GoFile. (Yuvi9587 started a separate, newer app called Pawchive-Downloader in November 2026; it is not in the tables.)": "Yuvi9587 제작. Kemono, Coomer, Pawchive 등을 지원하는 Python 데스크톱 앱으로, 이제 Mega, Google Drive, Dropbox, GoFile에서도 받을 수 있습니다. (Yuvi9587은 2026년 11월에 Pawchive-Downloader라는 별도의 새 앱을 시작했는데, 표에는 넣지 않았습니다.)",
+      "general command line downloader with a Pawchive extractor. Its development moved from GitHub to Codeberg.": "Pawchive 추출기가 있는 범용 명령줄 다운로더. 개발은 GitHub에서 Codeberg로 옮겨 갔습니다.",
+      "Rust command line tool.": "Rust로 만든 명령줄 도구.",
+      "a userscript that zips one post in the browser.": "브라우저에서 게시물 하나를 ZIP으로 묶어 주는 유저스크립트.",
+      "this app's little sibling, an extension that works on the page you view and hands downloads to this app.": "이 앱의 동생 격인 확장 프로그램. 보고 있는 페이지에서 동작하고 다운로드를 이 앱으로 넘겨줍니다.",
+      "At a glance": "한눈에 보기",
+      "Sizes are the Windows download of each project's latest release, checked on 2026-12-11 where the release page could be read (KToolBox's and kumono's sizes are from 2026-11-19). Star counts are left out: they change every day and could not all be checked on the same day.": "크기는 각 프로젝트 최신 릴리스의 Windows 다운로드 기준이며, 릴리스 페이지를 읽을 수 있었던 것은 2026-12-11에 확인했습니다(KToolBox와 kumono의 크기는 2026-11-19 기준). 스타 수는 넣지 않았습니다. 매일 바뀌고, 모두 같은 날 확인할 수도 없었기 때문입니다.",
+      "Kind": "종류",
+      "Desktop and Android app": "데스크톱 및 Android 앱",
+      "Desktop app": "데스크톱 앱",
+      "CLI and web UI": "CLI와 웹 UI",
+      "CLI": "CLI",
+      "Windows download": "Windows 다운로드",
+      "5.9 MB zip (19 MB exe)": "zip 5.9 MB (exe 19 MB)",
+      "388 MB zip": "zip 388 MB",
+      "43 MB zip": "zip 43 MB",
+      "15 MB exe + 120 MB `_internal.rar`": "exe 15 MB + `_internal.rar` 120 MB",
+      "22 MB exe, or pip": "exe 22 MB 또는 pip",
+      "8 MB exe": "exe 8 MB",
+      "Installers": "설치 파일",
+      "Setup, MSI, portable, DMG, AppImage, deb, rpm, APK": "설치 프로그램, MSI, 포터블, DMG, AppImage, deb, rpm, APK",
+      "Zip, tar.gz, Flatpak, Arch package": "Zip, tar.gz, Flatpak, Arch 패키지",
+      "Zip per system, pip": "시스템별 Zip, pip",
+      "Exe and `_internal.rar`": "Exe와 `_internal.rar`",
+      "pip, exe, Linux": "pip, exe, Linux",
+      "Binary, AUR, cargo": "바이너리, AUR, cargo",
+      "Systems": "지원 시스템",
+      "Windows, macOS (universal), Linux, Android": "Windows, macOS(유니버설), Linux, Android",
+      "Windows, Linux": "Windows, Linux",
+      "Windows, macOS, Linux": "Windows, macOS, Linux",
+      "Windows": "Windows",
+      "Any with Python": "Python이 되는 모든 시스템",
+      "Built with": "사용 기술",
+      "Rust and Svelte (Tauri)": "Rust와 Svelte(Tauri)",
+      "Python, PySide6 and QML": "Python, PySide6, QML",
+      "Python and TypeScript": "Python과 TypeScript",
+      "Python (Qt)": "Python(Qt)",
+      "Python": "Python",
+      "Rust": "Rust",
+      "Sites": "지원 사이트",
+      "Pawchive, Kemono, Coomer": "Pawchive, Kemono, Coomer",
+      "Pawchive, Cum.st, Telegram, others": "Pawchive, Cum.st, Telegram 외",
+      "Pawchive": "Pawchive",
+      "Kemono, Coomer, Pawchive, Bunkr, others": "Kemono, Coomer, Pawchive, Bunkr 외",
+      "Hundreds": "수백 개",
+      "Kemono, Coomer": "Kemono, Coomer",
+      "Latest release": "최신 릴리스",
+      "2.3.0, 2026-12-06": "2.3.0, 2026-12-06",
+      "1.5.3, 2026-12-11": "1.5.3, 2026-12-11",
+      "1.1.0, 2026-11-30": "1.1.0, 2026-11-30",
+      "10.01, 2026-10-12": "10.01, 2026-10-12",
+      "1.32.22, 2026-12-04": "1.32.22, 2026-12-04",
+      "0.77.1, 2026-09-12": "0.77.1, 2026-09-12",
+      "License": "라이선스",
+      "MIT (builds on Ko-fi)": "MIT (빌드는 Ko-fi에서)",
+      "own license file": "자체 라이선스 파일",
+      "BSD-3-Clause": "BSD-3-Clause",
+      "MIT": "MIT",
+      "GPL-2.0": "GPL-2.0",
+      "MIT-0": "MIT-0",
+      "Automated tests": "자동 테스트",
+      "About 300 (Rust, unit, UI) on 3 systems": "약 300개(Rust, 단위, UI), 3개 시스템에서",
+      "Getting posts": "게시물 가져오기",
+      "Single posts, creators, site search": "개별 게시물, 크리에이터, 사이트 검색",
+      "Paste, drop or import many links": "여러 링크 붙여넣기, 끌어 놓기, 가져오기",
+      "Search creators by name": "이름으로 크리에이터 검색",
+      "Browse a post's files with thumbnails before downloading": "다운로드 전에 게시물 파일을 썸네일로 둘러보기",
+      "Partly (web UI)": "일부 지원(웹 UI)",
+      "Image viewer while picking files": "파일을 고를 때 쓰는 이미지 뷰어",
+      "Linked accounts of a creator": "크리에이터의 연결된 계정",
+      "Shown": "표시",
+      "Preview-only files (signed relay links)": "미리보기 전용 파일(서명된 중계 링크)",
+      "Comments": "댓글",
+      "Announcements": "공지",
+      "Outside links (Mega, Drive...) and passwords": "외부 링크(Mega, Drive 등)와 비밀번호",
+      "Saved, listed, downloaded": "저장, 목록 표시, 다운로드",
+      "Downloads them": "다운로드함",
+      "Metadata": "메타데이터",
+      "Downloads from outside hosts": "외부 호스트에서 다운로드",
+      "Yes: Mega (decrypted), Drive, Dropbox, Pixeldrain, GoFile, MediaFire": "지원: Mega(복호화), Drive, Dropbox, Pixeldrain, GoFile, MediaFire",
+      "Some": "일부",
+      "Choosing what to download": "받을 것 고르기",
+      "File types by category": "분류별 파일 형식",
+      "Exact extensions to keep or skip": "받을 확장자와 건너뛸 확장자 지정",
+      "Keywords a post must have": "게시물에 꼭 있어야 하는 키워드",
+      "Yes (title)": "지원(제목)",
+      "Yes (expressions)": "지원(표현식)",
+      "Words that skip a post or a file": "게시물이나 파일을 건너뛰게 하는 단어",
+      "Regular expressions in filters": "필터에서 정규 표현식",
+      "Date range": "날짜 범위",
+      "Newest N posts": "최신 게시물 N개",
+      "Offset and length": "오프셋과 개수",
+      "Ranges": "범위 지정",
+      "Skip files already downloaded (by content hash)": "이미 받은 파일 건너뛰기(내용 해시 기준)",
+      "Archive file": "아카이브 파일",
+      "Remove words from names": "이름에서 단어 빼기",
+      "Name templates": "이름 템플릿",
+      "Yes, with live preview": "지원, 실시간 미리보기 포함",
+      "Downloading": "다운로드",
+      "Resume after pause, network loss or restart": "일시 정지, 연결 끊김, 재시작 후 이어받기",
+      "SHA-256 check of every file": "모든 파일의 SHA-256 검사",
+      "One ZIP per post (ZIP64, split parts)": "게시물마다 ZIP 하나(ZIP64, 분할)",
+      "Post-processor": "후처리기",
+      "Polite limits and 429 cooldowns": "사이트를 배려하는 제한과 429 대기",
+      "Proxy and Tor": "프록시와 Tor",
+      "Partly (proxy)": "일부 지원(프록시)",
+      "Speed limit": "속도 제한",
+      "Waits for the network instead of failing": "실패하지 않고 네트워크 복구를 기다림",
+      "Waits instead of failing when the disk is full": "디스크가 꽉 차도 실패하지 않고 기다림",
+      "Download window (for example at night)": "다운로드 시간대(예: 밤에만)",
+      "Cron plans": "cron 계획",
+      "Keeps the computer awake": "컴퓨터 절전 방지",
+      "Quit, sleep or shut down when done": "끝나면 종료, 절전, 시스템 종료",
+      "Queue with pause, reorder and retry per file": "파일마다 일시 정지, 순서 변경, 재시도가 되는 대기열",
+      "Retry all failed, export failed list": "실패한 항목 모두 재시도, 실패 목록 내보내기",
+      "Rerun": "다시 실행",
+      "Notices dead media servers, falls back to thumbnails": "죽은 미디어 서버를 알아채고 썸네일로 대체",
+      "Unpacks ZIP archives with the post's passwords": "게시물의 비밀번호로 ZIP 압축 풀기",
+      "Yes (zip, rar, 7z)": "지원(zip, rar, 7z)",
+      "Retries failed files later by itself": "실패한 파일을 나중에 자동으로 재시도",
+      "Keeping up and looking back": "따라가기와 돌아보기",
+      "Watchlist with new-post badges and notifications": "새 게시물 배지와 알림이 있는 관심 목록",
+      "Sync plans": "동기화 계획",
+      "Download new posts automatically": "새 게시물 자동 다운로드",
+      "Per-creator folder, mode and filters": "크리에이터별 폴더, 모드, 필터",
+      "Per plan": "계획별",
+      "Favorites with notes": "메모가 있는 즐겨찾기",
+      "Account favorites": "계정 즐겨찾기",
+      "History with download again and CSV": "다시 받기와 CSV가 되는 기록",
+      "Statistics": "통계",
+      "Overview": "개요",
+      "Offline gallery of everything downloaded": "다운로드한 파일의 오프라인 갤러리",
+      "Find deleted or moved files and get them back": "삭제되거나 옮겨진 파일을 찾아 되살리기",
+      "Yes, by themselves": "지원, 자동으로",
+      "Sort files you already have, also from other downloaders": "이미 있는 파일 정리(다른 다운로더로 받은 것도)",
+      "Crash-safe queue": "충돌에도 안전한 대기열",
+      "Read markers on posts": "게시물 읽음 표시",
+      "Portable mode, full backup and restore": "포터블 모드, 전체 백업과 복원",
+      "Partly (portable)": "일부 지원(포터블)",
+      "Browser extension hands downloads to the app": "브라우저 확장 프로그램이 다운로드를 앱으로 넘김",
+      "The app itself": "앱 자체",
+      "Native app for Windows, macOS and Linux": "Windows, macOS, Linux용 네이티브 앱",
+      "Rust CLI": "Rust CLI",
+      "Tray, start at sign-in, taskbar progress": "트레이, 로그인 시 시작, 작업 표시줄 진행률",
+      "Languages": "언어",
+      "Docs in 7": "문서 7개 언어",
+      "English": "영어",
+      "Themes": "테마",
+      "6, accents and 6 hand-drawn looks": "6가지, 강조 색상, 손그림 스타일 6가지",
+      "n/a": "해당 없음",
+      "Searchable help inside the app": "앱 안에서 검색되는 도움말",
+      "Docs site": "문서 사이트",
+      "**RAR and 7z archives, converting images, tagging audio, AI character recognition.** These change your files or need large extra components; dedicated tools do them better. ZIP archives are unpacked.": "**RAR과 7z 압축 파일, 이미지 변환, 오디오 태그 달기, AI 캐릭터 인식.** 파일을 바꾸거나 큰 추가 구성 요소가 필요한 일이라, 전용 도구가 더 잘합니다. ZIP 압축 파일은 풀어 줍니다.",
+      "**Hosts that need an account or a captcha** (Bunkr and similar). Their links are still listed and saved to `links.txt`.": "**계정이나 캡차가 필요한 호스트**(Bunkr 등). 링크는 그래도 목록에 나오고 `links.txt`에 저장됩니다.",
+      "**Signing in.** Everything the app does works without an account, and no password or cookie ever has to be handed to it.": "**로그인.** 앱의 모든 기능은 계정 없이 동작하고, 비밀번호나 쿠키를 넘겨줄 일도 전혀 없습니다.",
+      "**Discord servers on Kemono.** They are a chat archive rather than posts; they may come later.": "**Kemono의 Discord 서버.** 게시물이 아니라 채팅 기록이기 때문입니다. 나중에 추가될 수도 있습니다."
+    }
+  },
+  "develop": {
+    "title": "빌드와 개발",
+    "lead": "소스에서 Pawchive Downloader를 실행하고, 고치고, 테스트하고, 직접 설치 파일을 빌드하는 데 필요한 모든 것을 정리했습니다. 소스는 무료이고, 빌드하는 것도 무료입니다.",
+    "onThisPage": "이 페이지의 내용",
+    "copy": "복사",
+    "copied": "복사했습니다",
+    "docs": "저장소에서 더 보기",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "전체 구조",
+        "body": [
+          "Pawchive Downloader는 Tauri 2 앱입니다. 네트워크나 디스크를 다루는 일은 모두 Rust 코어가 맡고, Svelte 5 인터페이스는 시스템에 있는 웹뷰에서 돌아갑니다. Windows에서는 WebView2, macOS에서는 WKWebView, Linux에서는 WebKitGTK, 휴대폰에서는 Android System WebView입니다.",
+          "둘은 타입이 정해진 명령과 이벤트로 주고받습니다. 인터페이스 쪽에서 Rust를 호출하는 파일은 `src/lib/api.ts` 하나뿐입니다. 일반 브라우저에서는 대신 샘플 데이터가 들어 있는 데모 백엔드(`src/lib/mock.ts`)를 불러옵니다. 이 사이트의 라이브 데모와 UI 테스트도 이걸로 돌아갑니다."
+        ],
+        "links": [
+          ["docs/ARCHITECTURE.md", "아키텍처"],
+          ["docs/BRIDGE.md", "브라우저 확장 프로그램 브리지"]
+        ]
+      },
+      {
+        "id": "needs",
+        "title": "필요한 것",
+        "body": [
+          "Node.js 20 이상(CI는 22 사용), pnpm 10, Rust stable, 그리고 사용하는 시스템에 맞는 Tauri 사전 요구 사항이 필요합니다. 시스템을 고르세요:"
+        ],
+        "tabs": [
+          {
+            "os": "windows",
+            "label": "Windows",
+            "body": [
+              "**C++를 사용한 데스크톱 개발** 워크로드를 포함한 Microsoft C++ Build Tools. WebView2는 Windows 10(버전 1803 이상)과 Windows 11에 이미 들어 있습니다.",
+              "Rust를 설치할 때 MSVC 툴체인을 고르세요. Rust가 이미 있다면 이렇게 바꿉니다:"
+            ],
+            "code": [["rustup default stable-msvc", ""]],
+            "after": [
+              "MSI 빌드가 `failed to run light.exe`로 실패하면 Windows 선택적 기능 **VBSCRIPT**를 켜세요."
+            ]
+          },
+          {
+            "os": "mac",
+            "label": "macOS",
+            "body": [
+              "Xcode. 데스크톱 앱만 빌드한다면 Command Line Tools만 있어도 됩니다. 그다음 Rust를 설치합니다:"
+            ],
+            "code": [
+              ["xcode-select --install", ""],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": []
+          },
+          {
+            "os": "linux",
+            "label": "Linux",
+            "body": ["WebKitGTK 4.1과 라이브러리 몇 개. Debian과 Ubuntu에서는 이렇게 합니다:"],
+            "code": [
+              ["sudo apt update", ""],
+              [
+                "sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev",
+                ""
+              ],
+              ["curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh", ""]
+            ],
+            "after": ["Fedora, Arch 등 다른 시스템에도 같은 패키지가 다른 이름으로 있습니다."]
+          }
+        ],
+        "after": [
+          "pnpm은 따로 설치 안내가 있습니다. 저장소의 `package.json`에 정확한 버전이 고정되어 있어서, pnpm 10이면 어떤 버전이든 그 버전을 맞춰 씁니다."
+        ],
+        "links": [
+          ["https://v2.tauri.app/start/prerequisites/", "Tauri 사전 요구 사항"],
+          ["https://pnpm.io/installation", "pnpm 설치"],
+          ["https://rustup.rs", "rustup"]
+        ]
+      },
+      {
+        "id": "clone",
+        "title": "코드 받기",
+        "code": [
+          ["git clone https://github.com/VoxDroid/PawchiveDownloader.git", ""],
+          ["cd PawchiveDownloader", ""],
+          ["pnpm install", ""]
+        ]
+      },
+      {
+        "id": "run",
+        "title": "실행하기",
+        "code": [
+          ["pnpm app:dev", "앱 전체, 핫 리로드 포함"],
+          ["pnpm dev", "인터페이스만 브라우저에서, 데모 데이터로"]
+        ],
+        "body": [
+          "처음 `pnpm app:dev`를 실행하면 Rust 쪽 전체를 컴파일하니 몇 분 기다려 주세요. 그 뒤로는 바뀐 부분만 다시 빌드됩니다.",
+          "`pnpm dev`는 몇 초 만에 뜨기 때문에, 화면에 보이는 걸 작업할 때는 이게 가장 빠릅니다. 주소 뒤에 다음을 붙이면 원하는 상태로 열 수 있습니다. 언어는 `?lang=ja`, 스타일은 `?look=riso`, 휴대폰 레이아웃은 `?platform=android`, 첫 실행 화면은 `?setup=1`입니다."
+        ]
+      },
+      {
+        "id": "tests",
+        "title": "테스트와 검사",
+        "body": [
+          "자동 테스트가 300개쯤 있습니다. Rust 단위 테스트는 코드 바로 옆에 있습니다. 엔진 테스트는 실제 다운로드 엔진을 가짜 Pawchive에 대고 돌립니다. 크리에이터 전체, 이어받기, 속도 제한, 체크섬 불일치, 미리보기 전용 링크, ZIP 출력, 일시 정지와 재개와 취소, 관심 목록까지 다룹니다. Vitest는 인터페이스의 로직과 컴포넌트를 검사하고, Playwright는 데모 백엔드 위에서 인터페이스를 직접 클릭해 봅니다."
+        ],
+        "code": [
+          ["pnpm check", "린트, 포맷, 타입, 번역, Vitest"],
+          ["pnpm test:rust", "Rust 단위 테스트와 엔진 테스트"],
+          [
+            "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+            "Rust 린트, 경고도 오류로 처리"
+          ],
+          ["cargo fmt --manifest-path src-tauri/Cargo.toml --check", "Rust 포맷"],
+          ["pnpm test:e2e", "Playwright. PW_CHANNEL=msedge면 Edge 사용"],
+          ["pnpm test:coverage", "커버리지 보고서가 있는 Vitest"]
+        ],
+        "table": {
+          "head": ["대상", "도구", "위치"],
+          "rows": [
+            ["Rust 단위", "`cargo test`", "코드 옆의 `#[cfg(test)]` 모듈"],
+            ["엔진 전체 흐름", "`cargo test`와 wiremock", "`src-tauri/tests/engine.rs`"],
+            ["인터페이스 로직과 컴포넌트", "Vitest와 Testing Library", "`tests/unit/`"],
+            ["인터페이스 사용 흐름", "데모 백엔드 위의 Playwright", "`tests/e2e/`"]
+          ]
+        },
+        "after": [
+          "CI는 푸시와 풀 리퀘스트마다 Windows, macOS, Linux에서 이 테스트를 모두 돌리고, Android APK도 빌드합니다.",
+          "실제 사이트를 대상으로 하는 검사도 몇 가지 있습니다. CI가 Pawchive에 전혀 접속하지 않도록 기본으로는 건너뜁니다. 가끔만, `src-tauri`에서 실행하세요:"
+        ],
+        "code2": [["cargo test --test live -- --ignored --test-threads=1", ""]]
+      },
+      {
+        "id": "build",
+        "title": "설치 파일 빌드",
+        "code": [["pnpm tauri build", ""]],
+        "body": [
+          "설치 파일은 `src-tauri/target/release/bundle/`에, 프로그램 자체는 `src-tauri/target/release/`에 생깁니다. 각 시스템에서는 그 시스템용 파일이 빌드됩니다:"
+        ],
+        "list": [
+          "**Windows:** NSIS 설치 프로그램(`.exe`)과 MSI.",
+          "**macOS:** `.app`과 `.dmg`.",
+          "**Linux:** `.deb`, `.rpm`, AppImage."
+        ],
+        "after": [
+          "Apple Silicon과 Intel 모두에서 도는 Mac 앱 하나를 만들려면 Rust 타깃 두 개를 추가하고 유니버설 타깃으로 빌드합니다:"
+        ],
+        "code2": [
+          ["rustup target add aarch64-apple-darwin x86_64-apple-darwin", ""],
+          ["pnpm tauri build --target universal-apple-darwin", ""]
+        ],
+        "after2": [
+          "소스에서 빌드한 앱은 정보 페이지에 **소스에서 빌드**라고 표시되고, Ko-fi에 있는 완성된 빌드는 **공식 빌드**라고 표시됩니다. 둘 다 같은 코드로 만듭니다."
+        ]
+      },
+      {
+        "id": "android",
+        "title": "Android용 빌드",
+        "body": [
+          "추가로 API 레벨 37 SDK 플랫폼, NDK, Java 17 이상(CI는 21 사용)을 갖춘 Android Studio(또는 그 명령줄 도구)가 필요합니다. Java는 Android Studio에 들어 있는 것으로 충분합니다. `ANDROID_HOME`, `NDK_HOME`, `JAVA_HOME`을 설정하고, Rust 타깃을 추가한 다음 빌드합니다:"
+        ],
+        "code": [
+          [
+            "rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android",
+            ""
+          ],
+          ["pnpm tauri android build --apk", "모든 프로세서 종류"],
+          [
+            "pnpm tauri android build --apk --target aarch64",
+            "64비트 ARM만. 거의 모든 휴대폰이 여기 해당"
+          ],
+          ["pnpm tauri android dev", "휴대폰이나 에뮬레이터에서 실행, 핫 리로드 포함"]
+        ],
+        "after": [
+          "APK는 `src-tauri/gen/android/app/build/outputs/apk/`에 생깁니다. `src-tauri/gen/android/keystore.properties`에 서명 키를 지정하지 않으면 릴리스 APK는 서명되지 않은 채로 남습니다. 이 파일은 절대 커밋되지 않습니다.",
+          "Windows에서는 빌드할 때 앱의 라이브러리를 심볼릭 링크로 Android 프로젝트에 연결합니다. Windows에서 이게 되려면 **개발자 모드**를 켜거나(설정 > 시스템 > 개발자용), 관리자 권한 터미널에서 실행해야 합니다."
+        ]
+      },
+      {
+        "id": "layout",
+        "title": "파일 위치",
+        "body": [
+          "네트워크나 디스크를 다루는 코드는 모두 `src-tauri/src`에 있고, 화면에 보이는 것은 모두 `src`에 있습니다."
+        ],
+        "paths": [
+          [
+            "src-tauri/src/pawchive/",
+            "사이트(Pawchive, Kemono, Coomer), API 클라이언트, 크리에이터 목록, 링크, 미리보기 전용 파일"
+          ],
+          [
+            "src-tauri/src/hosts/",
+            "Mega(복호화 포함), Google Drive, Dropbox, Pixeldrain, GoFile, MediaFire"
+          ],
+          ["src-tauri/src/net/", "HTTP 클라이언트, 요청 속도 제한기, 다운로드 속도 제한"],
+          ["src-tauri/src/naming/", "이름 템플릿과 안전한 파일 이름"],
+          ["src-tauri/src/jobs/", "작업, 필터, 계획, 엔진, 전송, ZIP, 압축 풀기"],
+          [
+            "src-tauri/src/store/",
+            "SQLite에 저장하는 데이터: 대기열, 기록, 해시, 관심 목록, 즐겨찾기, 읽음 표시"
+          ],
+          ["src-tauri/src/organize.rs", "도구: 이미 있는 파일 정리와 되돌리기"],
+          ["src-tauri/src/gallery.rs", "라이브러리: 폴더 스캔과 썸네일"],
+          ["src-tauri/src/bridge.rs", "브라우저 확장 프로그램용 로컬 서버"],
+          ["src-tauri/src/power.rs", "절전 방지, 남은 공간, 절전과 시스템 종료"],
+          ["src-tauri/src/watch.rs", "예약된 관심 목록 확인"],
+          ["src-tauri/src/app.rs", "창, 트레이, 알림, 클립보드, 실시간 업데이트"],
+          ["src-tauri/src/android.rs", "Android: 파일 접근, 다운로드 서비스, 공유된 링크"],
+          ["src-tauri/gen/android/", "Android 프로젝트(Kotlin)"],
+          ["src-tauri/src/commands.rs", "인터페이스가 호출할 수 있는 모든 것"],
+          ["src-tauri/tests/", "가짜 사이트를 대상으로 한 엔진 테스트와 실제 사이트 검사"],
+          ["src/features/", "앱 페이지마다 폴더 하나"],
+          ["src/ui/", "컴포넌트, 레이아웃, 테마, 손그림 스타일, 상태"],
+          ["src/lib/", "Rust와의 브리지, 데모 백엔드, 번역, 도우미 함수"],
+          ["tests/", "Vitest와 Playwright 테스트"],
+          ["scripts/", "글꼴 서브셋, 아이콘 윤곽선, 번역, 스크린샷"],
+          ["site/", "이 웹사이트"]
+        ]
+      },
+      {
+        "id": "translate",
+        "title": "번역하기",
+        "body": [
+          "앱은 9개 언어를 지원하고, 더 나은 표현은 언제든 환영합니다. 앱이 불러오는 사전(`src/lib/i18n/locales/`)은 자동으로 만들어지므로, 수정은 `scripts/i18n-src/`에 있는 원본 파일에 합니다:"
+        ],
+        "steps": [
+          "`scripts/i18n-src/<locale>.json`에서 메시지를 고치거나 추가합니다. 영어 문장에 있는 `{placeholder}`는 모두 그대로 두세요.",
+          "사전에 병합합니다.",
+          "모든 언어에 모든 메시지, 복수형, 자리표시자가 있는지 확인합니다.",
+          "결과를 확인합니다: `pnpm dev`를 열고 설정 > 언어로 가세요."
+        ],
+        "code": [
+          ["node scripts/merge-locale.mjs en ja ko zh_CN es pt_BR ru de fr", ""],
+          ["pnpm lint:locales", ""]
+        ],
+        "after": [
+          "휴대폰에서는 맞지 않는 문구라면, 같은 키에 `.android`를 붙인 Android용 메시지를 따로 둘 수 있습니다. 트레이 메뉴와 알림은 Rust 쪽 `src-tauri/src/app.rs`에서 번역합니다."
+        ],
+        "links": [["docs/TRANSLATING.md", "번역 안내 전체 보기"]]
+      },
+      {
+        "id": "contribute",
+        "title": "기여하기",
+        "list": [
+          "작은 수정보다 큰 작업이라면, 방향을 먼저 맞출 수 있게 이슈부터 열어 주세요.",
+          "Pawchive 요청 제한(동시 다운로드 5개, 새 요청은 1초에 1번, 429와 503에서는 대기)은 그대로 둡니다. 이 제한을 우회하는 변경은 병합하지 않습니다.",
+          "TypeScript는 strict 모드이고 Svelte는 runes만 씁니다. 포맷은 Prettier와 ESLint가, Rust는 `cargo fmt`와 Clippy가 정합니다.",
+          "인터페이스 문구는 `t('key')`를 거치고 모든 언어에 있어야 합니다. 새 문자열을 번역할 수 없다면 모든 파일에 영어를 넣고 풀 리퀘스트에 그렇게 적어 주세요.",
+          "이모지는 어디에도 쓰지 않습니다.",
+          "풀 리퀘스트 하나에 변경 하나, 테스트와 함께. 엔진을 바꾸면 `src-tauri/tests/engine.rs`에 테스트가 있어야 합니다. `CHANGELOG.md`의 Unreleased 아래에 한 줄을 추가하고, 눈에 보이는 변경에는 스크린샷을 붙여 주세요(`pnpm screenshots`로 만들 수 있습니다).",
+          "커밋 메시지에는 무엇을 왜 바꿨는지 명령형으로 씁니다. 예: “Add a speed limit”."
+        ],
+        "links": [
+          ["CONTRIBUTING.md", "기여 안내"],
+          ["CODE_OF_CONDUCT.md", "행동 강령"]
+        ]
+      },
+      {
+        "id": "security",
+        "title": "보안 문제 신고",
+        "body": [
+          "공개 이슈가 아니라 꼭 비공개로 알려 주세요. GitHub의 Security 탭에서 **Report a vulnerability**를 고르거나, 보안 정책에 있는 이메일을 쓰면 됩니다. 정보 페이지에 나오는 앱 버전, 사용하는 시스템, 재현 단계, 공격자가 무엇을 할 수 있는지를 함께 적어 주세요. 일주일 안에 답을 드립니다."
+        ],
+        "links": [
+          ["https://github.com/VoxDroid/PawchiveDownloader/security/advisories/new", "취약점 신고"],
+          ["SECURITY.md", "보안 정책"]
+        ]
+      },
+      {
+        "id": "releases",
+        "title": "릴리스는 이렇게 만듭니다",
+        "body": [
+          "메인테이너가 `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`의 버전을 올리고, 변경 기록을 고친 뒤 `vX.Y.Z` 태그를 푸시합니다. 그러면 별도의 비공개 저장소가 그 태그로 Windows, macOS, Linux 설치 파일과 서명된 Android APK를 빌드하고, 이 파일들이 Ko-fi에 올라갑니다. 이 사이트 위쪽에 보이는 버전은 가장 최근에 공개된 릴리스에서 바로 가져옵니다."
+        ],
+        "links": [
+          ["CHANGELOG.md", "변경 기록"],
+          ["https://github.com/VoxDroid/PawchiveDownloader/releases", "릴리스"]
+        ]
+      },
+      {
+        "id": "site",
+        "title": "이 웹사이트",
+        "body": [
+          "이 사이트는 스크립트 하나로 만드는 평범한 HTML이고, 앱과 같은 9개 언어로 되어 있습니다. 라이브 데모는 실제 인터페이스를 데모 모드로 빌드한 것이라 실제 사이트에는 전혀 접속하지 않습니다."
+        ],
+        "code": [
+          ["node site/build.mjs", "전부, site/dist로"],
+          ["node site/build.mjs --no-demo", "지난번 데모 빌드 재사용"]
+        ],
+        "after": [
+          "글은 `site/content/`에 언어마다 파일 하나씩 있고, `en.json`이 원본입니다. 비교 페이지는 `docs/COMPARISON.md`에서 읽어 오기 때문에 둘의 내용이 어긋나지 않습니다."
+        ],
+        "links": [["site/README.md", "웹사이트 README"]]
+      }
+    ]
+  }
+}

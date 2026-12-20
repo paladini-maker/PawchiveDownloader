@@ -2,6 +2,7 @@
   import { onMount, tick } from 'svelte';
   import { fade } from 'svelte/transition';
   import { api } from '../../lib/api';
+  import { describeError } from '../../ui/state/errors';
   import type { PageRef } from '../../lib/types';
   import { app, fmt, overallProgress, t, updateSettings } from '../../ui/state/app.svelte';
   import { browse, go, openLink } from '../../ui/state/router.svelte';
@@ -52,6 +53,8 @@
         return `creator/${c.service}/${c.creatorId}/${c.query ?? ''}`;
       case 'listing':
         return `listing/${c.site ?? 'pawchive'}/${c.query ?? ''}`;
+      case 'patreon':
+        return `patreon/${c.url}`;
       case 'search':
         return `search/${c.query}`;
       default:
@@ -67,6 +70,8 @@
         return t('browse.crumbCreator');
       case 'listing':
         return t('browse.recentPosts');
+      case 'patreon':
+        return 'Patreon import';
       case 'search':
         return c.query ? `"${c.query}"` : t('browse.findCreators');
       default:
@@ -172,6 +177,24 @@
       return;
     }
     const ref = links[0]?.ref;
+    if (ref?.kind === 'patreon') {
+      invalid = false;
+      try {
+        const results = await api.queueLinks(value);
+        const added = new Set(results.filter((r) => r.jobId && !r.duplicate).map((r) => r.jobId));
+        const already = results.some((r) => r.duplicate);
+        const showQueue = { label: t('nav.downloads'), run: () => go('downloads') };
+        if (added.size)
+          toast(t('batch.queued', { count: added.size }), 'success', { action: showQueue });
+        if (already) toast(t('toast.alreadyQueued'), 'info', { action: showQueue });
+        const failed = results.filter((r) => r.error);
+        if (failed.length)
+          toast(t('batch.failed', { count: failed.length, error: describeError(failed[0]?.error) }), 'warning');
+      } catch (e) {
+        toast(describeError(e), 'error');
+      }
+      return;
+    }
     if (!ref || ref.kind === 'other') {
       // Plain words search creators by name; other web addresses are wrong.
       if (/^([a-z][a-z\d+.-]*:\/\/|www\.)|\.[a-z]{2,}\//i.test(value) || value.length > 120) {
@@ -283,7 +306,7 @@
     };
   });
 
-  const kindIcon = { post: 'document', creator: 'account', listing: 'list' } as const;
+  const kindIcon = { post: 'document', creator: 'account', listing: 'list', patreon: 'link' } as const;
 </script>
 
 <div class="browse">

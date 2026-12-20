@@ -8,6 +8,8 @@ export default ts.config(
   {
     ignores: [
       'dist/',
+      'site/dist/',
+      'site/.demo-cache/',
       'coverage/',
       'node_modules/',
       'playwright-report/',

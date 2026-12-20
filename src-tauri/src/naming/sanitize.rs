@@ -151,12 +151,17 @@ fn fit_path_length(mut segments: Vec<String>) -> String {
             let len = char_len(&segments[last]);
             segments[last] =
                 truncate_keeping_extension(&segments[last], len.saturating_sub(excess).max(16));
+            while total(&segments) > MAX_PATH_LENGTH && segments.len() > 2 {
+                segments.remove(1);
+            }
             break;
         }
         segments[longest] = if longest == last {
             truncate_keeping_extension(&current, target)
         } else {
-            let cut = take_chars(&current, target).trim_end().to_string();
+            let cut = take_chars(&current, target)
+                .trim_end_matches(|c: char| c.is_whitespace() || c == '.')
+                .to_string();
             if cut.is_empty() {
                 "_".into()
             } else {
@@ -213,6 +218,23 @@ mod tests {
         assert!(out.ends_with(".jpg"));
         let unicode = format!("{}/{}.png", "日".repeat(130), "本".repeat(130));
         assert!(sanitize_path(&unicode).chars().count() <= MAX_PATH_LENGTH);
+        // A folder cut right after a dot loses the dot (Windows drops a
+        // trailing one, so the folder written would not be the one asked for).
+        let dotted = format!(
+            "{}.{}/{}/file.png",
+            "a".repeat(109),
+            "b".repeat(10),
+            "c".repeat(120)
+        );
+        let dotted_out = sanitize_path(&dotted);
+        assert!(dotted_out.chars().count() <= MAX_PATH_LENGTH);
+        assert_eq!(dotted_out.split('/').next().unwrap(), "a".repeat(109));
+        // Deep nesting of short folders still fits: middle folders go first.
+        let deep = format!("{}/file.png", vec!["abcdefgh"; 35].join("/"));
+        let deep_out = sanitize_path(&deep);
+        assert!(deep_out.chars().count() <= MAX_PATH_LENGTH, "{deep_out}");
+        assert!(deep_out.starts_with("abcdefgh/"));
+        assert!(deep_out.ends_with("/abcdefgh/file.png"));
     }
 }
 

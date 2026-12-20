@@ -19,10 +19,15 @@
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((e) => e.isIntersecting);
-        if (visible) near = true;
-        else video?.pause();
+        if (visible) {
+          near = true;
+        } else {
+          video?.pause();
+          near = false;
+          ready = false;
+        }
       },
-      { rootMargin: '300px' },
+      { rootMargin: '400px' },
     );
     io.observe(el);
     return () => io.disconnect();

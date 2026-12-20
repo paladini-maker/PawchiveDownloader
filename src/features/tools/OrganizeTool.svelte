@@ -219,8 +219,9 @@
       .join(' · ');
   /** A path's folders (with the last slash) and its file name, so a long
    * path is cut in its folders and the name stays readable. */
-  const dirOf = (path: string) => path.slice(0, path.lastIndexOf('/') + 1);
-  const fileOf = (path: string) => path.slice(path.lastIndexOf('/') + 1);
+  const splitAt = (path: string) => Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
+  const dirOf = (path: string) => path.slice(0, splitAt(path) + 1);
+  const fileOf = (path: string) => path.slice(splitAt(path) + 1);
 </script>
 
 <section class="card">

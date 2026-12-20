@@ -196,7 +196,9 @@ impl Watcher {
                 notify(total, names.join(", "));
             }
         }
-        let _ = self.store.set("watch.lastRun", &now_ms());
+        if keys.is_none() && !cancel.is_cancelled() {
+            let _ = self.store.set("watch.lastRun", &now_ms());
+        }
         self.checking.store(false, Ordering::Relaxed);
         self.changed();
         report

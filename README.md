@@ -55,7 +55,9 @@ It is the successor of [KemonoDownloader](#coming-from-kemonodownloader), and it
 | **9 languages**         | English, Japanese, Korean, Chinese, Spanish, Portuguese, Russian, German, French                                       |
 | **About 300 tests**     | Rust engine, interface and end-to-end, run on Windows, macOS and Linux for every change                                |
 
-How it compares with every other Pawchive, Kemono and Coomer downloader: [docs/COMPARISON.md](docs/COMPARISON.md).
+How it compares with the other Pawchive, Kemono and Coomer downloaders (checked again on 11 December 2026): [docs/COMPARISON.md](docs/COMPARISON.md).
+
+**Experimental Patreon import:** creator feeds, posts and collections use the same download queue. See [Patreon setup and limits](docs/PATREON.md).
 
 ## Coming from KemonoDownloader
 

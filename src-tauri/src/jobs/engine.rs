@@ -84,7 +84,7 @@ fn fold(path: &Path) -> String {
 fn signature(request: &JobRequest) -> String {
     let value = match request {
         JobRequest::Posts { posts, options, .. } => serde_json::json!({
-            "posts": posts.iter().map(|p| (&p.post.service, &p.post.creator_id, &p.post.id, &p.file_indexes)).collect::<Vec<_>>(),
+            "posts": posts.iter().map(|p| (&p.post.service, &p.post.creator_id, &p.post.id, &p.file_indexes, &p.post.links)).collect::<Vec<_>>(),
             "options": options,
         }),
         other => serde_json::to_value(other).unwrap_or_default(),
