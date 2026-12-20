@@ -548,7 +548,7 @@
   "settings.patreonSessionSet": "Session cookie loaded for this app session",
   "settings.patreonSessionMissing": "No Patreon session cookie loaded",
   "settings.patreonForget": "Clear session",
-  "settings.background": "Background and startup"
+  "settings.background": "Background and startup",
   "settings.closeToTray": "Keep running in the tray when closed",
   "settings.closeToTrayHint": "Downloads and watchlist checks continue. Quit from the tray menu.",
   "settings.launchAtLogin": "Start when you sign in",

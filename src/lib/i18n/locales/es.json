@@ -545,7 +545,7 @@
   "settings.patreonSessionSet": "Cookie de sesión cargada para esta sesión de la aplicación",
   "settings.patreonSessionMissing": "No hay ninguna cookie de sesión de Patreon cargada",
   "settings.patreonForget": "Borrar sesión",
-  "settings.background": "Segundo plano e inicio"
+  "settings.background": "Segundo plano e inicio",
   "settings.closeToTray": "Seguir en la bandeja al cerrar",
   "settings.closeToTrayHint": "Las descargas y las revisiones de la lista de seguimiento continúan. Sal desde el menú de la bandeja.",
   "settings.launchAtLogin": "Iniciar al iniciar sesión",
