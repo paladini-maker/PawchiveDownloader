@@ -79,6 +79,7 @@ export type PageRef =
   | { kind: 'post'; service: string; creatorId: string; postId: string }
   | { kind: 'creator'; service: string; creatorId: string; offset: number; query: string | null }
   | { kind: 'listing'; offset: number; query: string | null; site?: SiteId }
+  | { kind: 'patreon'; url: string }
   | { kind: 'other' };
 
 export interface ParsedLink {

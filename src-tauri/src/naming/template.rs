@@ -128,10 +128,14 @@ fn token_value(token: &str, arg: Option<&str>, ctx: &NameContext) -> Option<Stri
         "service" => crate::pawchive::urls::split_service(&ctx.service)
             .1
             .to_string(),
-        "site" => crate::pawchive::urls::split_service(&ctx.service)
-            .0
-            .name()
-            .to_string(),
+        "site" => {
+            let (site, service) = crate::pawchive::urls::split_service(&ctx.service);
+            if service.eq_ignore_ascii_case("patreon") {
+                "Patreon".to_string()
+            } else {
+                site.name().to_string()
+            }
+        },
         "creator" => {
             if ctx.creator_name.is_empty() {
                 ctx.creator_id.clone()

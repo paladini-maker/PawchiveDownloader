@@ -12,6 +12,7 @@ use tokio_util::sync::CancellationToken;
 use crate::net::limiter::{is_transient_status, site_key, Cancelled, SiteLimiter};
 
 use super::normalize::{normalize_creator_on, normalize_post_on};
+use super::patreon::{PatreonClient, PatreonImport};
 use super::relay::{parse_relay_links, RelayIndex};
 use super::types::{usable_id, Announcement, Comment, Creator, Post, RawPost, RawProfile};
 use super::urls::{api, is_site_host, page, split_service, Site, PAGE_SIZE};
@@ -140,6 +141,7 @@ pub type RetryHook = Arc<dyn Fn(&str, u32, Duration, &str) + Send + Sync>;
 pub struct PawchiveClient {
     http: RwLock<reqwest::Client>,
     pub limiter: Arc<SiteLimiter>,
+    patreon: PatreonClient,
     /// Points every pawchive.pw host at another origin (tests use a mock server).
     origin_override: Option<String>,
     max_retries: Mutex<u32>,
@@ -218,9 +220,11 @@ impl PawchiveClient {
     }
 
     pub fn new(http: reqwest::Client, limiter: Arc<SiteLimiter>) -> Self {
+        let patreon = PatreonClient::new(http.clone(), Arc::clone(&limiter));
         Self {
             http: RwLock::new(http),
             limiter,
+            patreon,
             origin_override: None,
             max_retries: Mutex::new(4),
             max_rate_limit_retries: 8,
@@ -243,11 +247,29 @@ impl PawchiveClient {
     }
 
     pub fn set_http(&self, http: reqwest::Client) {
+        self.patreon.set_http(http.clone());
         *self.http.write() = http;
     }
 
     pub fn http(&self) -> reqwest::Client {
         self.http.read().clone()
+    }
+
+    /// The Patreon session is kept only in memory; it is never written to the library.
+    pub fn set_patreon_cookie(&self, cookie: Option<String>) -> Result<(), String> {
+        self.patreon.set_cookie(cookie)
+    }
+
+    pub fn patreon_configured(&self) -> bool {
+        self.patreon.is_configured()
+    }
+
+    pub async fn import_patreon_url(
+        &self,
+        url: &str,
+        cancel: &CancellationToken,
+    ) -> Result<PatreonImport, String> {
+        self.patreon.import_url(url, cancel).await
     }
 
     pub fn configure(&self, max_retries: u32, min_interval: Duration) {
@@ -276,6 +298,16 @@ impl PawchiveClient {
         post_id: &str,
         cancel: &CancellationToken,
     ) -> Result<Post, ApiError> {
+        if service.eq_ignore_ascii_case("patreon") {
+            return self
+                .patreon
+                .get_post(creator_id, post_id, cancel)
+                .await
+                .map_err(|message| ApiError::Network {
+                    message,
+                    url: format!("https://www.patreon.com/posts/{post_id}"),
+                });
+        }
         let url = api::post(service, creator_id, post_id);
         let value: serde_json::Value = self.json(&url, cancel).await?;
         // Kemono wraps the post in { post }, Pawchive returns it bare; accept both.
@@ -296,6 +328,16 @@ impl PawchiveClient {
         creator_id: &str,
         cancel: &CancellationToken,
     ) -> Result<Creator, ApiError> {
+        if service.eq_ignore_ascii_case("patreon") {
+            return self
+                .patreon
+                .get_creator(creator_id, cancel)
+                .await
+                .map_err(|message| ApiError::Network {
+                    message,
+                    url: format!("https://www.patreon.com/{creator_id}/posts"),
+                });
+        }
         let raw: RawProfile = self
             .json(&api::profile(service, creator_id), cancel)
             .await?;

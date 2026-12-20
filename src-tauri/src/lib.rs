@@ -217,6 +217,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
             commands::get_settings,
+            commands::set_patreon_cookie,
+            commands::patreon_status,
             commands::update_settings,
             commands::reset_settings,
             commands::export_settings,

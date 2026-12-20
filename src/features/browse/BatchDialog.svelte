@@ -14,6 +14,8 @@
   const PLACEHOLDER = [
     'https://pawchive.pw/patreon/user/...',
     'https://pawchive.pw/fanbox/user/.../post/...',
+    'https://www.patreon.com/creator/posts',
+    'https://www.patreon.com/posts/post-title-123456',
   ].join(String.fromCharCode(10));
   let parsed = $state<ParsedLink[]>([]);
   let mode = $state<DownloadMode>(app.settings.downloadMode);
@@ -41,6 +43,7 @@
 
   const posts = $derived(parsed.filter((l) => l.ref.kind === 'post').length);
   const creators = $derived(parsed.filter((l) => l.ref.kind === 'creator').length);
+  const patreon = $derived(parsed.filter((l) => l.ref.kind === 'patreon').length);
 
   async function importFile() {
     const path = await pickFile(t('batch.importTitle'), [
@@ -107,6 +110,7 @@
       {#if parsed.length}
         <Icon name="account" />{t('batch.creators', { count: creators })}
         <Icon name="document" />{t('batch.posts', { count: posts })}
+        {#if patreon}<Icon name="link" />{t('batch.patreon', { count: patreon })}{/if}
       {:else}
         {t('batch.none')}
       {/if}

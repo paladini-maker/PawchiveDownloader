@@ -64,6 +64,9 @@
   let counts = $state<Counts | null>(null);
   let proxyUrl = $state(app.settings.proxy.url);
   let proxyError = $state<string | null>(null);
+  let patreonCookie = $state('');
+  let patreonConnected = $state(false);
+  let patreonBusy = $state(false);
 
   const SAMPLE: NameContext = {
     service: 'patreon',
@@ -96,6 +99,7 @@
 
   onMount(() => {
     void api.counts().then((c) => (counts = c));
+    if (inTauri) void api.patreonStatus().then((connected) => (patreonConnected = connected));
     void refreshDevice();
     if (router.section) {
       requestAnimationFrame(() =>
@@ -173,6 +177,32 @@
   async function saveProxyUrl() {
     proxyError = await api.checkProxyUrl(proxyUrl).catch(() => 'invalid');
     if (!proxyError) set('proxy', { mode: 'custom', url: proxyUrl.trim() });
+  }
+
+  async function savePatreonSession() {
+    patreonBusy = true;
+    try {
+      patreonConnected = await api.setPatreonCookie(patreonCookie.trim() || null);
+      patreonCookie = '';
+      toast(patreonConnected ? t('settings.patreonSessionSet') : t('settings.patreonSessionMissing'), 'success');
+    } catch (e) {
+      toast(describeError(e), 'error');
+    } finally {
+      patreonBusy = false;
+    }
+  }
+
+  async function clearPatreonSession() {
+    patreonBusy = true;
+    try {
+      patreonConnected = await api.setPatreonCookie(null);
+      patreonCookie = '';
+      toast(t('settings.patreonSessionMissing'), 'success');
+    } catch (e) {
+      toast(describeError(e), 'error');
+    } finally {
+      patreonBusy = false;
+    }
   }
 
   async function exportBackup() {
@@ -833,6 +863,38 @@
   <SettingRow label={t('settings.userAgent')} description={t('settings.userAgentHint')}>
     <code class="ua selectable">{app.info?.userAgent}</code>
   </SettingRow>
+  {#if inTauri}
+    <SettingRow label={t('settings.patreonSession')} description={t('settings.patreonSessionHint')} stacked>
+      <form
+        class="proxy"
+        onsubmit={(e) => {
+          e.preventDefault();
+          void savePatreonSession();
+        }}
+      >
+        <input
+          class="patreon-cookie selectable"
+          type="password"
+          aria-label={t('settings.patreonCookie')}
+          bind:value={patreonCookie}
+        />
+        <Button size="sm" type="submit" disabled={patreonBusy || !patreonCookie.trim()}>
+          {t('common.save')}
+        </Button>
+      </form>
+      <div class="row">
+        <span class:granted={patreonConnected} class="note">
+          <Icon name={patreonConnected ? 'checkCircle' : 'lock'} />
+          {patreonConnected ? t('settings.patreonSessionSet') : t('settings.patreonSessionMissing')}
+        </span>
+        {#if patreonConnected}
+          <Button size="sm" variant="ghost" disabled={patreonBusy} onclick={() => void clearPatreonSession()}>
+            {t('settings.patreonForget')}
+          </Button>
+        {/if}
+      </div>
+    </SettingRow>
+  {/if}
 </SettingSection>
 
 <SettingSection id="s-background" icon={android ? 'bell' : 'tray'} title={t('settings.background')}>
@@ -1407,5 +1469,20 @@
     background: var(--bg-elev-3);
     border: 1px solid var(--border-strong);
     border-bottom-width: 2px;
+  }
+  .patreon-cookie {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    padding: 0 12px;
+    color: var(--text);
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    outline: none;
+  }
+  .patreon-cookie:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-softer);
   }
 </style>

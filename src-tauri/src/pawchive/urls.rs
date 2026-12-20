@@ -171,6 +171,9 @@ pub enum PageRef {
         #[serde(default)]
         site: Site,
     },
+    Patreon {
+        url: String,
+    },
     Other,
 }
 
@@ -203,6 +206,9 @@ pub fn parse_page_url(input: &str) -> PageRef {
     };
     let host = host.to_ascii_lowercase();
     let host = host.strip_prefix("www.").unwrap_or(&host);
+    if host == "patreon.com" {
+        return PageRef::Patreon { url: url.to_string() };
+    }
     // Only the site itself, not its media or image servers.
     let Some(site) = Site::from_host(host).filter(|s| s.domains().contains(&host)) else {
         return PageRef::Other;
@@ -270,7 +276,7 @@ pub fn parse_page_url(input: &str) -> PageRef {
 pub fn extract_links(text: &str) -> Vec<(String, PageRef)> {
     static LINK_RE: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(
-            r#"(?i)(?:https?://)?(?:www\.)?(?:pawchive\.pw|kemono\.(?:cr|su|party)|coomer\.(?:st|su|party))/[^\s<>"'`]+"#,
+            r#"(?i)(?:https?://)?(?:www\.)?(?:pawchive\.pw|kemono\.(?:cr|su|party)|coomer\.(?:st|su|party)|patreon\.com)/[^\s<>"'`]+"#,
         )
         .unwrap()
     });
@@ -312,6 +318,7 @@ pub fn extract_links(text: &str) -> Vec<(String, PageRef)> {
                     query.clone().unwrap_or_default()
                 )
             }
+            PageRef::Patreon { url } => format!("patreon:{url}"),
             PageRef::Other => continue,
         };
         if seen.insert(key) {
@@ -547,6 +554,33 @@ mod tests {
             parse_page_url("https://pawchive.pw/patreon/user/1/extra"),
             PageRef::Other
         );
+    }
+
+    #[test]
+    fn recognizes_patron_creator_post_and_collection_links() {
+        assert_eq!(
+            parse_page_url("https://www.patreon.com/posts/a-title-123456"),
+            PageRef::Patreon {
+                url: "https://www.patreon.com/posts/a-title-123456".into()
+            }
+        );
+        assert_eq!(
+            parse_page_url("https://www.patreon.com/creator/posts"),
+            PageRef::Patreon {
+                url: "https://www.patreon.com/creator/posts".into()
+            }
+        );
+        assert_eq!(
+            parse_page_url("https://www.patreon.com/collection/123"),
+            PageRef::Patreon {
+                url: "https://www.patreon.com/collection/123".into()
+            }
+        );
+        assert_eq!(parse_page_url("https://patreon.com.evil.example/posts/1"), PageRef::Other);
+        assert_eq!(parse_page_url("file://www.patreon.com/posts/123"), PageRef::Other);
+        let links = extract_links("https://www.patreon.com/posts/a-title-123456 and https://www.patreon.com/posts/a-title-123456");
+        assert_eq!(links.len(), 1);
+        assert!(matches!(links[0].1, PageRef::Patreon { .. }));
     }
 
     #[test]

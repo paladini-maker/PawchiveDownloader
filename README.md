@@ -57,6 +57,8 @@ It is the successor of [KemonoDownloader](#coming-from-kemonodownloader), and it
 
 How it compares with the other Pawchive, Kemono and Coomer downloaders (checked again on 11 December 2026): [docs/COMPARISON.md](docs/COMPARISON.md).
 
+**Experimental Patreon import:** creator feeds, posts and collections use the same download queue. See [Patreon setup and limits](docs/PATREON.md).
+
 ## Coming from KemonoDownloader
 
 Pawchive Downloader is the successor of [KemonoDownloader](https://github.com/VoxDroid/KemonoDownloader). KemonoDownloader 5.16.0, released on 20 November 2026, is its final version: the project is now a legacy project. It stays available and open source, but new features and site updates go into Pawchive Downloader.
